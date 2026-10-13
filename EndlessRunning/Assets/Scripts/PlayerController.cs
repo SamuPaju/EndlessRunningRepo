@@ -1,14 +1,44 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Different type of actions
+/// </summary>
+enum ActionType
+{
+    nothing,
+    Jump,
+    Slide
+}
+
+/// <summary>
+/// Information on action
+/// </summary>
+struct Action
+{
+    public bool actionActive;
+    public ActionType actionType;
+
+    public void Set(ActionType actionType)
+    {
+        actionActive = true;
+        this.actionType = actionType;
+    }
+
+    public void Reset()
+    {
+        actionActive = false;
+        actionType = ActionType.nothing;
+    }
+}
+
 public class PlayerController : MonoBehaviour
 {
 
     public Transform[] runningLanes;
     int currentLane;
     bool switchingLanes; // This is for future development
-    bool actionActive; /// Change this to own custom data type that has a bool for this and some way of noting what action is happening 
-        /// This is better than handling multiple bools
+    Action action;
 
 
     private void Start()
@@ -21,7 +51,7 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         // Move to left lane
-        if (Keyboard.current.aKey.wasPressedThisFrame && !actionActive)
+        if (Keyboard.current.aKey.wasPressedThisFrame && !action.actionActive)
         {
             if (currentLane > 0)
             {
@@ -32,7 +62,7 @@ public class PlayerController : MonoBehaviour
         // Move to right lane
         if (Keyboard.current.dKey.wasPressedThisFrame)
         {
-            if (currentLane < runningLanes.Length - 1 && !actionActive)
+            if (currentLane < runningLanes.Length - 1 && !action.actionActive)
             {
                 currentLane++;
                 SwitchLane(currentLane);
@@ -45,11 +75,11 @@ public class PlayerController : MonoBehaviour
         {
             if (!switchingLanes)
             {
-                actionActive = true;
+                action.Set(ActionType.Jump);
 
                 Debug.Log("Jumping");
 
-                actionActive = false;
+                action.Reset();
             }
         }
         // Slide
@@ -57,11 +87,11 @@ public class PlayerController : MonoBehaviour
         {
             if (!switchingLanes)
             {
-                actionActive = true;
+                action.Set(ActionType.Slide);
 
                 Debug.Log("Sliding");
 
-                actionActive = false;
+                action.Reset();
             }
         }
     }
