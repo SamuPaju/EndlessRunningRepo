@@ -6,6 +6,7 @@ public class LevelManager : MonoBehaviour
     public static LevelManager Instance;
 
     [Header("Area Pieces")]
+    GameObject[][] allMapPieces;
     public GameObject[] area1MapPieces; // For example city
     public GameObject[] area2MapPieces; // For example swamp
 
@@ -13,7 +14,8 @@ public class LevelManager : MonoBehaviour
     public GameObject[] transitionMapPieces; // These are placed to change the area pieces. For example from city to swamp.
         // These are meant to hide the change in pieces.
         // Like tunnels for example.
-    public int minBeforeChance; // Min amount before new transition piece can be created
+    public int minBeforeChange; // Min amount before new transition piece can be created
+    int piecesSinceTransition;
     [Range(0, 1)] public float chancePercentage; // Percentage change to get a transition piece.    
 
     [Header("Active Map Pieces")]
@@ -21,9 +23,10 @@ public class LevelManager : MonoBehaviour
     public int howManyPiecesActiveAtOnce;
     public Transform lastPieceConnectionPoint;
     public Transform deletePoint;
+    int currentAreaPieceSet;
 
     [Space(25)]
-    public float mapPieceSpeed;
+    public float mapPieceSpeed; // Be aware of chaning the speed mis game! Can cause gaps between pieces.
 
     /// Do the map building as a list lenght so that it is not based of time but how many pieces there are.
     /// Make sure there are no gaps.
@@ -35,6 +38,12 @@ public class LevelManager : MonoBehaviour
             Destroy(Instance);
         }
         Instance = this;
+    }
+
+    private void Start()
+    {
+        allMapPieces = new GameObject[][] {transitionMapPieces, area1MapPieces, area2MapPieces};
+        currentAreaPieceSet = 1;
     }
 
     private void FixedUpdate()
@@ -60,9 +69,31 @@ public class LevelManager : MonoBehaviour
 
     void CreateMapPiece()
     {
-        GameObject mapPiece = Instantiate(area1MapPieces[0], lastPieceConnectionPoint.position, Quaternion.identity);
+        int pieceSetNumber;
+        int mapPieceNumber;
+
+        // See if transition piece next
+        if (piecesSinceTransition >= minBeforeChange && Random.value < chancePercentage)
+        {
+            pieceSetNumber = 0;
+            // get transition piece
+            mapPieceNumber = Random.Range(0, allMapPieces[0].Length);
+            piecesSinceTransition = -1; // -1 to counter the increase in the end
+
+            // Switch to another piece set
+            currentAreaPieceSet = Random.Range(1, allMapPieces.Length);
+        }
+        // Else get a random piece from the current set
+        else 
+        {
+            pieceSetNumber = currentAreaPieceSet;
+            mapPieceNumber = Random.Range(0, allMapPieces[currentAreaPieceSet].Length); 
+        }        
+
+        GameObject mapPiece = Instantiate(allMapPieces[pieceSetNumber][mapPieceNumber], lastPieceConnectionPoint.position, Quaternion.identity);
         lastPieceConnectionPoint = mapPiece.transform.GetChild(0);
         activeMapPieces.Add(mapPiece);
+        piecesSinceTransition++;
     }
 
     void DestroyMapPiece(GameObject mapPiece)
