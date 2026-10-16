@@ -14,18 +14,15 @@ public class LevelManager : MonoBehaviour
         // These are meant to hide the change in pieces.
         // Like tunnels for example.
     public int minBeforeChance; // Min amount before new transition piece can be created
-    [Range(0, 1)] public float chancePercentage; // Percentage change to get a transition piece.
-
-    [Space(15)]
-    public Transform createPoint;
-    public Transform deletePoint;
-
+    [Range(0, 1)] public float chancePercentage; // Percentage change to get a transition piece.    
 
     [Header("Active Map Pieces")]
     [SerializeField] List<GameObject> activeMapPieces; // Created and active map pieces
     public int howManyPiecesActiveAtOnce;
+    public Transform lastPieceConnectionPoint;
+    public Transform deletePoint;
 
-    [Space(20)]
+    [Space(25)]
     public float mapPieceSpeed;
 
     /// Do the map building as a list lenght so that it is not based of time but how many pieces there are.
@@ -40,17 +37,17 @@ public class LevelManager : MonoBehaviour
         Instance = this;
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        ///---------------------------
-        /// Maybe to get better accuracity I could use the same trick as with the dungeon builder (connecting rooms with points)
-        ///---------------------------
+        // This needs to be in fixed update so that there doesn't come gaps between peaces
         if (activeMapPieces.Count < howManyPiecesActiveAtOnce)
         {
             CreateMapPiece();
         }
-        
-        
+    }
+
+    private void Update()
+    {
         // Check if map piece is over delete point
         for (int i = activeMapPieces.Count - 1;  i >= 0; i--)
         {
@@ -63,7 +60,8 @@ public class LevelManager : MonoBehaviour
 
     void CreateMapPiece()
     {
-        GameObject mapPiece = Instantiate(area1MapPieces[0], createPoint.position, Quaternion.identity);
+        GameObject mapPiece = Instantiate(area1MapPieces[0], lastPieceConnectionPoint.position, Quaternion.identity);
+        lastPieceConnectionPoint = mapPiece.transform.GetChild(0);
         activeMapPieces.Add(mapPiece);
     }
 
