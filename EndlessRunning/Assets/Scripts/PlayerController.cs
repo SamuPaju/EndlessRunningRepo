@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -39,6 +40,7 @@ public class PlayerController : MonoBehaviour
     int currentLane;
     bool switchingLanes; // This is for future development
     Action action;
+    public string[] obstacleTags;
 
 
     private void Start()
@@ -75,11 +77,7 @@ public class PlayerController : MonoBehaviour
         {
             if (!switchingLanes)
             {
-                action.Set(ActionType.Jump);
-
-                Debug.Log("Jumping");
-
-                action.Reset();
+                StartCoroutine(DoAction(ActionType.Jump));
             }
         }
         // Slide
@@ -87,11 +85,52 @@ public class PlayerController : MonoBehaviour
         {
             if (!switchingLanes)
             {
-                action.Set(ActionType.Slide);
+                StartCoroutine(DoAction(ActionType.Slide));
+            }
+        }
+    }
 
-                Debug.Log("Sliding");
-
-                action.Reset();
+    private void OnTriggerEnter(Collider other)
+    {
+        // Wall
+        if (other.CompareTag(obstacleTags[0]))
+        {
+            print("Lose Health");
+        }
+        // Slide Obstacle
+        else if (other.CompareTag(obstacleTags[1]))
+        {
+            if (action.actionActive && action.actionType == ActionType.Slide)
+            {
+                print("Evade");
+            }
+            else
+            {
+                print("Lose Health");
+            }
+        }
+        // Jump Obstacle
+        else if (other.CompareTag(obstacleTags[2]))
+        {
+            if (action.actionActive && action.actionType == ActionType.Jump)
+            {
+                print("Evade");
+            }
+            else
+            {
+                print("Lose Health");
+            }
+        }
+        // Any evade action Obstacle
+        else if (other.CompareTag(obstacleTags[3]))
+        {
+            if (action.actionActive && action.actionType == ActionType.Jump || action.actionType == ActionType.Slide)
+            {
+                print("Evade");
+            }
+            else
+            {
+                print("Lose Health");
             }
         }
     }
@@ -104,9 +143,21 @@ public class PlayerController : MonoBehaviour
     {
         switchingLanes = true;
 
+        // Do animation here
         transform.position = new Vector3(runningLanes[currentLane].position.x, 
             transform.position.y, runningLanes[currentLane].position.z);
 
         switchingLanes = false;
+    }
+
+    
+    IEnumerator DoAction (ActionType actionType)
+    {
+        action.Set(actionType);
+
+        Debug.LogWarning(action.actionType.ToString());
+        yield return new WaitForSeconds(2); /// Change time to something not hardcoded
+
+        action.Reset();
     }
 }
