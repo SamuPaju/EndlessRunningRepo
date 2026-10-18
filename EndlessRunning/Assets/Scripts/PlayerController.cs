@@ -39,8 +39,17 @@ public class PlayerController : MonoBehaviour
     public Transform[] runningLanes;
     int currentLane;
     bool switchingLanes; // This is for future development
+
     Action action;
+
     public string[] obstacleTags;
+    PlayerHealth playerHealth;
+    [SerializeField] GameObject indicator;
+
+    private void Awake()
+    {
+        playerHealth = GetComponent<PlayerHealth>();
+    }
 
 
     private void Start()
@@ -75,7 +84,7 @@ public class PlayerController : MonoBehaviour
         // Jump
         if (Keyboard.current.wKey.wasPressedThisFrame)
         {
-            if (!switchingLanes)
+            if (!switchingLanes || !action.actionActive)
             {
                 StartCoroutine(DoAction(ActionType.Jump));
             }
@@ -83,11 +92,14 @@ public class PlayerController : MonoBehaviour
         // Slide
         if (Keyboard.current.sKey.wasPressedThisFrame)
         {
-            if (!switchingLanes)
+            if (!switchingLanes || !action.actionActive)
             {
                 StartCoroutine(DoAction(ActionType.Slide));
             }
         }
+
+        //***For Debug***
+        indicator.SetActive(action.actionActive);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -95,7 +107,7 @@ public class PlayerController : MonoBehaviour
         // Wall
         if (other.CompareTag(obstacleTags[0]))
         {
-            print("Lose Health");
+            playerHealth.EnterCriticalState();
         }
         // Slide Obstacle
         else if (other.CompareTag(obstacleTags[1]))
@@ -104,10 +116,7 @@ public class PlayerController : MonoBehaviour
             {
                 print("Evade");
             }
-            else
-            {
-                print("Lose Health");
-            }
+            else { playerHealth.EnterCriticalState(); }
         }
         // Jump Obstacle
         else if (other.CompareTag(obstacleTags[2]))
@@ -116,10 +125,7 @@ public class PlayerController : MonoBehaviour
             {
                 print("Evade");
             }
-            else
-            {
-                print("Lose Health");
-            }
+            else { playerHealth.EnterCriticalState(); }
         }
         // Any evade action Obstacle
         else if (other.CompareTag(obstacleTags[3]))
@@ -128,10 +134,7 @@ public class PlayerController : MonoBehaviour
             {
                 print("Evade");
             }
-            else
-            {
-                print("Lose Health");
-            }
+            else { playerHealth.EnterCriticalState(); }
         }
     }
 
@@ -156,7 +159,7 @@ public class PlayerController : MonoBehaviour
         action.Set(actionType);
 
         Debug.LogWarning(action.actionType.ToString());
-        yield return new WaitForSeconds(2); /// Change time to something not hardcoded
+        yield return new WaitForSeconds(0.75f); /// Change time to something not hardcoded
 
         action.Reset();
     }
