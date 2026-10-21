@@ -8,13 +8,23 @@ public class GameManager : MonoBehaviour
     /// Money: dull
     /// Score: based on what?
     /// Time: not easily changed or altered
-    /// Distance: How to calculate when player not moving but the map it self
+    /// Distance: How to calculate when player not moving but the map itself
     /// How works with multiplayer
 
     // Maybe combination of time or disance and money/score.
 
+    // Base score with time (more adjustable and more easily measured than distance in this game)
+    //  and also more score can begathered with "money" pickups.
 
-    float gameTime;
+    float score;
+
+
+    float realTime; // Used in checking the real time that has passed in current run
+
+    float gameTime; // used in calculating the score
+    float multiplier = 1;
+    int coins; // Maybe move to player controller
+
     GUIStyle style = new GUIStyle();
 
 
@@ -36,11 +46,19 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        gameTime += Time.deltaTime;
+        realTime += Time.deltaTime;
+        gameTime += Time.deltaTime * multiplier;
+    }
+
+    void CalculateScore()
+    {
+        score = gameTime * 10;
+        score += coins * 5;
     }
 
     private void OnGUI()
     {
-        GUI.Label(new Rect(0, 0, 250, 100),"Time: " + gameTime.ToString(), style);
+        GUI.Label(new Rect(0, 0, 250, 100), "Real Time: " + realTime.ToString(), style);
+        GUI.Label(new Rect(0, 100, 250, 100),"Game Time: " + gameTime.ToString(), style);
     }
 }
