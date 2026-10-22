@@ -136,6 +136,12 @@ public class PlayerController : MonoBehaviour
             }
             else { playerHealth.EnterCriticalState(); }
         }
+
+        if (other.CompareTag("Coin"))
+        {
+            GameManager.Instance.coins++;
+            Destroy(other.gameObject);
+        }
     }
 
     /// <summary>

@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
 
     float gameTime; // used in calculating the score
     float multiplier = 1;
-    int coins; // Maybe move to player controller
+    public int coins; // Maybe move to player controller
 
     GUIStyle style = new GUIStyle();
 
@@ -59,6 +59,6 @@ public class GameManager : MonoBehaviour
     private void OnGUI()
     {
         GUI.Label(new Rect(0, 0, 250, 100), "Real Time: " + realTime.ToString(), style);
-        GUI.Label(new Rect(0, 100, 250, 100),"Game Time: " + gameTime.ToString(), style);
+        GUI.Label(new Rect(0, 50, 250, 100),"Game Time: " + gameTime.ToString(), style);
     }
 }
