@@ -8,6 +8,8 @@ using UnityEngine.InputSystem;
 enum ActionType
 {
     nothing,
+    switchLaneLeft,
+    switchLaneRight,
     Jump,
     Slide
 }
@@ -38,7 +40,6 @@ public class PlayerController : MonoBehaviour
 
     public Transform[] runningLanes;
     int currentLane;
-    bool switchingLanes; // This is for future development
 
     Action action;
 
@@ -66,8 +67,7 @@ public class PlayerController : MonoBehaviour
         {
             if (currentLane > 0)
             {
-                currentLane--;
-                SwitchLane(currentLane);
+                StartCoroutine(DoAction(ActionType.switchLaneLeft));
             }
         }
         // Move to right lane
@@ -75,16 +75,15 @@ public class PlayerController : MonoBehaviour
         {
             if (currentLane < runningLanes.Length - 1 && !action.actionActive)
             {
-                currentLane++;
-                SwitchLane(currentLane);
+                StartCoroutine(DoAction(ActionType.switchLaneRight));
             }
         }
 
-        /// Do these for real with physics or just with bools and slight of hand
+        /// Do these with "slight of hand" AKA just animations and triggers
         // Jump
         if (Keyboard.current.wKey.wasPressedThisFrame)
         {
-            if (!switchingLanes || !action.actionActive)
+            if (!action.actionActive)
             {
                 StartCoroutine(DoAction(ActionType.Jump));
             }
@@ -92,7 +91,7 @@ public class PlayerController : MonoBehaviour
         // Slide
         if (Keyboard.current.sKey.wasPressedThisFrame)
         {
-            if (!switchingLanes || !action.actionActive)
+            if (!action.actionActive)
             {
                 StartCoroutine(DoAction(ActionType.Slide));
             }
@@ -145,18 +144,14 @@ public class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// This moves the player to the new lane
+    /// This moves the player to another lane
     /// </summary>
     /// <param name="currentLane">Witch lane number to move (lane number = runningLanes index)</param>
     void SwitchLane(int currentLane)
     {
-        switchingLanes = true;
-
         // Do animation here
         transform.position = new Vector3(runningLanes[currentLane].position.x, 
             transform.position.y, runningLanes[currentLane].position.z);
-
-        switchingLanes = false;
     }
 
     
@@ -164,7 +159,26 @@ public class PlayerController : MonoBehaviour
     {
         action.Set(actionType);
 
-        Debug.LogWarning(action.actionType.ToString());
+        switch (actionType)
+        {
+            case ActionType.switchLaneLeft:
+                Debug.LogWarning(action.actionType.ToString());
+                currentLane--;
+                SwitchLane(currentLane);
+                break;
+            case ActionType.switchLaneRight:
+                Debug.LogWarning(action.actionType.ToString());
+                currentLane++;
+                SwitchLane(currentLane);
+                break;
+            case ActionType.Jump:
+                Debug.LogWarning(action.actionType.ToString());
+                break;
+            case ActionType.Slide:
+                Debug.LogWarning(action.actionType.ToString());
+                break;
+        }
+
         yield return new WaitForSeconds(0.75f); /// Change time to something not hardcoded
 
         action.Reset();
