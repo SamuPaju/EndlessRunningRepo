@@ -42,6 +42,7 @@ public class PlayerController : MonoBehaviour
     int currentLane;
 
     Action action;
+    ActionType pendingAction = ActionType.nothing;
 
     public string[] obstacleTags;
     PlayerHealth playerHealth;
@@ -63,19 +64,25 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         // Move to left lane
-        if (Keyboard.current.aKey.wasPressedThisFrame && !action.actionActive)
+        if (Keyboard.current.aKey.wasPressedThisFrame)
         {
             if (currentLane > 0)
             {
-                StartCoroutine(DoAction(ActionType.switchLaneLeft));
+                if (!action.actionActive)
+                    StartCoroutine(DoAction(ActionType.switchLaneLeft));
+                else///Check that if done twice the value of currentLane is already changed
+                    pendingAction = ActionType.switchLaneLeft;
             }
         }
         // Move to right lane
         if (Keyboard.current.dKey.wasPressedThisFrame)
         {
-            if (currentLane < runningLanes.Length - 1 && !action.actionActive)
+            if (currentLane < runningLanes.Length - 1)
             {
-                StartCoroutine(DoAction(ActionType.switchLaneRight));
+                if (!action.actionActive)
+                    StartCoroutine(DoAction(ActionType.switchLaneRight));
+                else///Check that if done twice the value of currentLane is already changed
+                    pendingAction = ActionType.switchLaneRight;
             }
         }
 
@@ -87,6 +94,8 @@ public class PlayerController : MonoBehaviour
             {
                 StartCoroutine(DoAction(ActionType.Jump));
             }
+            else
+                pendingAction = ActionType.Jump;
         }
         // Slide
         if (Keyboard.current.sKey.wasPressedThisFrame)
@@ -95,7 +104,17 @@ public class PlayerController : MonoBehaviour
             {
                 StartCoroutine(DoAction(ActionType.Slide));
             }
+            else
+                pendingAction = ActionType.Slide;
         }
+
+        // If there is a pending action once first action is over, activate the pending action
+        if (!action.actionActive && pendingAction != ActionType.nothing)
+        {
+            StartCoroutine(DoAction(pendingAction));
+            pendingAction = ActionType.nothing;
+        }
+
 
         //***For Debug***
         indicator.SetActive(action.actionActive);
