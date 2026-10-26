@@ -25,6 +25,8 @@ public class GameManager : MonoBehaviour
     float multiplier = 1;
     public int coins; // Maybe move to player controller
 
+    int matchEndTime = 5;
+
     GUIStyle style = new GUIStyle();
 
 
@@ -48,12 +50,24 @@ public class GameManager : MonoBehaviour
     {
         realTime += Time.deltaTime;
         gameTime += Time.deltaTime * multiplier;
+
+        if (realTime >= matchEndTime)
+        {
+            EndMatch();
+        }
+    }
+
+    void EndMatch()
+    {
+        Time.timeScale = 0;
+        CalculateScore();
     }
 
     void CalculateScore()
     {
         score = gameTime * 10;
         score += coins * 5;
+        print(score);
     }
 
     private void OnGUI()
