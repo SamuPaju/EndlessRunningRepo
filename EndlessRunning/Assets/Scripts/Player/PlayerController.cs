@@ -71,7 +71,12 @@ public class PlayerController : MonoBehaviour
                 if (!action.actionActive)
                     StartCoroutine(DoAction(ActionType.switchLaneLeft));
                 else///Check that if done twice the value of currentLane is already changed
-                    pendingAction = ActionType.switchLaneLeft;
+                {
+                    if (pendingAction == ActionType.switchLaneRight)
+                        pendingAction = ActionType.nothing;
+                    else
+                        pendingAction = ActionType.switchLaneLeft;
+                }
             }
         }
         // Move to right lane
@@ -82,7 +87,12 @@ public class PlayerController : MonoBehaviour
                 if (!action.actionActive)
                     StartCoroutine(DoAction(ActionType.switchLaneRight));
                 else///Check that if done twice the value of currentLane is already changed
-                    pendingAction = ActionType.switchLaneRight;
+                {
+                    if (pendingAction == ActionType.switchLaneLeft)
+                        pendingAction = ActionType.nothing;
+                    else
+                        pendingAction = ActionType.switchLaneRight;
+                }
             }
         }
 
@@ -95,7 +105,12 @@ public class PlayerController : MonoBehaviour
                 StartCoroutine(DoAction(ActionType.Jump));
             }
             else
-                pendingAction = ActionType.Jump;
+            {
+                if (pendingAction == ActionType.Slide)
+                    pendingAction = ActionType.nothing;
+                else
+                    pendingAction = ActionType.Jump;
+            }
         }
         // Slide
         if (Keyboard.current.sKey.wasPressedThisFrame)
@@ -105,7 +120,12 @@ public class PlayerController : MonoBehaviour
                 StartCoroutine(DoAction(ActionType.Slide));
             }
             else
-                pendingAction = ActionType.Slide;
+            {
+                if (pendingAction == ActionType.Jump)
+                    pendingAction = ActionType.nothing;
+                else
+                    pendingAction = ActionType.Slide;
+            }
         }
 
         // If there is a pending action once first action is over, activate the pending action
@@ -180,12 +200,12 @@ public class PlayerController : MonoBehaviour
 
         switch (actionType)
         {
-            case ActionType.switchLaneLeft:
+            case ActionType.switchLaneLeft: // With this the wait must be after changing currentLane value
                 Debug.LogWarning(action.actionType.ToString());
                 currentLane--;
                 SwitchLane(currentLane);
                 break;
-            case ActionType.switchLaneRight:
+            case ActionType.switchLaneRight: // With this the wait must be after changing currentLane value
                 Debug.LogWarning(action.actionType.ToString());
                 currentLane++;
                 SwitchLane(currentLane);

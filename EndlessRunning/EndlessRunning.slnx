@@ -8,5 +8,4 @@
   <Project Path="Unity.InputSystem.TestFramework.csproj" />
   <Project Path="Unity.Profiling.Core.csproj" />
   <Project Path="Unity.InputSystem.ForUI.Editor.csproj" />
-  <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>
