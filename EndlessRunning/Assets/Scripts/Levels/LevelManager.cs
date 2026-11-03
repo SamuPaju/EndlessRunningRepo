@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class LevelManager : MonoBehaviour
 {
+    //Maybe two different scripts LevelManagerPG and LevelManagerL
+    //Or just both of them cramped into the same one
+
     public static LevelManager Instance;
 
     [Header("Area Pieces")]
