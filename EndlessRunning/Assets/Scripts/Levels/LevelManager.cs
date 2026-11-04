@@ -3,15 +3,15 @@ using UnityEngine;
 
 public class LevelManager : MonoBehaviour
 {
-    //Maybe two different scripts LevelManagerPG and LevelManagerL
-    //Or just both of them cramped into the same one
-
     public static LevelManager Instance;
+
+    bool proceduralGeneration; // Comes from LevelData
 
     [Header("Area Pieces")]
     GameObject[][] allMapPieces;
     public GameObject[] area1MapPieces; // For example city
     public GameObject[] area2MapPieces; // For example swamp
+    GameObject[] levelBasedMapPieces; // Incase there is a premade level
 
     [Header("Transition Pieces")]
     public GameObject[] transitionMapPieces; // These are placed to change the area pieces. For example from city to swamp.
@@ -29,7 +29,7 @@ public class LevelManager : MonoBehaviour
     int currentAreaPieceSet;
 
     [Space(25)]
-    public float mapPieceSpeed; // Be aware of chaning the speed mis game! Can cause gaps between pieces.
+    public float mapPieceSpeed; // Be aware of chaning the speed mid game! Can cause gaps between pieces.
 
     /// Do the map building as a list lenght so that it is not based of time but how many pieces there are.
     /// Make sure there are no gaps.
@@ -97,6 +97,19 @@ public class LevelManager : MonoBehaviour
         lastPieceConnectionPoint = mapPiece.transform.GetChild(0);
         activeMapPieces.Add(mapPiece);
         piecesSinceTransition++;
+    }
+
+    /// <summary>
+    /// Level based piece creation
+    /// </summary>
+    /// <param name="levelPieces">Array of the map pieces in level</param>
+    /// <param name="arrayIndex"></param>
+    void CreateMapPiece(GameObject[] levelPieces, int arrayIndex)
+    {
+        GameObject mapPiece = Instantiate(levelPieces[arrayIndex], lastPieceConnectionPoint.position, Quaternion.identity);
+        lastPieceConnectionPoint = mapPiece.transform.GetChild(0);
+        activeMapPieces.Add(mapPiece);
+        /// Increase here the arrayIndex
     }
 
     void DestroyMapPiece(GameObject mapPiece)
