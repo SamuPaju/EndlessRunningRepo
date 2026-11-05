@@ -37,7 +37,7 @@ struct Action
 
 public class PlayerController : MonoBehaviour
 {
-
+    Animator anim;
     public Transform[] runningLanes;
     int currentLane;
 
@@ -51,6 +51,7 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         playerHealth = GetComponent<PlayerHealth>();
+        anim = GetComponentInChildren<Animator>();
     }
 
 
@@ -117,6 +118,7 @@ public class PlayerController : MonoBehaviour
         {
             if (!action.actionActive)
             {
+                anim.SetTrigger("Slide");
                 StartCoroutine(DoAction(ActionType.Slide));
             }
             else
