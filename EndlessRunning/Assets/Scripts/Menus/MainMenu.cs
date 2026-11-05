@@ -31,9 +31,9 @@ public class MainMenu : MonoBehaviour
         levelSelection.SetActive(true);
     }
 
-    public void StartGame()
+    public void StartGame(int sceneIndex)
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(sceneIndex);
     }
 
     public void QuitGame()
