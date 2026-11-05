@@ -1,17 +1,26 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+
+[Serializable]
+public struct PieceSetHolder
+{
+    public GameObject[] mapPieceSet;
+}
 
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance;
 
-    bool proceduralGeneration; // Comes from LevelData
+    public bool proceduralGeneration; // Comes from LevelData
 
     [Header("Area Pieces")]
+    [Tooltip("Make sure transition pieces are in the first set!")]public PieceSetHolder[] pieceSets;
     GameObject[][] allMapPieces;
     public GameObject[] area1MapPieces; // For example city
     public GameObject[] area2MapPieces; // For example swamp
-    GameObject[] levelBasedMapPieces; // Incase there is a premade level
+    public GameObject[] levelBasedMapPieces; // Incase there is a premade level
+    int arrayIndex;
 
     [Header("Transition Pieces")]
     public GameObject[] transitionMapPieces; // These are placed to change the area pieces. For example from city to swamp.
@@ -45,6 +54,7 @@ public class LevelManager : MonoBehaviour
 
     private void Start()
     {
+        print(pieceSets[1].mapPieceSet[2]);
         allMapPieces = new GameObject[][] {transitionMapPieces, area1MapPieces, area2MapPieces};
         currentAreaPieceSet = 1;
     }
@@ -54,7 +64,10 @@ public class LevelManager : MonoBehaviour
         // This needs to be in fixed update so that there doesn't come gaps between peaces
         if (activeMapPieces.Count < howManyPiecesActiveAtOnce)
         {
-            CreateMapPiece();
+            if (proceduralGeneration)
+                CreateMapPiece();
+            else
+                CreateMapPiece(levelBasedMapPieces);
         }
     }
 
@@ -76,21 +89,21 @@ public class LevelManager : MonoBehaviour
         int mapPieceNumber;
 
         // See if transition piece next
-        if (piecesSinceTransition >= minBeforeChange && Random.value < chancePercentage)
+        if (piecesSinceTransition >= minBeforeChange && UnityEngine.Random.value < chancePercentage)
         {
             pieceSetNumber = 0;
             // get transition piece
-            mapPieceNumber = Random.Range(0, allMapPieces[0].Length);
+            mapPieceNumber = UnityEngine.Random.Range(0, allMapPieces[0].Length);
             piecesSinceTransition = -1; // -1 to counter the increase in the end
 
             // Switch to another piece set
-            currentAreaPieceSet = Random.Range(1, allMapPieces.Length);
+            currentAreaPieceSet = UnityEngine.Random.Range(1, allMapPieces.Length);
         }
         // Else get a random piece from the current set
         else 
         {
             pieceSetNumber = currentAreaPieceSet;
-            mapPieceNumber = Random.Range(0, allMapPieces[currentAreaPieceSet].Length); 
+            mapPieceNumber = UnityEngine.Random.Range(0, allMapPieces[currentAreaPieceSet].Length); 
         }        
 
         GameObject mapPiece = Instantiate(allMapPieces[pieceSetNumber][mapPieceNumber], lastPieceConnectionPoint.position, Quaternion.identity);
@@ -103,13 +116,12 @@ public class LevelManager : MonoBehaviour
     /// Level based piece creation
     /// </summary>
     /// <param name="levelPieces">Array of the map pieces in level</param>
-    /// <param name="arrayIndex"></param>
-    void CreateMapPiece(GameObject[] levelPieces, int arrayIndex)
+    void CreateMapPiece(GameObject[] levelPieces)
     {
         GameObject mapPiece = Instantiate(levelPieces[arrayIndex], lastPieceConnectionPoint.position, Quaternion.identity);
         lastPieceConnectionPoint = mapPiece.transform.GetChild(0);
         activeMapPieces.Add(mapPiece);
-        /// Increase here the arrayIndex
+        arrayIndex++;
     }
 
     void DestroyMapPiece(GameObject mapPiece)
