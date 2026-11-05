@@ -844,6 +844,7 @@ MonoBehaviour:
   coins: 0
   matchEndTime: 5
   endMatch: 0
+  note: Once I get the barrel model done in other class bring it here and make it roll towards player. (Moving obstacle)
 --- !u!1 &1421042789
 GameObject:
   m_ObjectHideFlags: 0
@@ -905,7 +906,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   proceduralGeneration: 0
-  pieceSets:
+  allMapPieces:
   - mapPieceSet:
     - {fileID: 846560348355549819, guid: 1a8bc211382cb864db474d37d6529fba, type: 3}
   - mapPieceSet:
@@ -918,19 +919,15 @@ MonoBehaviour:
     - {fileID: 1869256369919686287, guid: d4058f4661aa22a4da5516aa71c5bef0, type: 3}
     - {fileID: 4296905756800796655, guid: ccfb6696d154e6f4da0177b95243a4c0, type: 3}
     - {fileID: 7460613966752176065, guid: df41152bd8e991a4ba838daca418a1c2, type: 3}
-  area1MapPieces:
+  levelBasedMapPieces:
   - {fileID: 5641838266511198010, guid: 14e91c39cac74af4997fb9bbf3cdcc1c, type: 3}
   - {fileID: 1869256369919686287, guid: d4058f4661aa22a4da5516aa71c5bef0, type: 3}
   - {fileID: 4296905756800796655, guid: ccfb6696d154e6f4da0177b95243a4c0, type: 3}
   - {fileID: 7460613966752176065, guid: df41152bd8e991a4ba838daca418a1c2, type: 3}
-  area2MapPieces:
   - {fileID: 5641838266511198010, guid: 14e91c39cac74af4997fb9bbf3cdcc1c, type: 3}
   - {fileID: 1869256369919686287, guid: d4058f4661aa22a4da5516aa71c5bef0, type: 3}
   - {fileID: 4296905756800796655, guid: ccfb6696d154e6f4da0177b95243a4c0, type: 3}
   - {fileID: 7460613966752176065, guid: df41152bd8e991a4ba838daca418a1c2, type: 3}
-  levelBasedMapPieces: []
-  transitionMapPieces:
-  - {fileID: 846560348355549819, guid: 1a8bc211382cb864db474d37d6529fba, type: 3}
   minBeforeChange: 5
   chancePercentage: 1
   activeMapPieces:

@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
 
     public int matchEndTime = 5;
     public bool endMatch;
-
+    [TextArea(3, 4)] public string note;
     GUIStyle style = new GUIStyle();
 
 
