@@ -28,6 +28,7 @@ public class PlayerHealth : MonoBehaviour
             {
                 criticalState = false;
                 indicator.SetActive(false);
+                PlayerController.Instance.anim.SetBool("Injured", false);
             }
         }
     }
@@ -45,6 +46,7 @@ public class PlayerHealth : MonoBehaviour
         {
             criticalState = true;
             indicator.SetActive(true);
+            PlayerController.Instance.anim.SetBool("Injured", true);
             timer = 0;
         }
     }
