@@ -1,11 +1,13 @@
 using UnityEngine;
 
-
+/// <summary>
+/// Player Controller holds stuff that is needed by other player scripts or if there is needed a connection by other scripts
+/// </summary>
 public class PlayerController : MonoBehaviour
 {
     public static PlayerController Instance;
 
-    public Animator anim;
+    [HideInInspector] public Animator anim;
 
     private void Awake()
     {

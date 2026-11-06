@@ -24,4 +24,6 @@ public class Item : MonoBehaviour
         transform.position.z
     );
     }
+
+    // Here add functions for different items
 }

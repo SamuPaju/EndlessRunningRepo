@@ -23,12 +23,19 @@ struct Action
     public bool actionActive;
     public ActionType actionType;
 
+    /// <summary>
+    /// Set given action active
+    /// </summary>
+    /// <param name="actionType"></param>
     public void Set(ActionType actionType)
     {
         actionActive = true;
         this.actionType = actionType;
     }
 
+    /// <summary>
+    /// Reset action
+    /// </summary>
     public void Reset()
     {
         actionActive = false;
@@ -36,6 +43,9 @@ struct Action
     }
 }
 
+/// <summary>
+/// Handle Player movements and actions
+/// </summary>
 public class PlayerMovement : MonoBehaviour
 {
     public Transform[] runningLanes;
@@ -68,6 +78,69 @@ public class PlayerMovement : MonoBehaviour
 
 
     private void Update()
+    {
+        Movement();
+
+        // If there is a pending action once first action is over, activate the pending action
+        if (!action.actionActive && pendingAction != ActionType.nothing)
+        {
+            StartCoroutine(DoAction(pendingAction));
+            pendingAction = ActionType.nothing;
+        }
+
+
+        //***For Debug***
+        indicator.SetActive(action.actionActive);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        // Wall
+        if (other.CompareTag(obstacleTags[0]))
+        {
+            playerHealth.EnterCriticalState();
+        }
+        // Slide Obstacle
+        else if (other.CompareTag(obstacleTags[1]))
+        {
+            if (action.actionActive && action.actionType == ActionType.Slide)
+            { print("Evade"); }
+            else { playerHealth.EnterCriticalState(); }
+        }
+        // Jump Obstacle
+        else if (other.CompareTag(obstacleTags[2]))
+        {
+            if (action.actionActive && action.actionType == ActionType.Jump)
+            { print("Evade"); }
+            else { playerHealth.EnterCriticalState(); }
+        }
+        // Any evade action Obstacle
+        else if (other.CompareTag(obstacleTags[3]))
+        {
+            if (action.actionActive && action.actionType == ActionType.Jump || action.actionType == ActionType.Slide)
+            { print("Evade"); }
+            else { playerHealth.EnterCriticalState(); }
+        }
+
+        if (other.gameObject.TryGetComponent<Item>(out Item itemScript))
+        {
+            switch (itemScript.itemType)
+            {
+                case ItemType.Coin:
+                    GameManager.Instance.coins++;
+                    break;
+                case ItemType.item1:
+                    print("Other item picked");
+                    break;
+            }
+            Destroy(other.gameObject);
+        }
+    }
+
+    /// <summary>
+    /// Handle movement and make Update cleaner
+    /// </summary>
+    void Movement()
     {
         // Move to left lane
         if (Keyboard.current.aKey.wasPressedThisFrame)
@@ -102,7 +175,6 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        /// Do these with "slight of hand" AKA just animations and triggers
         // Jump
         if (Keyboard.current.wKey.wasPressedThisFrame)
         {
@@ -133,77 +205,17 @@ public class PlayerMovement : MonoBehaviour
                     pendingAction = ActionType.Slide;
             }
         }
-
-        // If there is a pending action once first action is over, activate the pending action
-        if (!action.actionActive && pendingAction != ActionType.nothing)
-        {
-            StartCoroutine(DoAction(pendingAction));
-            pendingAction = ActionType.nothing;
-        }
-
-
-        //***For Debug***
-        indicator.SetActive(action.actionActive);
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        // Wall
-        if (other.CompareTag(obstacleTags[0]))
-        {
-            playerHealth.EnterCriticalState();
-        }
-        // Slide Obstacle
-        else if (other.CompareTag(obstacleTags[1]))
-        {
-            if (action.actionActive && action.actionType == ActionType.Slide)
-            {
-                print("Evade");
-            }
-            else { playerHealth.EnterCriticalState(); }
-        }
-        // Jump Obstacle
-        else if (other.CompareTag(obstacleTags[2]))
-        {
-            if (action.actionActive && action.actionType == ActionType.Jump)
-            {
-                print("Evade");
-            }
-            else { playerHealth.EnterCriticalState(); }
-        }
-        // Any evade action Obstacle
-        else if (other.CompareTag(obstacleTags[3]))
-        {
-            if (action.actionActive && action.actionType == ActionType.Jump || action.actionType == ActionType.Slide)
-            {
-                print("Evade");
-            }
-            else { playerHealth.EnterCriticalState(); }
-        }
-
-        if (other.gameObject.TryGetComponent<Item>(out Item itemScript))
-        {
-            switch (itemScript.itemType)
-            {
-                case ItemType.Coin:
-                    GameManager.Instance.coins++;
-                    break;
-                case ItemType.item1:
-                    print("Other item picked");
-                    break;
-            }
-            Destroy(other.gameObject);
-        }
     }
 
     /// <summary>
-    /// This moves the player to another lane
+    /// This moves the player to another lane smoothly
     /// AI-assisted
     /// </summary>
     /// <param name="currentLane">Witch lane number to move (lane number = runningLanes index)</param>
     IEnumerator SwitchLane(int currentLane)
     {
         yield return new WaitForSeconds(0.1f);
+
         Vector3 startPos = transform.position;
         Vector3 targetPos = new Vector3(runningLanes[currentLane].position.x,
             transform.position.y, runningLanes[currentLane].position.z);
@@ -220,7 +232,10 @@ public class PlayerMovement : MonoBehaviour
         transform.position = targetPos;
     }
 
-
+    /// <summary>
+    /// Activate and perform an action
+    /// </summary>
+    /// <param name="actionType">What action to perform</param>
     IEnumerator DoAction(ActionType actionType)
     {
         action.Set(actionType);
