@@ -177,9 +177,17 @@ public class PlayerController : MonoBehaviour
             else { playerHealth.EnterCriticalState(); }
         }
 
-        if (other.CompareTag("Coin"))
+        if (other.gameObject.TryGetComponent<Item>(out Item itemScript))
         {
-            GameManager.Instance.coins++;
+            switch (itemScript.itemType)
+            {
+                case ItemType.Coin:
+                    GameManager.Instance.coins++;
+                    break;
+                case ItemType.item1:
+                    print("Other item picked");
+                    break;
+            }
             Destroy(other.gameObject);
         }
     }

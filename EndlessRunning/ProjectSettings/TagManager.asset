@@ -8,7 +8,6 @@ TagManager:
   - JumpObstacle
   - SlideObstacle
   - HighLowObstacle
-  - Coin
   layers:
   - Default
   - TransparentFX
