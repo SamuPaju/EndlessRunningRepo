@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,7 +15,7 @@ public class GameManager : MonoBehaviour
     // Maybe combination of time or disance and money/score.
 
     // Base score with time (more adjustable and more easily measured than distance in this game)
-    //  and also more score can begathered with "money" pickups.
+    //  and also more score can be gathered with "money" pickups.
 
     float score;
 
@@ -56,6 +57,16 @@ public class GameManager : MonoBehaviour
         {
             EndMatch();
         }
+
+        // For pause menu (ONLY in single player)
+        //if (Keyboard.current.oKey.wasPressedThisFrame)
+        //{
+        //    Time.timeScale = 0;
+        //}
+        //if (Keyboard.current.pKey.wasPressedThisFrame)
+        //{
+        //    Time.timeScale = 1;
+        //}
     }
 
     void EndMatch()
