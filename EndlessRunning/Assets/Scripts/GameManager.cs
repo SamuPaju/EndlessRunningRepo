@@ -18,16 +18,18 @@ public class GameManager : MonoBehaviour
     // Base score with time (more adjustable and more easily measured than distance in this game)
     //  and also more score can be gathered with "money" pickups.
 
-    [Header("Pause menu")]
+    [Header("Menus")]
     public bool pause;
     public bool multiplayer;
     public GameObject pauseMenuScreen;
+    public GameObject winMenuScreen;
+    public GameObject gameOverMenuScreen;
 
     [Header("Score")]
-    float score;
-    float gameTime; // used in calculating the score
     public float multiplier = 1;
-    public int coins; // Maybe move to player controller
+    float score;
+    float gameTime; // Used in calculating the score
+    public int coins; /// Maybe move to player controller
 
     public int matchEndTime = 5;
 
@@ -50,7 +52,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        PauseMenu(false);
+        CloseMenus();
     }
 
     private void Update()
@@ -60,20 +62,23 @@ public class GameManager : MonoBehaviour
         // Level ending
         if (endMatch && Time.time >= matchEndTime)
         {
-            EndMatch();
+            EndMatch(false);
         }
 
         // Pause menu
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            pause = !pause;
-            PauseMenu(pause);
+            if (!pause)
+                OpenMenu(1);
+            else CloseMenus();
         }
     }
 
-    void EndMatch()
+    void EndMatch(bool win)
     {
-        Time.timeScale = 0;
+        if (win)
+            OpenMenu(2);
+        else OpenMenu(3);
         CalculateScore();
     }
 
@@ -85,24 +90,45 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Turn on and off the pause menu
+    /// Opens wanted menu
     /// </summary>
-    /// <param name="active">True to turn pause menu on</param>
-    public void PauseMenu(bool active)
+    /// <param name="menuNumber">Menu number tells which menu to open (1 = Pause, 2 = Win, 3 = Game Over)</param>
+    public void OpenMenu(int menuNumber)
     {
-        pauseMenuScreen.SetActive(active);
-
-        // ONLY in single player
-        if (!multiplayer)
+        switch (menuNumber)
         {
-            if (active)
-                Time.timeScale = 0;
-            else
-                Time.timeScale = 1;
+            case 1:
+                pauseMenuScreen.SetActive(true);
+                break;
+            case 2:
+                winMenuScreen.SetActive(true);
+                // Set score here
+                break;
+            case 3:
+                gameOverMenuScreen.SetActive(true);
+                // Set score here
+                break;
+            default:
+                Debug.LogError("Improper menu number given!");
+                break;
         }
+
         /// Remember to take out controls utleast in multiplayer (Don't know if it needs to be done in singleplayer)
 
-        pause = active; // This is here so the button in pause menu also changes the pause value
+        if (!multiplayer) Time.timeScale = 0;
+        pause = true;
+    }
+    /// <summary>
+    /// Close all menus
+    /// </summary>
+    public void CloseMenus()
+    {
+        pauseMenuScreen.SetActive(false);
+        winMenuScreen.SetActive(false);
+        gameOverMenuScreen.SetActive(false);
+
+        if (!multiplayer) Time.timeScale = 1;
+        pause = false;
     }
 
     /// <summary>
@@ -111,6 +137,13 @@ public class GameManager : MonoBehaviour
     public void ReturnMainMenu()
     {
         SceneManager.LoadScene(0);
+    }
+    /// <summary>
+    /// Restarts the level
+    /// </summary>
+    public void RestartLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void OnGUI()
