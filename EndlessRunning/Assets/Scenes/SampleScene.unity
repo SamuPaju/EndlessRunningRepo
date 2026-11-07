@@ -1642,7 +1642,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8983686897998530398, guid: c5ae83e606c542444b191162dfb726c0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 37.2
+      value: 33.32
       objectReference: {fileID: 0}
     - target: {fileID: 8983686897998530398, guid: c5ae83e606c542444b191162dfb726c0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1742,7 +1742,6 @@ GameObject:
   - component: {fileID: 876398356}
   - component: {fileID: 876398359}
   - component: {fileID: 876398358}
-  - component: {fileID: 876398357}
   m_Layer: 0
   m_Name: IndicatorActionActive
   m_TagString: Untagged
@@ -1765,27 +1764,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1554040963}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &876398357
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 876398355}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &876398358
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2647,7 +2625,9 @@ MonoBehaviour:
   multiplayer: 0
   pauseMenuScreen: {fileID: 330316291}
   winMenuScreen: {fileID: 1548899139}
+  winScoreText: {fileID: 420964915}
   gameOverMenuScreen: {fileID: 642346750}
+  gameOverScoreText: {fileID: 61798665}
   multiplier: 1
   coins: 0
   matchEndTime: 5
@@ -3584,6 +3564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   recoverytime: 3
+  allowDeath: 1
   indicator: {fileID: 1703170854}
 --- !u!114 &1554040968
 MonoBehaviour:
@@ -3621,7 +3602,6 @@ GameObject:
   - component: {fileID: 1703170858}
   - component: {fileID: 1703170857}
   - component: {fileID: 1703170856}
-  - component: {fileID: 1703170855}
   m_Layer: 0
   m_Name: IndicatorCriticalState
   m_TagString: Untagged
@@ -3629,27 +3609,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!65 &1703170855
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1703170854}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1703170856
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4166,7 +4125,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7119529186390226572, guid: fabf8465b1b6bf246b1ca77364ca935e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 64.5
+      value: 60.4
       objectReference: {fileID: 0}
     - target: {fileID: 7119529186390226572, guid: fabf8465b1b6bf246b1ca77364ca935e, type: 3}
       propertyPath: m_LocalRotation.w

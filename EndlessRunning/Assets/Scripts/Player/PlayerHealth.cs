@@ -11,6 +11,8 @@ public class PlayerHealth : MonoBehaviour
     public float recoverytime;
     float timer;
 
+    [Header("Debug")]
+    public bool allowDeath;
     [SerializeField] GameObject indicator;
 
     private void Start()
@@ -34,12 +36,13 @@ public class PlayerHealth : MonoBehaviour
     }
 
     /// <summary>
-    /// Enter into critical state
+    /// Enter into critical state and die if already in there
     /// </summary>
     public void EnterCriticalState()
     {
         if (criticalState)
         {
+            if (allowDeath) GameManager.Instance.EndMatch(false);
             print("Death");
         }
         else

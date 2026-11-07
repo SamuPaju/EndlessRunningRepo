@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -23,12 +24,15 @@ public class GameManager : MonoBehaviour
     public bool multiplayer;
     public GameObject pauseMenuScreen;
     public GameObject winMenuScreen;
+    public TextMeshProUGUI winScoreText;
     public GameObject gameOverMenuScreen;
+    public TextMeshProUGUI gameOverScoreText;
 
     [Header("Score")]
     public float multiplier = 1;
     float score;
     float gameTime; // Used in calculating the score
+    float realtime; // Used in checking the real time that has passed in current run
     public int coins; /// Maybe move to player controller
 
     public int matchEndTime = 5;
@@ -52,15 +56,19 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        // Make sure times are zero at start
+        realtime = 0;
+        gameTime = 0;
         CloseMenus();
     }
 
     private void Update()
     {
+        realtime += Time.deltaTime;
         gameTime += Time.deltaTime * multiplier;
 
         // Level ending
-        if (endMatch && Time.time >= matchEndTime)
+        if (endMatch && realtime >= matchEndTime)
         {
             EndMatch(false);
         }
@@ -74,19 +82,19 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void EndMatch(bool win)
+    public void EndMatch(bool win)
     {
         if (win)
             OpenMenu(2);
         else OpenMenu(3);
-        CalculateScore();
     }
 
-    void CalculateScore()
+    int CalculateScore()
     {
         score = gameTime * 10;
         score += coins * 5;
         print(score);
+        return (int)score;
     }
 
     /// <summary>
@@ -102,11 +110,11 @@ public class GameManager : MonoBehaviour
                 break;
             case 2:
                 winMenuScreen.SetActive(true);
-                // Set score here
+                winScoreText.text = "Your score: " + CalculateScore();
                 break;
             case 3:
                 gameOverMenuScreen.SetActive(true);
-                // Set score here
+                gameOverScoreText.text = "Your score: " + CalculateScore();
                 break;
             default:
                 Debug.LogError("Improper menu number given!");
@@ -148,7 +156,7 @@ public class GameManager : MonoBehaviour
 
     private void OnGUI()
     {
-        GUI.Label(new Rect(0, 0, 250, 100),"Time with Time.time: " + Time.time.ToString(), style);
+        GUI.Label(new Rect(0, 0, 250, 100),"Real Time: " + realtime.ToString(), style);
         GUI.Label(new Rect(0, 50, 250, 100),"Game Time: " + gameTime.ToString(), style);
     }
 }
