@@ -26,7 +26,7 @@ public class GameManager : MonoBehaviour
     [Header("Score")]
     float score;
     float gameTime; // used in calculating the score
-    float multiplier = 1;
+    public float multiplier = 1;
     public int coins; // Maybe move to player controller
 
     public int matchEndTime = 5;

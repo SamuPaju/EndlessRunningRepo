@@ -127,10 +127,11 @@ public class PlayerMovement : MonoBehaviour
             switch (itemScript.itemType)
             {
                 case ItemType.Coin:
-                    GameManager.Instance.coins++;
+                    itemScript.AddMoney(1);
                     break;
                 case ItemType.item1:
                     print("Other item picked");
+                    StartCoroutine(itemScript.ScoreMultiplierEvent(2, 5f));
                     break;
             }
             Destroy(other.gameObject);

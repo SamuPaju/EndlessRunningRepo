@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Item : MonoBehaviour
@@ -25,5 +26,27 @@ public class Item : MonoBehaviour
     );
     }
 
-    // Here add functions for different items
+    // Here add functions for different items and collectables
+    /// <summary>
+    /// Add coins to game manager
+    /// </summary>
+    /// <param name="amount"></param>
+    public void AddMoney(int amount)
+    {
+        GameManager.Instance.coins += amount;
+    }
+
+    /// <summary>
+    /// Do an event where player gets more score for a limited time
+    /// </summary>
+    /// <param name="amount">What multiplier should be (1 is default, 2 is double)</param>
+    /// <param name="duration">How many seconds</param>
+    public IEnumerator ScoreMultiplierEvent(float amount, float duration)
+    {
+        GameManager.Instance.multiplier = amount;
+        // Add effects here
+        yield return new WaitForSeconds(duration);
+        // Reset / Stop event
+        GameManager.Instance.multiplier = 1;
+    }
 }
