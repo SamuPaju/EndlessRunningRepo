@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -17,16 +18,20 @@ public class GameManager : MonoBehaviour
     // Base score with time (more adjustable and more easily measured than distance in this game)
     //  and also more score can be gathered with "money" pickups.
 
+    [Header("Pause menu")]
+    public bool pause;
+    public bool multiplayer;
+    public GameObject pauseMenuScreen;
+
+    [Header("Score")]
     float score;
-
-
-    float realTime; // Used in checking the real time that has passed in current run
-
     float gameTime; // used in calculating the score
     float multiplier = 1;
     public int coins; // Maybe move to player controller
 
     public int matchEndTime = 5;
+
+    [Header("Debug")]
     public bool endMatch;
     [TextArea(3, 4)] public string note;
     GUIStyle style = new GUIStyle();
@@ -45,28 +50,25 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        
+        PauseMenu(false);
     }
 
     private void Update()
     {
-        realTime += Time.deltaTime;
         gameTime += Time.deltaTime * multiplier;
 
-        if (endMatch && realTime >= matchEndTime)
+        // Level ending
+        if (endMatch && Time.time >= matchEndTime)
         {
             EndMatch();
         }
 
-        // For pause menu (ONLY in single player)
-        //if (Keyboard.current.oKey.wasPressedThisFrame)
-        //{
-        //    Time.timeScale = 0;
-        //}
-        //if (Keyboard.current.pKey.wasPressedThisFrame)
-        //{
-        //    Time.timeScale = 1;
-        //}
+        // Pause menu
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            pause = !pause;
+            PauseMenu(pause);
+        }
     }
 
     void EndMatch()
@@ -82,9 +84,38 @@ public class GameManager : MonoBehaviour
         print(score);
     }
 
+    /// <summary>
+    /// Turn on and off the pause menu
+    /// </summary>
+    /// <param name="active">True to turn pause menu on</param>
+    public void PauseMenu(bool active)
+    {
+        pauseMenuScreen.SetActive(active);
+
+        // ONLY in single player
+        if (!multiplayer)
+        {
+            if (active)
+                Time.timeScale = 0;
+            else
+                Time.timeScale = 1;
+        }
+        /// Remember to take out controls utleast in multiplayer (Don't know if it needs to be done in singleplayer)
+
+        pause = active; // This is here so the button in pause menu also changes the pause value
+    }
+
+    /// <summary>
+    /// Returns player to main menu
+    /// </summary>
+    public void ReturnMainMenu()
+    {
+        SceneManager.LoadScene(0);
+    }
+
     private void OnGUI()
     {
-        GUI.Label(new Rect(0, 0, 250, 100), "Real Time: " + realTime.ToString(), style);
+        GUI.Label(new Rect(0, 0, 250, 100),"Time with Time.time: " + Time.time.ToString(), style);
         GUI.Label(new Rect(0, 50, 250, 100),"Game Time: " + gameTime.ToString(), style);
     }
 }
