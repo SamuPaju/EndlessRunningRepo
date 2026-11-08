@@ -49,4 +49,14 @@ public class Item : MonoBehaviour
         // Reset / Stop event
         GameManager.Instance.multiplier = 1;
     }
+
+    public void CoinMagnet()
+    {
+        // Get all coins
+
+        // in foreach loop check if they are close enough to player
+            // if are, bring them little closer to player
+    }
+
+
 }

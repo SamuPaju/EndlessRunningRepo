@@ -93,6 +93,9 @@ public class GameManager : MonoBehaviour
     {
         score = gameTime * 10;
         score += coins * 5;
+
+        /// Add more score based on evades made
+
         print(score);
         return (int)score;
     }

@@ -125,24 +125,6 @@ public class PlayerMovement : MonoBehaviour
             { print("Evade"); }
             else { playerHealth.EnterCriticalState(); }
         }
-
-        if (other.gameObject.TryGetComponent<Item>(out Item itemScript))
-        {
-            switch (itemScript.itemType)
-            {
-                case ItemType.Coin:
-                    itemScript.AddMoney(1);
-                    break;
-                case ItemType.item1:
-                    print("Other item picked");
-                    StartCoroutine(itemScript.ScoreMultiplierEvent(2, 5f));
-                    break;
-            }
-            Destroy(other.gameObject);
-        }
-
-        // If hitted a win barrier end game with win
-        if (other.CompareTag("WinBarrier")) { GameManager.Instance.EndMatch(true); }
     }
 
     /// <summary>

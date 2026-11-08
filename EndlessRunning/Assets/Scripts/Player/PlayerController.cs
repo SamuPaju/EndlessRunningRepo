@@ -17,4 +17,26 @@ public class PlayerController : MonoBehaviour
 
         anim = GetComponentInChildren<Animator>();
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        // Check items and collectables
+        if (other.gameObject.TryGetComponent<Item>(out Item itemScript))
+        {
+            switch (itemScript.itemType)
+            {
+                case ItemType.Coin:
+                    itemScript.AddMoney(1);
+                    break;
+                case ItemType.item1:
+                    print("Other item picked");
+                    StartCoroutine(itemScript.ScoreMultiplierEvent(2, 5f));
+                    break;
+            }
+            Destroy(other.gameObject);
+        }
+
+        // If hitted a win barrier end game with win
+        if (other.CompareTag("WinBarrier")) { GameManager.Instance.EndMatch(true); }
+    }
 }
