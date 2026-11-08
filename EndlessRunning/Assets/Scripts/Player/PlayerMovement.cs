@@ -57,6 +57,10 @@ public class PlayerMovement : MonoBehaviour
     public string[] obstacleTags;
     PlayerHealth playerHealth;
 
+    [Header("Jump")]
+    public float jumpHeight = 3f;
+    [SerializeField] float jumpDuration = 0.8f;
+
     [Header("Action timers")]
     [SerializeField] float slideTime = 1.1f;
     [SerializeField] float jumpTime = 1f;
@@ -212,31 +216,6 @@ public class PlayerMovement : MonoBehaviour
     }
 
     /// <summary>
-    /// This moves the player to another lane smoothly
-    /// AI-assisted
-    /// </summary>
-    /// <param name="currentLane">Witch lane number to move (lane number = runningLanes index)</param>
-    IEnumerator SwitchLane(int currentLane)
-    {
-        yield return new WaitForSeconds(0.1f);
-
-        Vector3 startPos = transform.position;
-        Vector3 targetPos = new Vector3(runningLanes[currentLane].position.x,
-            transform.position.y, runningLanes[currentLane].position.z);
-
-        float duration = switchLaneTime;
-        float elapsedTime = 0f;
-
-        while (elapsedTime < duration)
-        {
-            transform.position = Vector3.Lerp(startPos, targetPos, elapsedTime / duration);
-            elapsedTime += Time.deltaTime;
-            yield return null;
-        }
-        transform.position = targetPos;
-    }
-
-    /// <summary>
     /// Activate and perform an action
     /// </summary>
     /// <param name="actionType">What action to perform</param>
@@ -262,7 +241,7 @@ public class PlayerMovement : MonoBehaviour
                 break;
             case ActionType.Jump:
                 PlayerController.Instance.anim.SetTrigger("Jump");
-                // Raise up
+                StartCoroutine(DoJump());
                 Debug.LogWarning(action.actionType.ToString());
                 yield return new WaitForSeconds(jumpTime);
                 break;
@@ -274,5 +253,66 @@ public class PlayerMovement : MonoBehaviour
         }
 
         action.Reset();
+    }
+
+    /// <summary>
+    /// This moves the player to another lane smoothly
+    /// AI-assisted
+    /// </summary>
+    /// <param name="currentLane">Witch lane number to move (lane number = runningLanes index)</param>
+    IEnumerator SwitchLane(int currentLane)
+    {
+        yield return new WaitForSeconds(0.1f);
+
+        Vector3 startPos = transform.position;
+        Vector3 targetPos = new Vector3(runningLanes[currentLane].position.x,
+            transform.position.y, runningLanes[currentLane].position.z);
+
+        float duration = switchLaneTime;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < duration)
+        {
+            transform.position = Vector3.Lerp(startPos, targetPos, elapsedTime / duration);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        transform.position = targetPos;
+    }
+
+    /// <summary>
+    /// Makes player jump higher
+    /// *AI assisted*
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator DoJump()
+    {
+        float startPosY = transform.position.y;
+        float timer = 0f;
+
+        while (timer < jumpDuration)
+        {
+            timer += Time.deltaTime;
+
+            float progress = timer / jumpDuration;
+
+            // With sin do an arching motion
+            float height = Mathf.Sin(progress * Mathf.PI) * jumpHeight;
+
+            transform.position = new Vector3(
+                transform.position.x,
+                startPosY + height,
+                transform.position.z
+            );
+
+            yield return null;
+        }
+
+        // Reset position
+        transform.position = new Vector3(
+            transform.position.x,
+            startPosY,
+            transform.position.z
+        );
     }
 }

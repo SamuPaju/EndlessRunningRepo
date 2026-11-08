@@ -3588,6 +3588,8 @@ MonoBehaviour:
   - SlideObstacle
   - JumpObstacle
   - HighLowObstacle
+  jumpHeight: 2
+  jumpDuration: 0.8
   slideTime: 1.1
   jumpTime: 1
   switchLaneTime: 0.3
