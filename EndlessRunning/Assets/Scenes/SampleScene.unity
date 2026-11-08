@@ -2946,6 +2946,7 @@ MonoBehaviour:
   howManyPiecesActiveAtOnce: 4
   lastPieceConnectionPoint: {fileID: 8898922456895319754}
   deletePoint: {fileID: 1328540516}
+  winBarrier: {fileID: 6367262524366570886, guid: a8a689058b1b27c4896d8f1763dedb95, type: 3}
   mapPieceSpeed: 20
 --- !u!4 &1431083096
 Transform:

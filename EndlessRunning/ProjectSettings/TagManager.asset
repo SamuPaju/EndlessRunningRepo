@@ -8,6 +8,7 @@ TagManager:
   - JumpObstacle
   - SlideObstacle
   - HighLowObstacle
+  - WinBarrier
   layers:
   - Default
   - TransparentFX

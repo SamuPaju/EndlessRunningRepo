@@ -136,6 +136,9 @@ public class PlayerMovement : MonoBehaviour
             }
             Destroy(other.gameObject);
         }
+
+        // If hitted a win barrier end game with win
+        if (other.CompareTag("WinBarrier")) { GameManager.Instance.EndMatch(true); }
     }
 
     /// <summary>

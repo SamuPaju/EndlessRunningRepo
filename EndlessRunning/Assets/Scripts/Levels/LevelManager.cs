@@ -38,6 +38,7 @@ public class LevelManager : MonoBehaviour
     int currentAreaPieceSet;
 
     [Space(25)]
+    [SerializeField] GameObject winBarrier;
     public float mapPieceSpeed; // Be aware of chaning the speed mid game! Can cause gaps between pieces.
 
     /// Do the map building as a list lenght so that it is not based of time but how many pieces there are.
@@ -119,9 +120,12 @@ public class LevelManager : MonoBehaviour
     /// <param name="levelPieces">Array of the map pieces in level</param>
     void CreateMapPiece(GameObject[] levelPieces)
     {
-        if (arrayIndex >= levelPieces.Length)
-        {
-            return;
+        // Don't try to create pieces out of index
+        if (arrayIndex >= levelPieces.Length) { return; }
+        // Place win barrier with some buffer
+        else if (arrayIndex == levelPieces.Length - 3) 
+        { 
+            Instantiate(winBarrier, lastPieceConnectionPoint.position, Quaternion.identity, lastPieceConnectionPoint); 
         }
         GameObject mapPiece = Instantiate(levelPieces[arrayIndex], lastPieceConnectionPoint.position, Quaternion.identity);
         lastPieceConnectionPoint = mapPiece.transform.GetChild(0);
