@@ -8,9 +8,9 @@ using System.Collections;
 /// </summary>
 enum ActionType
 {
-    nothing,
-    switchLaneLeft,
-    switchLaneRight,
+    Nothing,
+    SwitchLaneLeft,
+    SwitchLaneRight,
     Jump,
     Slide
 }
@@ -39,7 +39,7 @@ struct Action
     public void Reset()
     {
         actionActive = false;
-        actionType = ActionType.nothing;
+        actionType = ActionType.Nothing;
     }
 }
 
@@ -52,7 +52,7 @@ public class PlayerMovement : MonoBehaviour
     int currentLane;
 
     Action action;
-    ActionType pendingAction = ActionType.nothing;
+    ActionType pendingAction = ActionType.Nothing;
 
     public string[] obstacleTags;
     PlayerHealth playerHealth;
@@ -86,10 +86,10 @@ public class PlayerMovement : MonoBehaviour
         Movement();
 
         // If there is a pending action once first action is over, activate the pending action
-        if (!action.actionActive && pendingAction != ActionType.nothing)
+        if (!action.actionActive && pendingAction != ActionType.Nothing)
         {
             StartCoroutine(DoAction(pendingAction));
-            pendingAction = ActionType.nothing;
+            pendingAction = ActionType.Nothing;
         }
 
 
@@ -138,13 +138,13 @@ public class PlayerMovement : MonoBehaviour
             if (currentLane > 0)
             {
                 if (!action.actionActive)
-                    StartCoroutine(DoAction(ActionType.switchLaneLeft));
+                    StartCoroutine(DoAction(ActionType.SwitchLaneLeft));
                 else///Check that if done twice the value of currentLane is already changed
                 {
-                    if (pendingAction == ActionType.switchLaneRight)
-                        pendingAction = ActionType.nothing;
+                    if (pendingAction == ActionType.SwitchLaneRight)
+                        pendingAction = ActionType.Nothing;
                     else
-                        pendingAction = ActionType.switchLaneLeft;
+                        pendingAction = ActionType.SwitchLaneLeft;
                 }
             }
         }
@@ -154,13 +154,13 @@ public class PlayerMovement : MonoBehaviour
             if (currentLane < runningLanes.Length - 1)
             {
                 if (!action.actionActive)
-                    StartCoroutine(DoAction(ActionType.switchLaneRight));
+                    StartCoroutine(DoAction(ActionType.SwitchLaneRight));
                 else///Check that if done twice the value of currentLane is already changed
                 {
-                    if (pendingAction == ActionType.switchLaneLeft)
-                        pendingAction = ActionType.nothing;
+                    if (pendingAction == ActionType.SwitchLaneLeft)
+                        pendingAction = ActionType.Nothing;
                     else
-                        pendingAction = ActionType.switchLaneRight;
+                        pendingAction = ActionType.SwitchLaneRight;
                 }
             }
         }
@@ -175,7 +175,7 @@ public class PlayerMovement : MonoBehaviour
             else
             {
                 if (pendingAction == ActionType.Slide)
-                    pendingAction = ActionType.nothing;
+                    pendingAction = ActionType.Nothing;
                 else
                     pendingAction = ActionType.Jump;
             }
@@ -190,7 +190,7 @@ public class PlayerMovement : MonoBehaviour
             else
             {
                 if (pendingAction == ActionType.Jump)
-                    pendingAction = ActionType.nothing;
+                    pendingAction = ActionType.Nothing;
                 else
                     pendingAction = ActionType.Slide;
             }
@@ -207,14 +207,14 @@ public class PlayerMovement : MonoBehaviour
 
         switch (actionType)
         {
-            case ActionType.switchLaneLeft: // With this the wait must be after changing currentLane value
+            case ActionType.SwitchLaneLeft: // With this the wait must be after changing currentLane value
                 PlayerController.Instance.anim.SetTrigger("MoveL");
                 Debug.LogWarning(action.actionType.ToString());
                 currentLane--;
                 StartCoroutine(SwitchLane(currentLane));
                 yield return new WaitForSeconds(switchLaneTime);
                 break;
-            case ActionType.switchLaneRight: // With this the wait must be after changing currentLane value
+            case ActionType.SwitchLaneRight: // With this the wait must be after changing currentLane value
                 PlayerController.Instance.anim.SetTrigger("MoveR");
                 Debug.LogWarning(action.actionType.ToString());
                 currentLane++;

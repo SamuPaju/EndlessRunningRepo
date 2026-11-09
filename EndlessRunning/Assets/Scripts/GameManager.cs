@@ -167,5 +167,6 @@ public class GameManager : MonoBehaviour
 public enum ItemType
 {
     Coin,
-    item1
+    Item1,
+    CoinMagnet
 }
