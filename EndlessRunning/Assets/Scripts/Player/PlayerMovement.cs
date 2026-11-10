@@ -108,21 +108,21 @@ public class PlayerMovement : MonoBehaviour
         else if (other.CompareTag(obstacleTags[1]))
         {
             if (action.actionActive && action.actionType == ActionType.Slide)
-            { print("Evade"); }
+            { GameManager.Instance.evades++; }
             else { playerHealth.EnterCriticalState(); }
         }
         // Jump Obstacle
         else if (other.CompareTag(obstacleTags[2]))
         {
             if (action.actionActive && action.actionType == ActionType.Jump)
-            { print("Evade"); }
+            { GameManager.Instance.evades++; }
             else { playerHealth.EnterCriticalState(); }
         }
         // Any evade action Obstacle
         else if (other.CompareTag(obstacleTags[3]))
         {
             if (action.actionActive && action.actionType == ActionType.Jump || action.actionType == ActionType.Slide)
-            { print("Evade"); }
+            { GameManager.Instance.evades++; }
             else { playerHealth.EnterCriticalState(); }
         }
     }

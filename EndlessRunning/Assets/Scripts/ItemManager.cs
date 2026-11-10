@@ -83,7 +83,7 @@ public class ItemManager : MonoBehaviour
     }
     IEnumerator GoToPlayer(Item item)
     {
-        float speed = 25;
+        float speed = 30;
 
         while (item != null)
         {
