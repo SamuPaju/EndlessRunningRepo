@@ -12,12 +12,12 @@ public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance;
 
-    public bool proceduralGeneration; // Comes from LevelData
+    public bool proceduralGeneration;
 
     [Header("Area Pieces")]
     [Tooltip("Make sure transition pieces are in the first set!")]
     public PieceSetHolder[] allMapPieces;
-    public GameObject[] levelBasedMapPieces; // Incase there is a premade level
+    public GameObject[] levelBasedMapPieces; // Here premade level
     int arrayIndex;
 
     [Header("Transition Pieces")]

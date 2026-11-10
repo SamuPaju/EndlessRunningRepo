@@ -3527,6 +3527,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bcde617aa2b31c4fbffdbd15823a81e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemManager
+  scoreMultiplierEventFlag: 0
+  coinMagnetFlag: 0
+  speed: 30
 --- !u!1001 &1349782761
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -22,6 +22,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void Update()
     {
+        // Get out of critical state after a short time
         if (criticalState)
         {
             timer += Time.deltaTime;
@@ -40,11 +41,13 @@ public class PlayerHealth : MonoBehaviour
     /// </summary>
     public void EnterCriticalState()
     {
+        // If already in critical state die
         if (criticalState)
         {
             if (allowDeath) GameManager.Instance.EndMatch(false);
             print("Death");
         }
+        // Else enter critical state
         else
         {
             criticalState = true;

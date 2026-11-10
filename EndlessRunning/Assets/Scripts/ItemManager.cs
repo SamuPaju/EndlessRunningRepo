@@ -13,6 +13,13 @@ public class ItemManager : MonoBehaviour
 {
     public static ItemManager Instance;
 
+    [Header("Flags")] // These are to stop errors or bugs from happening with multiple calls
+    public bool scoreMultiplierEventFlag;
+    public bool coinMagnetFlag;
+
+    [Header("Coin Magnet")]
+    [SerializeField] float speed = 30;
+
     private void Awake()
     {
         if (Instance != null && Instance != this) 
@@ -38,6 +45,8 @@ public class ItemManager : MonoBehaviour
     /// <param name="duration">How many seconds</param>
     public IEnumerator ScoreMultiplierEvent(float amount, float duration)
     {
+        if (scoreMultiplierEventFlag) yield break;
+
         GameManager.Instance.multiplier = amount;
         // Add effects here
         yield return new WaitForSeconds(duration);
@@ -45,12 +54,12 @@ public class ItemManager : MonoBehaviour
         GameManager.Instance.multiplier = 1;
     }
 
+    /// <summary>
+    /// For a short time detect close enough coins and sent them to player
+    /// </summary>
     public IEnumerator CoinMagnet()
     {
-        // Get all coins
-
-        // in foreach loop check if they are close enough to player
-        // if are, bring them little closer to player
+        if (coinMagnetFlag) yield break;
 
         float timer = 0;
         float duration = 5f;
@@ -81,10 +90,12 @@ public class ItemManager : MonoBehaviour
             yield return null;
         }
     }
+    /// <summary>
+    /// Bring coin to player smoothly
+    /// </summary>
+    /// <param name="item">Specific coin item</param>
     IEnumerator GoToPlayer(Item item)
     {
-        float speed = 30;
-
         while (item != null)
         {
             Transform target = PlayerController.Instance.transform;
@@ -95,4 +106,7 @@ public class ItemManager : MonoBehaviour
             yield return null;
         }
     }
+
+
+    // Invulnerable player?
 }
