@@ -56,7 +56,6 @@ public class LevelManager : MonoBehaviour
     private void FixedUpdate()
     {
         // This needs to be in fixed update so that there doesn't come gaps between peaces
-            // Might not be the case. Needs testing.
         if (activeMapPieces.Count < howManyPiecesActiveAtOnce)
         {
             if (proceduralGeneration)

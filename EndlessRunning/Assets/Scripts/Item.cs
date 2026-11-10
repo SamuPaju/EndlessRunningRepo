@@ -17,7 +17,7 @@ public class Item : MonoBehaviour
     {
         transform.Rotate(0, rotationSpeed * Time.deltaTime, 0);
 
-        // This "bounce" code is from AI
+        // With sin do a bouncing motion
         transform.position = new Vector3(
         transform.position.x,
         startPosY + Mathf.Sin(Time.time * 2f) * 0.25f,

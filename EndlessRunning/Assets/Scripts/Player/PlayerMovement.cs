@@ -59,6 +59,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Jump")]
     public float jumpHeight = 3f;
+    [SerializeField] float jumpSpeed = 3f;
     [SerializeField] float jumpDuration = 0.8f;
 
     [Header("Action timers")]
@@ -234,12 +235,12 @@ public class PlayerMovement : MonoBehaviour
                 break;
         }
 
-        action.Reset();
+        action.Reset(); // Maybe also add this to action performing so that safe time ends little before landing
+                        //  so if player hits object while evading it counts it? Just be careful with it. Don't be too merciless.
     }
 
     /// <summary>
     /// This moves the player to another lane smoothly
-    /// AI-assisted
     /// </summary>
     /// <param name="currentLane">Witch lane number to move (lane number = runningLanes index)</param>
     IEnumerator SwitchLane(int currentLane)
@@ -264,7 +265,6 @@ public class PlayerMovement : MonoBehaviour
 
     /// <summary>
     /// Makes player jump higher
-    /// *AI assisted*
     /// </summary>
     /// <returns></returns>
     IEnumerator DoJump()
@@ -279,7 +279,7 @@ public class PlayerMovement : MonoBehaviour
             float progress = timer / jumpDuration;
 
             // With sin do an arching motion
-            float height = Mathf.Sin(progress * Mathf.PI) * jumpHeight;
+            float height = Mathf.Sin(progress * jumpSpeed) * jumpHeight;
 
             transform.position = new Vector3(
                 transform.position.x,

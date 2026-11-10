@@ -27,8 +27,6 @@ public class ItemManager : MonoBehaviour
         Instance = this;
     }
 
-    /// Maybe put some flags (in here now) to prevent multiple item event at the same time
-
     /// <summary>
     /// Add coins to game manager
     /// </summary>
@@ -69,11 +67,12 @@ public class ItemManager : MonoBehaviour
         {
             timer += Time.deltaTime;
 
-            for (int i = items.Count - 1; i >= 0; i--)
+            for (int i = items.Count - 1; i >= 0; i--) // Go backwards to prevent errors from missing reference (Because removing items from list)
             {
-                Item item = items[i];
+                Item item = items[i]; // Get the curren item in more simpler form
 
-                if (item == null)
+                // Make sure null items are removed
+                if (item == null) 
                 {
                     items.RemoveAt(i);
                     continue;
@@ -96,7 +95,7 @@ public class ItemManager : MonoBehaviour
     /// <param name="item">Specific coin item</param>
     IEnumerator GoToPlayer(Item item)
     {
-        while (item != null)
+        while (item != null) // This might stop the coroutine when object is deleted if it hasn't already done it
         {
             Transform target = PlayerController.Instance.transform;
 
