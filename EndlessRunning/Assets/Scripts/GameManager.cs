@@ -163,10 +163,3 @@ public class GameManager : MonoBehaviour
         GUI.Label(new Rect(0, 50, 250, 100),"Game Time: " + gameTime.ToString(), style);
     }
 }
-
-public enum ItemType
-{
-    Coin,
-    Item1,
-    CoinMagnet
-}

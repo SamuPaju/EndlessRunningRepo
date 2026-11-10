@@ -20,28 +20,23 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        ///---------------
-        /// Get own Item script instance in this script and call function from that
-        ///---------------
-
-
         // Check items and collectables
         if (other.gameObject.TryGetComponent<Item>(out Item itemScript))
         {
             switch (itemScript.itemType)
             {
                 case ItemType.Coin:
-                    itemScript.AddMoney(1);
+                    ItemManager.Instance.AddMoney(1);
                     break;
                 case ItemType.Item1:
                     print("Other item picked");
-                    StartCoroutine(itemScript.ScoreMultiplierEvent(2, 5f));
+                    StartCoroutine(ItemManager.Instance.ScoreMultiplierEvent(2, 5f));
                     break;
                 case ItemType.CoinMagnet:
-                    StartCoroutine(itemScript.CoinMagnet());
+                    StartCoroutine(ItemManager.Instance.CoinMagnet());
                     break;
             }
-            itemScript.gameObject.SetActive(false);
+            Destroy(other.gameObject);
         }
 
         // If hitted a win barrier end game with win

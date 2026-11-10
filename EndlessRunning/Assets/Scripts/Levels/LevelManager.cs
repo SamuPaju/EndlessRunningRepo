@@ -39,10 +39,7 @@ public class LevelManager : MonoBehaviour
 
     [Space(25)]
     [SerializeField] GameObject winBarrier;
-    public float mapPieceSpeed; // Be aware of chaning the speed mid game! Can cause gaps between pieces.
-
-    /// Do the map building as a list lenght so that it is not based of time but how many pieces there are.
-    /// Make sure there are no gaps.
+    public float mapPieceSpeed;
 
     private void Awake()
     {
