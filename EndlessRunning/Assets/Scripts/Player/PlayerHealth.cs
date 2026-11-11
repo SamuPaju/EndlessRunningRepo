@@ -10,6 +10,7 @@ public class PlayerHealth : MonoBehaviour
     bool criticalState; // After getting hit once
     public float recoverytime;
     float timer;
+    public bool invincible;
 
     [Header("Debug")]
     public bool allowDeath;
@@ -41,6 +42,9 @@ public class PlayerHealth : MonoBehaviour
     /// </summary>
     public void EnterCriticalState()
     {
+        // Get out if player is invincible
+        if (invincible) return;
+
         // If already in critical state die
         if (criticalState)
         {

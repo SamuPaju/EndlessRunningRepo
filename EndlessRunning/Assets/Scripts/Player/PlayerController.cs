@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     public static PlayerController Instance;
 
     [HideInInspector] public Animator anim;
+    [HideInInspector] public PlayerHealth health;
 
     private void Awake()
     {
@@ -16,6 +17,7 @@ public class PlayerController : MonoBehaviour
         Instance = this;
 
         anim = GetComponentInChildren<Animator>();
+        health = GetComponent<PlayerHealth>();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -34,6 +36,9 @@ public class PlayerController : MonoBehaviour
                     break;
                 case ItemType.CoinMagnet:
                     StartCoroutine(ItemManager.Instance.CoinMagnet());
+                    break;
+                case ItemType.InvinciblePlayer:
+                    StartCoroutine(ItemManager.Instance.InvinciblePlayer());
                     break;
             }
             Destroy(other.gameObject);

@@ -6,7 +6,8 @@ public enum ItemType
 {
     Coin,
     Item1,
-    CoinMagnet
+    CoinMagnet,
+    InvinciblePlayer
 }
 
 public class ItemManager : MonoBehaviour
@@ -16,9 +17,13 @@ public class ItemManager : MonoBehaviour
     [Header("Flags")] // These are to stop errors or bugs from happening with multiple calls
     public bool scoreMultiplierEventFlag;
     public bool coinMagnetFlag;
+    public bool invincibleFlag;
 
     [Header("Coin Magnet")]
     [SerializeField] float speed = 30;
+
+    [Header("Invincible player")]
+    [SerializeField] float invincibleTime = 5;
 
     private void Awake()
     {
@@ -44,12 +49,15 @@ public class ItemManager : MonoBehaviour
     public IEnumerator ScoreMultiplierEvent(float amount, float duration)
     {
         if (scoreMultiplierEventFlag) yield break;
+        scoreMultiplierEventFlag = true;
 
         GameManager.Instance.multiplier = amount;
         // Add effects here
         yield return new WaitForSeconds(duration);
         // Reset / Stop event
         GameManager.Instance.multiplier = 1;
+
+        scoreMultiplierEventFlag = false;
     }
 
     /// <summary>
@@ -58,6 +66,7 @@ public class ItemManager : MonoBehaviour
     public IEnumerator CoinMagnet()
     {
         if (coinMagnetFlag) yield break;
+        coinMagnetFlag = true;
 
         float timer = 0;
         float duration = 5f;
@@ -88,6 +97,7 @@ public class ItemManager : MonoBehaviour
             }
             yield return null;
         }
+        coinMagnetFlag = false;
     }
     /// <summary>
     /// Bring coin to player smoothly
@@ -106,6 +116,18 @@ public class ItemManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Makes player invincible for a short time
+    /// </summary>
+    public IEnumerator InvinciblePlayer()
+    {
+        if (invincibleFlag) yield break;
+        invincibleFlag = true;
 
-    // Invulnerable player?
+        PlayerController.Instance.health.invincible = true;
+        yield return new WaitForSeconds(invincibleTime);
+        PlayerController.Instance.health.invincible = false;
+
+        invincibleFlag = false;
+    }
 }

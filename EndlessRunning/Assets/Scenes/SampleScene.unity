@@ -3529,7 +3529,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemManager
   scoreMultiplierEventFlag: 0
   coinMagnetFlag: 0
+  invincibleFlag: 0
   speed: 30
+  invincibleTime: 4
 --- !u!1001 &1349782761
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4577,6 +4579,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   anim: {fileID: 0}
+  health: {fileID: 0}
 --- !u!54 &1554040965
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4638,6 +4641,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   recoverytime: 3
+  invincible: 0
   allowDeath: 1
   indicator: {fileID: 1703170854}
 --- !u!114 &1554040968
@@ -5971,7 +5975,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
   rotationSpeed: 125
-  itemType: 2
+  itemType: 3
 --- !u!1001 &5606143598652965770
 PrefabInstance:
   m_ObjectHideFlags: 0
