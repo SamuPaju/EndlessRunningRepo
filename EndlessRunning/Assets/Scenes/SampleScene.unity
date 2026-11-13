@@ -4031,7 +4031,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a09e8aa71df2c7a488e69d2597cdd100, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  proceduralGeneration: 1
+  proceduralGeneration: 0
   allMapPieces:
   - mapPieceSet:
     - {fileID: 846560348355549819, guid: 1a8bc211382cb864db474d37d6529fba, type: 3}
@@ -4046,14 +4046,12 @@ MonoBehaviour:
     - {fileID: 4296905756800796655, guid: ccfb6696d154e6f4da0177b95243a4c0, type: 3}
     - {fileID: 7460613966752176065, guid: df41152bd8e991a4ba838daca418a1c2, type: 3}
   levelBasedMapPieces:
-  - {fileID: 5641838266511198010, guid: 14e91c39cac74af4997fb9bbf3cdcc1c, type: 3}
-  - {fileID: 1869256369919686287, guid: d4058f4661aa22a4da5516aa71c5bef0, type: 3}
-  - {fileID: 4296905756800796655, guid: ccfb6696d154e6f4da0177b95243a4c0, type: 3}
-  - {fileID: 7460613966752176065, guid: df41152bd8e991a4ba838daca418a1c2, type: 3}
-  - {fileID: 5641838266511198010, guid: 14e91c39cac74af4997fb9bbf3cdcc1c, type: 3}
-  - {fileID: 1869256369919686287, guid: d4058f4661aa22a4da5516aa71c5bef0, type: 3}
-  - {fileID: 4296905756800796655, guid: ccfb6696d154e6f4da0177b95243a4c0, type: 3}
-  - {fileID: 7460613966752176065, guid: df41152bd8e991a4ba838daca418a1c2, type: 3}
+  - {fileID: 2213076088275199306, guid: af6d53f13939e7c429221b3611013629, type: 3}
+  - {fileID: 2213076088275199306, guid: af6d53f13939e7c429221b3611013629, type: 3}
+  - {fileID: 2213076088275199306, guid: af6d53f13939e7c429221b3611013629, type: 3}
+  - {fileID: 2213076088275199306, guid: af6d53f13939e7c429221b3611013629, type: 3}
+  - {fileID: 2213076088275199306, guid: af6d53f13939e7c429221b3611013629, type: 3}
+  - {fileID: 2213076088275199306, guid: af6d53f13939e7c429221b3611013629, type: 3}
   minBeforeChange: 5
   chancePercentage: 1
   activeMapPieces:
