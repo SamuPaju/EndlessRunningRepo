@@ -4627,7 +4627,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   recoverytime: 3
-  invincible: 0
+  invincible: 1
   allowDeath: 1
   indicator: {fileID: 1703170854}
 --- !u!114 &1554040968
