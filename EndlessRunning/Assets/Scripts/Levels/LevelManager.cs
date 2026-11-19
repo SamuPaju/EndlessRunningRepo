@@ -50,7 +50,7 @@ public class LevelManager : MonoBehaviour
 
     private void Start()
     {
-        currentAreaPieceSet = 1; // Set the piece set out of transition pieces
+        if (proceduralGeneration) currentAreaPieceSet = 1; // Set the piece set out of transition pieces
     }
 
     private void FixedUpdate()
@@ -123,7 +123,12 @@ public class LevelManager : MonoBehaviour
         { 
             Instantiate(winBarrier, lastPieceConnectionPoint.position, Quaternion.identity, lastPieceConnectionPoint); 
         }
-        GameObject mapPiece = Instantiate(levelPieces[arrayIndex], lastPieceConnectionPoint.position, Quaternion.identity);
+        // Activate next map piece in the array
+        GameObject mapPiece = levelPieces[arrayIndex];
+        mapPiece.transform.position = lastPieceConnectionPoint.position;
+        mapPiece.SetActive(true);
+
+        // Update values
         lastPieceConnectionPoint = mapPiece.transform.GetChild(0);
         activeMapPieces.Add(mapPiece);
         arrayIndex++;
@@ -132,6 +137,6 @@ public class LevelManager : MonoBehaviour
     void DestroyMapPiece(GameObject mapPiece)
     {
         activeMapPieces.Remove(mapPiece);
-        Destroy(mapPiece);
+        mapPiece.SetActive(false);
     }
 }

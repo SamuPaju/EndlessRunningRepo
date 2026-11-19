@@ -105,7 +105,7 @@ public class GameManager : MonoBehaviour
     /// Opens wanted menu
     /// </summary>
     /// <param name="menuNumber">Menu number tells which menu to open (1 = Pause, 2 = Win, 3 = Game Over)</param>
-    public void OpenMenu(int menuNumber)
+    void OpenMenu(int menuNumber)
     {
         switch (menuNumber)
         {
