@@ -65,7 +65,7 @@ GameObject:
   - component: {fileID: 1373800068859196971}
   - component: {fileID: 5550889595140309972}
   - component: {fileID: 6879532830730310723}
-  - component: {fileID: 906430463609091409}
+  - component: {fileID: 1474813518218761416}
   m_Layer: 0
   m_Name: Mesh
   m_TagString: Untagged
@@ -146,7 +146,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &906430463609091409
+--- !u!114 &1474813518218761416
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -155,10 +155,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 6344367457934331558}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 293bab7c9449fde419b205f2cac8cd26, type: 3}
+  m_Script: {fileID: 11500000, guid: 5174c97ee0aff114c9d8bdc4a0ae57e0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RollingObstacle
+  m_EditorClassIdentifier: Assembly-CSharp::MovingObstacle
   rotationSpeedx: 0
   rotationSpeedy: 150
   rotationSpeedz: 0
   baseMoveSpeed: 5
+  moveObject: {fileID: 3413680138144684520}
