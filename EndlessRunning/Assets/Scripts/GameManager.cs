@@ -36,11 +36,10 @@ public class GameManager : MonoBehaviour
     public int coins; /// Maybe move to player controller
     public int evades; // Nuber of evades made
 
-    public int matchEndTime = 5;
 
     [Header("Debug")]
     public bool endMatch;
-    [TextArea(3, 4)] public string note;
+    public int matchEndTime = 5;
     GUIStyle style = new GUIStyle();
 
 

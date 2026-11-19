@@ -60,7 +60,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4726472314678559051}
   - {fileID: 2157946476462755399}
   - {fileID: 8386992012657453437}
   - {fileID: 3159601429770409377}
@@ -217,6 +216,7 @@ Transform:
   - {fileID: 3362904084948064088}
   - {fileID: 1833018537328029011}
   - {fileID: 1551136176423608427}
+  - {fileID: 4726472314678559051}
   m_Father: {fileID: 4051972288066713869}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &113845811067465986
@@ -2020,7 +2020,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 664462632976541263}
+    m_TransformParent: {fileID: 7462876614028110197}
     m_Modifications:
     - target: {fileID: 175294, guid: 8b23b54510c08544b924f8e4502acc8f, type: 3}
       propertyPath: m_Name
@@ -2044,7 +2044,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 462720, guid: 8b23b54510c08544b924f8e4502acc8f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 462720, guid: 8b23b54510c08544b924f8e4502acc8f, type: 3}
       propertyPath: m_LocalRotation.w
