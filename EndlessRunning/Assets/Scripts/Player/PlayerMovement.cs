@@ -212,21 +212,21 @@ public class PlayerMovement : MonoBehaviour
                 PlayerController.Instance.anim.SetTrigger("MoveL");
                 Debug.LogWarning(action.actionType.ToString());
                 currentLane--;
-                StartCoroutine(SwitchLane(currentLane));
-                yield return new WaitForSeconds(switchLaneTime);
+                StartCoroutine(SwitchLane(currentLane));                
+                yield return new WaitForSeconds(switchLaneTime + 0.15f);
                 break;
             case ActionType.SwitchLaneRight: // With this the wait must be after changing currentLane value
                 PlayerController.Instance.anim.SetTrigger("MoveR");
                 Debug.LogWarning(action.actionType.ToString());
                 currentLane++;
                 StartCoroutine(SwitchLane(currentLane));
-                yield return new WaitForSeconds(switchLaneTime);
+                yield return new WaitForSeconds(switchLaneTime + 0.15f);
                 break;
             case ActionType.Jump:
                 PlayerController.Instance.anim.SetTrigger("Jump");
                 StartCoroutine(DoJump());
                 Debug.LogWarning(action.actionType.ToString());
-                yield return new WaitForSeconds(jumpTime);
+                yield return new WaitForSeconds(jumpTime + 0.15f);
                 break;
             case ActionType.Slide:
                 PlayerController.Instance.anim.SetTrigger("Slide");
