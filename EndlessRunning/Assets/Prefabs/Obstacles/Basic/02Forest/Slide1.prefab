@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 4118322643256491775}
   - component: {fileID: 7170526753111158679}
   m_Layer: 0
-  m_Name: Any2
-  m_TagString: HighLowObstacle
+  m_Name: Slide1
+  m_TagString: SlideObstacle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54,8 +54,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5.1652975, y: 3.682033, z: 1.091404}
-  m_Center: {x: 0, y: 1.915344, z: -0.05752468}
+  m_Size: {x: 4.6778164, y: 3.682033, z: 1.091404}
+  m_Center: {x: -0.05800259, y: 1.915344, z: -0.05752468}
 --- !u!1001 &803811378092922403
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -70,7 +70,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2363993404871114279, guid: 80261dc9b80d48841bb7995e6f866f7d, type: 3}
       propertyPath: m_LocalScale.y
-      value: 3
+      value: 3.761175
       objectReference: {fileID: 0}
     - target: {fileID: 2363993404871114279, guid: 80261dc9b80d48841bb7995e6f866f7d, type: 3}
       propertyPath: m_LocalScale.z
@@ -145,7 +145,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2542656315882296391, guid: 1a1b0dd7225beb34ca0e0cde52f2fb74, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 0.94989
       objectReference: {fileID: 0}
     - target: {fileID: 2542656315882296391, guid: 1a1b0dd7225beb34ca0e0cde52f2fb74, type: 3}
       propertyPath: m_LocalScale.y
@@ -161,7 +161,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2542656315882296391, guid: 1a1b0dd7225beb34ca0e0cde52f2fb74, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.429
+      value: 1.79
       objectReference: {fileID: 0}
     - target: {fileID: 2542656315882296391, guid: 1a1b0dd7225beb34ca0e0cde52f2fb74, type: 3}
       propertyPath: m_LocalPosition.z
@@ -228,7 +228,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2363993404871114279, guid: 80261dc9b80d48841bb7995e6f866f7d, type: 3}
       propertyPath: m_LocalScale.y
-      value: 3
+      value: 3.761175
       objectReference: {fileID: 0}
     - target: {fileID: 2363993404871114279, guid: 80261dc9b80d48841bb7995e6f866f7d, type: 3}
       propertyPath: m_LocalScale.z

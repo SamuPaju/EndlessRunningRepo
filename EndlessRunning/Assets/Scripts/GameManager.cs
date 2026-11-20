@@ -94,6 +94,7 @@ public class GameManager : MonoBehaviour
         score = gameTime * 10;
         score += coins * 5;
         score += evades * 2;
+        // Maybe lose points if player gets damaged
 
         print(score);
         return (int)score;
