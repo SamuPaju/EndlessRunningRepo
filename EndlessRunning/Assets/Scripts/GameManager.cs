@@ -32,7 +32,7 @@ public class GameManager : MonoBehaviour
     public float multiplier = 1;
     float score;
     float gameTime; // Used in calculating the score
-    float realtime; // Used in checking the real time that has passed in current run
+    public float realtime; // Used in checking the real time that has passed in current run
     public int coins; 
     public int evades; // Nuber of evades made
 

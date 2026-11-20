@@ -75,6 +75,22 @@ public class LevelManager : MonoBehaviour
                 DestroyMapPiece(activeMapPieces[i]);
             }
         }
+
+        // If proceduralgeneration is on make the level harder as time goes on
+        if (proceduralGeneration)
+        {
+            if (GameManager.Instance.realtime > 600) mapPieceSpeed = 65;
+            else if (GameManager.Instance.realtime < 450) mapPieceSpeed = 60;
+            else if (GameManager.Instance.realtime < 390) mapPieceSpeed = 55;
+            else if (GameManager.Instance.realtime < 330) mapPieceSpeed = 50;
+            else if (GameManager.Instance.realtime < 270) mapPieceSpeed = 45;
+            else if (GameManager.Instance.realtime < 210) mapPieceSpeed = 40;
+            else if (GameManager.Instance.realtime < 150) mapPieceSpeed = 35;
+            else if (GameManager.Instance.realtime < 120) mapPieceSpeed = 30;
+            else if (GameManager.Instance.realtime < 90) mapPieceSpeed = 28;
+            else if (GameManager.Instance.realtime < 60) mapPieceSpeed = 25;
+            else if (GameManager.Instance.realtime < 30) mapPieceSpeed = 22;
+        }
     }
 
     /// <summary>
@@ -137,6 +153,9 @@ public class LevelManager : MonoBehaviour
     void DestroyMapPiece(GameObject mapPiece)
     {
         activeMapPieces.Remove(mapPiece);
-        mapPiece.SetActive(false);
+        if (proceduralGeneration)
+            Destroy(mapPiece);
+        else
+            mapPiece.SetActive(false);
     }
 }
