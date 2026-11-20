@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
     float score;
     float gameTime; // Used in calculating the score
     float realtime; // Used in checking the real time that has passed in current run
-    public int coins; /// Maybe move to player controller
+    public int coins; 
     public int evades; // Nuber of evades made
 
 
@@ -94,8 +94,6 @@ public class GameManager : MonoBehaviour
         score = gameTime * 10;
         score += coins * 5;
         score += evades * 2;
-
-        /// Add more score based on evades made
 
         print(score);
         return (int)score;

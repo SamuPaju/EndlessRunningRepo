@@ -30,7 +30,7 @@ public class PlayerController : MonoBehaviour
                 case ItemType.Coin:
                     ItemManager.Instance.AddMoney(1);
                     break;
-                case ItemType.Item1:
+                case ItemType.ScoreMultiplier:
                     print("Other item picked");
                     StartCoroutine(ItemManager.Instance.ScoreMultiplierEvent(2, 5f));
                     break;

@@ -19,6 +19,7 @@ public class PlayerHealth : MonoBehaviour
     private void Start()
     {
         indicator.SetActive(false);
+        invincible = false;
     }
 
     private void Update()

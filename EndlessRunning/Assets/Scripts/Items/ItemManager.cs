@@ -5,7 +5,7 @@ using UnityEngine;
 public enum ItemType
 {
     Coin,
-    Item1,
+    ScoreMultiplier,
     CoinMagnet,
     InvinciblePlayer
 }
@@ -21,6 +21,7 @@ public class ItemManager : MonoBehaviour
 
     [Header("Coin Magnet")]
     [SerializeField] float speed = 30;
+    [SerializeField] float range = 10;
 
     [Header("Invincible player")]
     [SerializeField] float invincibleTime = 5;
@@ -88,7 +89,7 @@ public class ItemManager : MonoBehaviour
                 }
 
                 if (item != null && item.itemType == ItemType.Coin &&
-                    Vector3.Distance(item.transform.position, PlayerController.Instance.transform.position) <= 10)
+                    Vector3.Distance(item.transform.position, PlayerController.Instance.transform.position) <= range)
                 {
                     StartCoroutine(GoToPlayer(item));
                     items.RemoveAt(i);

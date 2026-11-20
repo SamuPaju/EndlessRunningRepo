@@ -14,7 +14,6 @@ public class ComponentHandler : EditorWindow
     // Automatic
     bool automatic;
     bool onlyParent;
-    bool allChildren;
 
     // Non automatic
     int alterChildLevelCount;
