@@ -1802,6 +1802,10 @@ PrefabInstance:
       propertyPath: invincibleTime
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 3408815007796592212, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: levelNumber
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4877925164098683244, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
       propertyPath: m_Name
       value: Managers

@@ -32,10 +32,12 @@ public class GameManager : MonoBehaviour
     public float multiplier = 1;
     float score;
     float gameTime; // Used in calculating the score
-    public float realtime; // Used in checking the real time that has passed in current run
     public int coins; 
     public int evades; // Nuber of evades made
 
+    [Header("Other important settings")]
+    public float realtime; // Used in checking the real time that has passed in current run
+    public int levelNumber = 0;
 
     [Header("Debug")]
     public bool endMatch;
@@ -60,6 +62,10 @@ public class GameManager : MonoBehaviour
         realtime = 0;
         gameTime = 0;
         CloseMenus();
+
+        // Make sure level umber is set
+        if (levelNumber == 0)
+            Debug.LogError("PLACE A LEVEL NUMBER IN GameManager!");
     }
 
     private void Update()
@@ -106,6 +112,8 @@ public class GameManager : MonoBehaviour
     /// <param name="menuNumber">Menu number tells which menu to open (1 = Pause, 2 = Win, 3 = Game Over)</param>
     void OpenMenu(int menuNumber)
     {
+        int score = CalculateScore();
+
         switch (menuNumber)
         {
             case 1:
@@ -113,11 +121,22 @@ public class GameManager : MonoBehaviour
                 break;
             case 2:
                 winMenuScreen.SetActive(true);
-                winScoreText.text = "Your score: " + CalculateScore();
+                winScoreText.text = "Your score: " + score;
+                if (!LevelManager.Instance.proceduralGeneration) // Complete a specific level
+                {
+                    SaveSystem.Instance.CompleteLevel(levelNumber, score);
+                    SaveSystem.Instance.SaveGame();
+                }
                 break;
             case 3:
                 gameOverMenuScreen.SetActive(true);
-                gameOverScoreText.text = "Your score: " + CalculateScore();
+                if (LevelManager.Instance.proceduralGeneration) // Save endless mode progress
+                {
+                    gameOverScoreText.text = "Your score: " + score;
+                    SaveSystem.Instance.CompleteLevel(score);
+                    SaveSystem.Instance.SaveGame();
+                }
+                else gameOverScoreText.text = "";
                 break;
             default:
                 Debug.LogError("Improper menu number given!");
@@ -145,17 +164,12 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// Returns player to main menu
     /// </summary>
-    public void ReturnMainMenu()
-    {
-        SceneManager.LoadScene(0);
-    }
+    public void ReturnMainMenu() => SceneManager.LoadScene(0);
+
     /// <summary>
     /// Restarts the level
     /// </summary>
-    public void RestartLevel()
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
+    public void RestartLevel() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
     private void OnGUI()
     {

@@ -38,6 +38,8 @@ public class MainMenu : MonoBehaviour
 
     public void QuitGame()
     {
+        SaveSystem.Instance.SaveGame();
+
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
