@@ -12,7 +12,16 @@ EditorBuildSettings:
     path: Assets/EndCredits/EndCreditScene.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Levels/Level1.unity
+    guid: 970d7c738cc4b9b43a7beebbfd5ff398
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level2.unity
+    guid: a1167c4e28fed674d880dce007f4fdcc
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level3.unity
+    guid: b0e1ea78e0134b746bb94a491494ecf7
+  - enabled: 1
+    path: Assets/Scenes/EndlessMode/Endless.unity
+    guid: 65671ac6d2b66f24780717208dc1dae4
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

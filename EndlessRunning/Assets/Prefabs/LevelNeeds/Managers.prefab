@@ -2018,6 +2018,7 @@ MonoBehaviour:
   gameOverMenuScreen: {fileID: 8280902246073080735}
   gameOverScoreText: {fileID: 2629756673357765776}
   multiplier: 1
+  realtime: 0
   coins: 0
   evades: 0
   endMatch: 0
@@ -2038,6 +2039,7 @@ MonoBehaviour:
   coinMagnetFlag: 0
   invincibleFlag: 0
   speed: 30
+  range: 13
   invincibleTime: 4
 --- !u!114 &8384305210690541355
 MonoBehaviour:
