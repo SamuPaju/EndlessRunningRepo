@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,9 +8,15 @@ public class MainMenu : MonoBehaviour
     public GameObject gamemodeSelection;
     public GameObject levelSelection;
 
+    TextMeshProUGUI button;
+
+
     private void Start()
     {
         OpenStartScreen();
+
+
+        
     }
 
     public void OpenStartScreen()

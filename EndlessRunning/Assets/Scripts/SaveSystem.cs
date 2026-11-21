@@ -75,6 +75,7 @@ public class SaveSystem : MonoBehaviour
         return saveData.levelHighScores[level - 1];
     }
 
+
     /// <summary>
     /// Complete a specific level
     /// </summary>
@@ -107,6 +108,7 @@ public class SaveSystem : MonoBehaviour
             saveData.highScoreEndless = score;
     }
 
+
     /// <summary>
     /// Save data
     /// </summary>
@@ -115,16 +117,18 @@ public class SaveSystem : MonoBehaviour
         string json = JsonUtility.ToJson(saveData);
         File.WriteAllText(filePath, json);
     }
-
     /// <summary>
     /// Load saved data
     /// </summary>
     void LoadGame()
     {
-        string json = File.ReadAllText(filePath);
-        saveData = JsonUtility.FromJson<SaveData>(json);
+        if (File.Exists(filePath))
+        {
+            string json = File.ReadAllText(filePath);
+            saveData = JsonUtility.FromJson<SaveData>(json);
+        }
+        else ResetData();
     }
-
     /// <summary>
     /// Reset saved data (Only for debug!)
     /// </summary>
@@ -136,6 +140,7 @@ public class SaveSystem : MonoBehaviour
         SaveGame();
         Debug.LogWarning("Resetted values");
     }
+
 
     /// <summary>
     /// Data of the levels
