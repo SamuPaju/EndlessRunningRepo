@@ -2621,6 +2621,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8384305210690541355, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: proceduralGeneration
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8384305210690541355, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
       propertyPath: lastPieceConnectionPoint
       value: 
       objectReference: {fileID: 8898922456895319754}
