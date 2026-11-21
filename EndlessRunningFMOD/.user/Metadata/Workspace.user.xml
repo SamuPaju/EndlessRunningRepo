@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Workspace" id="{d06bf796-3412-4d8f-8b94-17651c157d68}">
+		<relationship name="projectSettings">
+			<destination>{a014ded5-bdce-404a-9dc4-8844e17acb9d}</destination>
+		</relationship>
+	</object>
+	<object class="ProjectSettings" id="{a014ded5-bdce-404a-9dc4-8844e17acb9d}">
+		<relationship name="activePlatform">
+			<destination>{a625d4bb-0296-4ff9-bccd-4de458d470dd}</destination>
+		</relationship>
+	</object>
+</objects>
