@@ -400,6 +400,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: High_LowObstacle
       objectReference: {fileID: 0}
+    - target: {fileID: 2186136380542592531, guid: f8065ca054b6f1b4cbe8fd94e5999f25, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7892805145554798199, guid: f8065ca054b6f1b4cbe8fd94e5999f25, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.14
@@ -742,6 +746,10 @@ PrefabInstance:
     - target: {fileID: 8632945804799997312, guid: c5ae83e606c542444b191162dfb726c0, type: 3}
       propertyPath: m_Name
       value: LowObstacle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8632945804799997312, guid: c5ae83e606c542444b191162dfb726c0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8983686897998530398, guid: c5ae83e606c542444b191162dfb726c0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2075,6 +2083,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HighObstacle
       objectReference: {fileID: 0}
+    - target: {fileID: 7046066541625467191, guid: fabf8465b1b6bf246b1ca77364ca935e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7119529186390226572, guid: fabf8465b1b6bf246b1ca77364ca935e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.17
@@ -2343,6 +2355,22 @@ PrefabInstance:
       propertyPath: allowDeath
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
+      propertyPath: jumpTime
+      value: 0.975
+      objectReference: {fileID: 0}
+    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
+      propertyPath: slideTime
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
+      propertyPath: switchLaneTime
+      value: 0.325
+      objectReference: {fileID: 0}
+    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
+      propertyPath: switchLaneBuffer
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2607810574206878313, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2576,6 +2604,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3408815007796592212, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: levelNumber
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 4877925164098683244, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
       propertyPath: m_Name
       value: Managers
@@ -2803,6 +2835,10 @@ PrefabInstance:
     - target: {fileID: 7073468199609856934, guid: b91c8c377abd23b48b0236cf5bfaa4bb, type: 3}
       propertyPath: m_Name
       value: BlockObstacle
+      objectReference: {fileID: 0}
+    - target: {fileID: 7073468199609856934, guid: b91c8c377abd23b48b0236cf5bfaa4bb, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

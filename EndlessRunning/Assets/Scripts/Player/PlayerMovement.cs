@@ -62,6 +62,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float jumpSpeed = 3f;
     [SerializeField] float jumpDuration = 0.8f;
 
+    [Header("Switch lane")]
+    [SerializeField] float switchLaneBuffer = 0.15f;
+
+
     [Header("Action timers")]
     [SerializeField] float slideTime = 1.1f;
     [SerializeField] float jumpTime = 1f;
@@ -213,20 +217,20 @@ public class PlayerMovement : MonoBehaviour
                 Debug.LogWarning(action.actionType.ToString());
                 currentLane--;
                 StartCoroutine(SwitchLane(currentLane));                
-                yield return new WaitForSeconds(switchLaneTime + 0.15f);
+                yield return new WaitForSeconds(switchLaneTime + switchLaneBuffer);
                 break;
             case ActionType.SwitchLaneRight: // With this the wait must be after changing currentLane value
                 PlayerController.Instance.anim.SetTrigger("MoveR");
                 Debug.LogWarning(action.actionType.ToString());
                 currentLane++;
                 StartCoroutine(SwitchLane(currentLane));
-                yield return new WaitForSeconds(switchLaneTime + 0.15f);
+                yield return new WaitForSeconds(switchLaneTime + switchLaneBuffer);
                 break;
             case ActionType.Jump:
                 PlayerController.Instance.anim.SetTrigger("Jump");
                 StartCoroutine(DoJump());
                 Debug.LogWarning(action.actionType.ToString());
-                yield return new WaitForSeconds(jumpTime + 0.15f);
+                yield return new WaitForSeconds(jumpTime);
                 break;
             case ActionType.Slide:
                 PlayerController.Instance.anim.SetTrigger("Slide");
@@ -245,8 +249,6 @@ public class PlayerMovement : MonoBehaviour
     /// <param name="currentLane">Witch lane number to move (lane number = runningLanes index)</param>
     IEnumerator SwitchLane(int currentLane)
     {
-        yield return new WaitForSeconds(0.1f);
-
         Vector3 startPos = transform.position;
         Vector3 targetPos = new Vector3(runningLanes[currentLane].position.x,
             transform.position.y, runningLanes[currentLane].position.z);
