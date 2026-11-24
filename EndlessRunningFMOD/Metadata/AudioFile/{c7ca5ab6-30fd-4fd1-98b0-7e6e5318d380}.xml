@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{c7ca5ab6-30fd-4fd1-98b0-7e6e5318d380}">
+		<property name="assetPath">
+			<value>SFX/freesound_community-coin_c_02-102844.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.57469387755102042</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{10185b14-6715-4aa6-9343-2a3106ce60bf}</destination>
+		</relationship>
+	</object>
+</objects>

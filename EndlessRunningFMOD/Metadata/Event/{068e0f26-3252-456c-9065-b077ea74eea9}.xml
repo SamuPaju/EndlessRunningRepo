@@ -5,7 +5,7 @@
 			<value>CoinCollected</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>0</value>
 		</property>
 		<relationship name="folder">
 			<destination>{f8dcfbb2-41b5-4fdb-943a-d95323d75dd1}</destination>
@@ -84,7 +84,7 @@
 	</object>
 	<object class="MultiSound" id="{6116c67d-14e3-4853-87b9-5c244efba28a}">
 		<relationship name="sounds">
-			<destination>{ed3c8865-3884-40ad-a891-b4aa1f931c7c}</destination>
+			<destination>{f4e71703-21fd-453d-880d-2d680ba52669}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{9c37d089-f17a-4c1b-9d7c-7b9b117c253e}">
@@ -99,9 +99,12 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{0cee3ff4-f2dd-4cb5-bd7b-b5af8091471a}" />
-	<object class="SingleSound" id="{ed3c8865-3884-40ad-a891-b4aa1f931c7c}">
+	<object class="SingleSound" id="{f4e71703-21fd-453d-880d-2d680ba52669}">
+		<property name="pitch">
+			<value>-3.60000014</value>
+		</property>
 		<relationship name="audioFile">
-			<destination>{20f8c824-fe7e-4748-857c-f9fcb2583e9d}</destination>
+			<destination>{c7ca5ab6-30fd-4fd1-98b0-7e6e5318d380}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{1b920de4-6622-4ef4-a29d-22c21e660d8c}" />
