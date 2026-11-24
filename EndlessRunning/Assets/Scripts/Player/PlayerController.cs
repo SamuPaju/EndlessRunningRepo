@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
 {
     public static PlayerController Instance;
 
+    // Components
     [HideInInspector] public Animator anim;
     [HideInInspector] public PlayerHealth health;
 
@@ -29,9 +30,9 @@ public class PlayerController : MonoBehaviour
             {
                 case ItemType.Coin:
                     ItemManager.Instance.AddMoney(1);
+                    AudioManager.Instance.PlayOneShot(FMODEvents.Instance.coinCollected, other.transform.position);
                     break;
                 case ItemType.ScoreMultiplier:
-                    print("Other item picked");
                     StartCoroutine(ItemManager.Instance.ScoreMultiplierEvent(2, 5f));
                     break;
                 case ItemType.CoinMagnet:

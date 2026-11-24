@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{a6e3bbb7-d424-4963-8cf7-405c18da9a2d}">
+		<property name="assetPath">
+			<value>SFX/Player/Running/freesound_community-running-2-104276.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>24</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>5.6639999999999997</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{10185b14-6715-4aa6-9343-2a3106ce60bf}</destination>
+		</relationship>
+	</object>
+</objects>

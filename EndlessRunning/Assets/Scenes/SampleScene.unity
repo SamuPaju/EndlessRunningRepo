@@ -454,6 +454,78 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7892805145554798199, guid: f8065ca054b6f1b4cbe8fd94e5999f25, type: 3}
   m_PrefabInstance: {fileID: 171833620}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &288621291
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 288621292}
+  - component: {fileID: 288621293}
+  m_Layer: 0
+  m_Name: FMODEvents
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &288621292
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288621291}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1789636588}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &288621293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288621291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dbabf0987790264992336e24e2042b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FMODEvents
+  <menuMusic>k__BackingField:
+    Guid:
+      Data1: -1131108864
+      Data2: 1194839186
+      Data3: -1650305622
+      Data4: -2096199415
+    Path: event:/Music/MenuMusic
+  <areaMusic>k__BackingField:
+    Guid:
+      Data1: 1305380755
+      Data2: 1249134472
+      Data3: 1230874271
+      Data4: 923266690
+    Path: event:/Music/AreaMusic
+  <playerFootsteps>k__BackingField:
+    Guid:
+      Data1: 1370914736
+      Data2: 1188455180
+      Data3: -313317959
+      Data4: 383536750
+    Path: event:/SFX/Player/PlayerFootsteps
+  <coinCollected>k__BackingField:
+    Guid:
+      Data1: 109973286
+      Data2: 1164718674
+      Data3: 2008049040
+      Data4: -1443990294
+    Path: event:/SFX/CoinCollected
 --- !u!1001 &349472521
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1714,6 +1786,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3590911502987803352, guid: 89a84ec7dc595ea41ad0ad271073a5f2, type: 3}
   m_PrefabInstance: {fileID: 1693106779}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1789636586
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1789636588}
+  - component: {fileID: 1789636587}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1789636587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1789636586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 496bf7ee3f8adab40b3e343c15bdf383, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  masterVolume: 1
+  musicVolume: 0.227
+  SFXVolume: 1
+--- !u!4 &1789636588
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1789636586}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.28742, y: 0, z: -1.13648}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 288621292}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1877048688
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2411,6 +2531,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5325580251621319420, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
+      propertyPath: coinCollectedSound.Path
+      value: event:/CoinCollected
+      objectReference: {fileID: 0}
+    - target: {fileID: 5325580251621319420, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
+      propertyPath: coinCollectedSound.Guid.Data1
+      value: 109973286
+      objectReference: {fileID: 0}
+    - target: {fileID: 5325580251621319420, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
+      propertyPath: coinCollectedSound.Guid.Data2
+      value: 1164718674
+      objectReference: {fileID: 0}
+    - target: {fileID: 5325580251621319420, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
+      propertyPath: coinCollectedSound.Guid.Data3
+      value: 2008049040
+      objectReference: {fileID: 0}
+    - target: {fileID: 5325580251621319420, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
+      propertyPath: coinCollectedSound.Guid.Data4
+      value: -1443990294
+      objectReference: {fileID: 0}
     - target: {fileID: 7582275981667948954, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
       propertyPath: m_Name
       value: PlayerHolder
@@ -3069,3 +3209,4 @@ SceneRoots:
   - {fileID: 3009360909124770726}
   - {fileID: 2139592785}
   - {fileID: 4036702065384059267}
+  - {fileID: 1789636588}

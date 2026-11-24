@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{3a015c0b-bb5b-4369-86c0-7f589a29758b}">
+		<property name="name">
+			<value>SFX</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{0de7b33d-0ad2-4c0f-a9db-70dce32e5f63}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{b85b42fa-d9ae-444b-ac01-aedac5416003}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{9aaf4489-7e82-455b-ad67-1776bc4dea75}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{0de7b33d-0ad2-4c0f-a9db-70dce32e5f63}">
+		<relationship name="effects">
+			<destination>{71369bda-0e60-43cc-8532-8e54205b400a}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{b85b42fa-d9ae-444b-ac01-aedac5416003}" />
+	<object class="MixerBusFader" id="{71369bda-0e60-43cc-8532-8e54205b400a}" />
+</objects>

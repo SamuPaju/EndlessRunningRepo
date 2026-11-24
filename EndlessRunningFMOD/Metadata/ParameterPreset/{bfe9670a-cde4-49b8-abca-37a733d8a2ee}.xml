@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{bfe9670a-cde4-49b8-abca-37a733d8a2ee}">
+		<property name="name">
+			<value>area</value>
+		</property>
+		<relationship name="folder">
+			<destination>{bb56eccb-5f10-4052-818e-d0098dd20e4e}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{dc8bc727-08f3-409d-868a-c6f1da22deb7}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{dc8bc727-08f3-409d-868a-c6f1da22deb7}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>3</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>City</value>
+			<value>Forest</value>
+			<value>Ruins</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

@@ -86,6 +86,21 @@ public class GameManager : MonoBehaviour
                 OpenMenu(1);
             else CloseMenus();
         }
+        // Pause menu
+        if (Keyboard.current.digit1Key.wasPressedThisFrame)
+        {
+            AudioManager.Instance.SetMusicArea(AreaMusic.CITY);
+        }
+        if (Keyboard.current.digit2Key.wasPressedThisFrame)
+        {
+            AudioManager.Instance.InitializeMusic(FMODEvents.Instance.areaMusic);
+            AudioManager.Instance.SetMusicArea(AreaMusic.FOREST);
+        }
+        if (Keyboard.current.digit2Key.wasPressedThisFrame)
+        {
+            AudioManager.Instance.InitializeMusic(FMODEvents.Instance.areaMusic);
+            AudioManager.Instance.SetMusicArea(AreaMusic.RUINS);
+        }
     }
 
     public void EndMatch(bool win)

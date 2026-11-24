@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using FMOD.Studio;
 
 
 /// <summary>
@@ -71,6 +72,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float jumpTime = 1f;
     [SerializeField] float switchLaneTime = 0.75f;
 
+    // Audio
+    EventInstance playerFoorsteps;
+
+
     [SerializeField, Space(30)] GameObject indicator;
 
     private void Awake()
@@ -83,6 +88,9 @@ public class PlayerMovement : MonoBehaviour
     {
         // Start lane should be middle
         currentLane = 1;
+
+        // Initialize EventInstance
+        playerFoorsteps = AudioManager.Instance.CreateEventInstance(FMODEvents.Instance.playerFootsteps);
     }
 
 
@@ -97,6 +105,7 @@ public class PlayerMovement : MonoBehaviour
             pendingAction = ActionType.Nothing;
         }
 
+        UpdateSound();
 
         //***For Debug***
         indicator.SetActive(action.actionActive);
@@ -214,14 +223,12 @@ public class PlayerMovement : MonoBehaviour
         {
             case ActionType.SwitchLaneLeft: // With this the wait must be after changing currentLane value
                 PlayerController.Instance.anim.SetTrigger("MoveL");
-                Debug.LogWarning(action.actionType.ToString());
                 currentLane--;
                 StartCoroutine(SwitchLane(currentLane));                
                 yield return new WaitForSeconds(switchLaneTime + switchLaneBuffer);
                 break;
             case ActionType.SwitchLaneRight: // With this the wait must be after changing currentLane value
                 PlayerController.Instance.anim.SetTrigger("MoveR");
-                Debug.LogWarning(action.actionType.ToString());
                 currentLane++;
                 StartCoroutine(SwitchLane(currentLane));
                 yield return new WaitForSeconds(switchLaneTime + switchLaneBuffer);
@@ -229,12 +236,10 @@ public class PlayerMovement : MonoBehaviour
             case ActionType.Jump:
                 PlayerController.Instance.anim.SetTrigger("Jump");
                 StartCoroutine(DoJump());
-                Debug.LogWarning(action.actionType.ToString());
                 yield return new WaitForSeconds(jumpTime);
                 break;
             case ActionType.Slide:
                 PlayerController.Instance.anim.SetTrigger("Slide");
-                Debug.LogWarning(action.actionType.ToString());
                 yield return new WaitForSeconds(slideTime);
                 break;
         }
@@ -298,5 +303,22 @@ public class PlayerMovement : MonoBehaviour
             startPosY,
             transform.position.z
         );
+    }
+
+    void UpdateSound()
+    {
+        if (!action.actionActive)
+        {
+            PLAYBACK_STATE playbackState;
+            playerFoorsteps.getPlaybackState(out playbackState);
+            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+            {
+                playerFoorsteps.start();
+            }
+        }
+        else
+        {
+            playerFoorsteps.stop(STOP_MODE.ALLOWFADEOUT);
+        }
     }
 }

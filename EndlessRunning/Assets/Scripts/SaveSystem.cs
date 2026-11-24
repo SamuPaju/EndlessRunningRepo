@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.IO;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class SaveSystem : MonoBehaviour
@@ -8,7 +8,7 @@ public class SaveSystem : MonoBehaviour
     public int levelAmount = 3;
     SaveData saveData;
 
-    string filePath = $"{Application.dataPath}/saveData.json";
+    readonly string filePath = $"{Application.dataPath}/saveData.json";
 
     private void Awake()
     {
@@ -110,7 +110,7 @@ public class SaveSystem : MonoBehaviour
 
 
     /// <summary>
-    /// Save data
+    /// Saves data to json format
     /// </summary>
     public void SaveGame()
     {
@@ -118,7 +118,7 @@ public class SaveSystem : MonoBehaviour
         File.WriteAllText(filePath, json);
     }
     /// <summary>
-    /// Load saved data
+    /// Loads saved data from json file
     /// </summary>
     void LoadGame()
     {
@@ -130,7 +130,7 @@ public class SaveSystem : MonoBehaviour
         else ResetData();
     }
     /// <summary>
-    /// Reset saved data (Only for debug!)
+    /// Resets saved data by creating a new default SaveData (Only for debug!)
     /// </summary>
     public void ResetData()
     {
@@ -143,7 +143,7 @@ public class SaveSystem : MonoBehaviour
 
 
     /// <summary>
-    /// Data of the levels
+    /// Necessary data for saving. Like score and level status.
     /// </summary>
     class SaveData
     {
