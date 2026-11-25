@@ -9,9 +9,16 @@ public class FMODEvents : MonoBehaviour
 
     [field: Header("Player SFX")]
     [field: SerializeField] public EventReference playerFootsteps {  get; private set; }
+    [field: SerializeField] public EventReference crash {  get; private set; }
+    [field: SerializeField] public EventReference jump {  get; private set; }
+    [field: SerializeField] public EventReference slide {  get; private set; }
 
-    [field: Header("Coin SFX")]
+    [field: Header("Interactables SFX")]
     [field: SerializeField] public EventReference coinCollected { get; private set; } // field: cause the get set thing
+    [field: SerializeField] public EventReference itemCollected { get; private set; }
+
+    [field: Header("UI SFX")]
+    [field: SerializeField] public EventReference buttonClick { get; private set; }
 
     public static FMODEvents Instance { get; private set; }
 

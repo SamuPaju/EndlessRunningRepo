@@ -51,6 +51,8 @@ public class LevelManager : MonoBehaviour
     private void Start()
     {
         if (proceduralGeneration) currentAreaPieceSet = 1; // Set the piece set out of transition pieces
+        AudioManager.Instance.SwitchMusicTrac(FMODEvents.Instance.areaMusic);
+        AudioManager.Instance.SetMusicArea(AreaMusic.CITY);
     }
 
     private void FixedUpdate()

@@ -117,27 +117,40 @@ public class PlayerMovement : MonoBehaviour
         if (other.CompareTag(obstacleTags[0]))
         {
             playerHealth.EnterCriticalState();
+            AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
         }
         // Slide Obstacle
         else if (other.CompareTag(obstacleTags[1]))
         {
             if (action.actionActive && action.actionType == ActionType.Slide)
             { GameManager.Instance.evades++; }
-            else { playerHealth.EnterCriticalState(); }
+            else 
+            { 
+                playerHealth.EnterCriticalState();
+                AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
+            }
         }
         // Jump Obstacle
         else if (other.CompareTag(obstacleTags[2]))
         {
             if (action.actionActive && action.actionType == ActionType.Jump)
             { GameManager.Instance.evades++; }
-            else { playerHealth.EnterCriticalState(); }
+            else
+            {
+                playerHealth.EnterCriticalState();
+                AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
+            }
         }
         // Any evade action Obstacle
         else if (other.CompareTag(obstacleTags[3]))
         {
             if (action.actionActive && action.actionType == ActionType.Jump || action.actionType == ActionType.Slide)
             { GameManager.Instance.evades++; }
-            else { playerHealth.EnterCriticalState(); }
+            else
+            {
+                playerHealth.EnterCriticalState();
+                AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
+            }
         }
     }
 
@@ -235,11 +248,13 @@ public class PlayerMovement : MonoBehaviour
                 break;
             case ActionType.Jump:
                 PlayerController.Instance.anim.SetTrigger("Jump");
+                AudioManager.Instance.PlayOneShot(FMODEvents.Instance.jump, transform.position);
                 StartCoroutine(DoJump());
                 yield return new WaitForSeconds(jumpTime);
                 break;
             case ActionType.Slide:
                 PlayerController.Instance.anim.SetTrigger("Slide");
+                AudioManager.Instance.PlayOneShot(FMODEvents.Instance.slide, transform.position);
                 yield return new WaitForSeconds(slideTime);
                 break;
         }

@@ -346,6 +346,7 @@ MonoBehaviour:
   - Music
   - SFX
   - TestSFX
+  - UI
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0

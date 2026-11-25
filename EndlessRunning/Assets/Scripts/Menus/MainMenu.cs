@@ -13,7 +13,7 @@ public class MainMenu : MonoBehaviour
 
     private void Start()
     {
-        OpenStartScreen();
+        //OpenStartScreen();
 
 
         
@@ -24,28 +24,37 @@ public class MainMenu : MonoBehaviour
         startScreen.SetActive(true);
         gamemodeSelection.SetActive(false);
         levelSelection.SetActive(false);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
     public void OpenGamemodeScreen()
     {
         startScreen.SetActive(false);
         gamemodeSelection.SetActive(true);
         levelSelection.SetActive(false);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
+
     }
     public void OpenLevelsScreen()
     {
         startScreen.SetActive(false);
         gamemodeSelection.SetActive(false);
         levelSelection.SetActive(true);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
+
     }
 
     public void StartGame(int sceneIndex)
     {
         SceneManager.LoadScene(sceneIndex);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
+
     }
 
     public void QuitGame()
     {
         SaveSystem.Instance.SaveGame();
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
+
 
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;

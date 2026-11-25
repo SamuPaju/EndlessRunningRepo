@@ -12,10 +12,13 @@ public class AudioManager : MonoBehaviour
     public float musicVolume = 1;
     [Range(0, 1)]
     public float SFXVolume = 1;
+    [Range(0, 1)]
+    public float UIVolume = 1;
 
     Bus masterBus;
     Bus musicBus;
     Bus SFXBus;
+    Bus UIBus;
 
     List<EventInstance> eventInstances;
 
@@ -28,12 +31,14 @@ public class AudioManager : MonoBehaviour
         if (Instance != null && Instance != this)
             Destroy(Instance);
         Instance = this;
+        DontDestroyOnLoad(Instance);
 
         eventInstances = new List<EventInstance>();
 
         masterBus = RuntimeManager.GetBus("bus:/");
         musicBus = RuntimeManager.GetBus("bus:/Music");
         SFXBus = RuntimeManager.GetBus("bus:/SFX");
+        UIBus = RuntimeManager.GetBus("bus:/UI");
     }
 
     private void Start()
@@ -46,9 +51,16 @@ public class AudioManager : MonoBehaviour
         masterBus.setVolume(masterVolume);
         musicBus.setVolume(musicVolume);
         SFXBus.setVolume(SFXVolume);
+        UIBus.setVolume(UIVolume);
     }
 
-    public void InitializeMusic(EventReference musicEventReference)
+    void InitializeMusic(EventReference musicEventReference)
+    {
+        musicEventInstance = CreateEventInstance(musicEventReference);
+        musicEventInstance.start();
+    }
+
+    public void SwitchMusicTrac(EventReference musicEventReference)
     {
         musicEventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         musicEventInstance = CreateEventInstance(musicEventReference);

@@ -1,17 +1,9 @@
 ﻿<Solution>
-  <Project Path="Unity.InputSystem.csproj" />
-  <Project Path="Unity.Searcher.Editor.csproj" />
-  <Project Path="Unity.VisualStudio.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="FMODUnityEditor.csproj" />
-  <Project Path="Unity.InputSystem.ForUI.csproj" />
   <Project Path="FMODUnityResonanceEditor.csproj" />
-  <Project Path="Unity.InputSystem.DocCodeSamples.csproj" />
   <Project Path="FMODUnity.csproj" />
   <Project Path="FMODUnityHaptics.csproj" />
-  <Project Path="Unity.InputSystem.TestFramework.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
-  <Project Path="Unity.Profiling.Core.csproj" />
   <Project Path="FMODUnityResonance.csproj" />
-  <Project Path="Unity.InputSystem.ForUI.Editor.csproj" />
 </Solution>

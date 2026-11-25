@@ -883,6 +883,27 @@ MonoBehaviour:
       Data3: -313317959
       Data4: 383536750
     Path: event:/SFX/Player/PlayerFootsteps
+  <crash>k__BackingField:
+    Guid:
+      Data1: -1659094065
+      Data2: 1275344697
+      Data3: -1252542021
+      Data4: 1264028899
+    Path: event:/SFX/Player/Crash
+  <jump>k__BackingField:
+    Guid:
+      Data1: 989928584
+      Data2: 1159558817
+      Data3: 172973219
+      Data4: -2018368693
+    Path: event:/SFX/Player/Jump
+  <slide>k__BackingField:
+    Guid:
+      Data1: -370335808
+      Data2: 1131615601
+      Data3: -1646161023
+      Data4: 1297179598
+    Path: event:/SFX/Player/Slide
   <coinCollected>k__BackingField:
     Guid:
       Data1: 109973286
@@ -890,6 +911,20 @@ MonoBehaviour:
       Data3: 2008049040
       Data4: -1443990294
     Path: event:/SFX/CoinCollected
+  <itemCollected>k__BackingField:
+    Guid:
+      Data1: 571815947
+      Data2: 1190071494
+      Data3: 1577716102
+      Data4: -1614616244
+    Path: event:/SFX/ItemPickUp
+  <buttonClick>k__BackingField:
+    Guid:
+      Data1: 1097762847
+      Data2: 1120335104
+      Data3: 1463623593
+      Data4: 1998795695
+    Path: event:/UI/ButtonClick
 --- !u!1 &426493216
 GameObject:
   m_ObjectHideFlags: 0
@@ -1519,6 +1554,7 @@ MonoBehaviour:
   masterVolume: 1
   musicVolume: 1
   SFXVolume: 1
+  UIVolume: 1
 --- !u!4 &612327828
 Transform:
   m_ObjectHideFlags: 0

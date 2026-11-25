@@ -89,16 +89,17 @@ public class GameManager : MonoBehaviour
         // Pause menu
         if (Keyboard.current.digit1Key.wasPressedThisFrame)
         {
+            AudioManager.Instance.SwitchMusicTrac(FMODEvents.Instance.areaMusic);
             AudioManager.Instance.SetMusicArea(AreaMusic.CITY);
         }
         if (Keyboard.current.digit2Key.wasPressedThisFrame)
         {
-            AudioManager.Instance.InitializeMusic(FMODEvents.Instance.areaMusic);
+            AudioManager.Instance.SwitchMusicTrac(FMODEvents.Instance.areaMusic);
             AudioManager.Instance.SetMusicArea(AreaMusic.FOREST);
         }
-        if (Keyboard.current.digit2Key.wasPressedThisFrame)
+        if (Keyboard.current.digit3Key.wasPressedThisFrame)
         {
-            AudioManager.Instance.InitializeMusic(FMODEvents.Instance.areaMusic);
+            AudioManager.Instance.SwitchMusicTrac(FMODEvents.Instance.areaMusic);
             AudioManager.Instance.SetMusicArea(AreaMusic.RUINS);
         }
     }

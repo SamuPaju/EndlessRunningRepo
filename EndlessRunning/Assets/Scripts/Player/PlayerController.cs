@@ -34,12 +34,15 @@ public class PlayerController : MonoBehaviour
                     break;
                 case ItemType.ScoreMultiplier:
                     StartCoroutine(ItemManager.Instance.ScoreMultiplierEvent(2, 5f));
+                    AudioManager.Instance.PlayOneShot(FMODEvents.Instance.itemCollected, other.transform.position);
                     break;
                 case ItemType.CoinMagnet:
                     StartCoroutine(ItemManager.Instance.CoinMagnet());
+                    AudioManager.Instance.PlayOneShot(FMODEvents.Instance.itemCollected, other.transform.position);
                     break;
                 case ItemType.InvinciblePlayer:
                     StartCoroutine(ItemManager.Instance.InvinciblePlayer());
+                    AudioManager.Instance.PlayOneShot(FMODEvents.Instance.itemCollected, other.transform.position);
                     break;
             }
             Destroy(other.gameObject);
