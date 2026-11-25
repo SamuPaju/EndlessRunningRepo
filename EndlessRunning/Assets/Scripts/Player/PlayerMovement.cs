@@ -108,7 +108,7 @@ public class PlayerMovement : MonoBehaviour
         UpdateSound();
 
         //***For Debug***
-        indicator.SetActive(action.actionActive);
+        //indicator.SetActive(action.actionActive);
     }
 
     private void OnTriggerEnter(Collider other)

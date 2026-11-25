@@ -18,7 +18,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void Start()
     {
-        indicator.SetActive(false);
+        //indicator.SetActive(false);
         invincible = false;
     }
 
@@ -32,7 +32,7 @@ public class PlayerHealth : MonoBehaviour
             if (timer >= recoverytime)
             {
                 criticalState = false;
-                indicator.SetActive(false);
+                //indicator.SetActive(false);
                 PlayerController.Instance.anim.SetBool("Injured", false);
             }
         }
@@ -50,13 +50,12 @@ public class PlayerHealth : MonoBehaviour
         if (criticalState)
         {
             if (allowDeath) GameManager.Instance.EndMatch(false);
-            print("Death");
         }
         // Else enter critical state
         else
         {
             criticalState = true;
-            indicator.SetActive(true);
+            //indicator.SetActive(true);
             PlayerController.Instance.anim.SetBool("Injured", true);
             timer = 0;
         }
