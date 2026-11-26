@@ -1851,8 +1851,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   masterVolume: 1
-  musicVolume: 0.227
+  musicVolume: 1
   SFXVolume: 1
+  UIVolume: 1
 --- !u!4 &1789636588
 Transform:
   m_ObjectHideFlags: 0
@@ -2509,22 +2510,6 @@ PrefabInstance:
     - target: {fileID: 476750875009740249, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
       propertyPath: allowDeath
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: jumpTime
-      value: 0.975
-      objectReference: {fileID: 0}
-    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: slideTime
-      value: 0.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: switchLaneTime
-      value: 0.325
-      objectReference: {fileID: 0}
-    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: switchLaneBuffer
-      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 2607810574206878313, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
       propertyPath: m_LocalPosition.x

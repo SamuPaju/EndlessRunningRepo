@@ -44,14 +44,14 @@ public class LevelManager : MonoBehaviour
     private void Awake()
     {
         if (Instance != null && Instance != this)
-            Destroy(Instance);
+            Destroy(gameObject);
         Instance = this;
     }
 
     private void Start()
     {
         if (proceduralGeneration) currentAreaPieceSet = 1; // Set the piece set out of transition pieces
-        AudioManager.Instance.SwitchMusicTrac(FMODEvents.Instance.areaMusic);
+        AudioManager.Instance.ChangeMusic(FMODEvents.Instance.areaMusic);
         AudioManager.Instance.SetMusicArea(AreaMusic.CITY);
     }
 

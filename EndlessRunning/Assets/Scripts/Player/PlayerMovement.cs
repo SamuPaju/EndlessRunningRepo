@@ -322,7 +322,10 @@ public class PlayerMovement : MonoBehaviour
 
     void UpdateSound()
     {
-        if (!action.actionActive)
+        // Play walking sound if action is not active (unless switch lanes) and game is not paused
+        if ((!action.actionActive || action.actionType == ActionType.SwitchLaneLeft 
+            || action.actionType == ActionType.SwitchLaneRight)
+            && !GameManager.Instance.pause)
         {
             PLAYBACK_STATE playbackState;
             playerFoorsteps.getPlaybackState(out playbackState);
@@ -335,5 +338,11 @@ public class PlayerMovement : MonoBehaviour
         {
             playerFoorsteps.stop(STOP_MODE.ALLOWFADEOUT);
         }
+    }
+
+    private void OnDestroy()
+    {
+        // This is here to make sure this sound doesn't play after leaving this scene
+        playerFoorsteps.stop(STOP_MODE.IMMEDIATE);
     }
 }

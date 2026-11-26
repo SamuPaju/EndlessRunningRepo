@@ -53,7 +53,7 @@ public class EndCreditManager : MonoBehaviour
     {
         if (instance != null && instance != this)
         {
-            Destroy(instance);
+            Destroy(gameObject);
         }
         else { instance = this; }
     }

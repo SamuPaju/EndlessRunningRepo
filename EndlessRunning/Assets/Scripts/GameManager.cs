@@ -49,7 +49,7 @@ public class GameManager : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(Instance);
+            Destroy(gameObject);
         }
         Instance = this;
 
@@ -86,20 +86,18 @@ public class GameManager : MonoBehaviour
                 OpenMenu(1);
             else CloseMenus();
         }
-        // Pause menu
+        
+        // Debug
         if (Keyboard.current.digit1Key.wasPressedThisFrame)
         {
-            AudioManager.Instance.SwitchMusicTrac(FMODEvents.Instance.areaMusic);
             AudioManager.Instance.SetMusicArea(AreaMusic.CITY);
         }
         if (Keyboard.current.digit2Key.wasPressedThisFrame)
         {
-            AudioManager.Instance.SwitchMusicTrac(FMODEvents.Instance.areaMusic);
             AudioManager.Instance.SetMusicArea(AreaMusic.FOREST);
         }
         if (Keyboard.current.digit3Key.wasPressedThisFrame)
         {
-            AudioManager.Instance.SwitchMusicTrac(FMODEvents.Instance.areaMusic);
             AudioManager.Instance.SetMusicArea(AreaMusic.RUINS);
         }
     }
@@ -116,9 +114,8 @@ public class GameManager : MonoBehaviour
         score = gameTime * 10;
         score += coins * 5;
         score += evades * 2;
-        // Maybe lose points if player gets damaged
+        // Maybe lose points by damaged amount
 
-        print(score);
         return (int)score;
     }
 
@@ -129,6 +126,7 @@ public class GameManager : MonoBehaviour
     void OpenMenu(int menuNumber)
     {
         int score = CalculateScore();
+        AudioManager.Instance.StopMusic();
 
         switch (menuNumber)
         {
@@ -175,6 +173,7 @@ public class GameManager : MonoBehaviour
 
         if (!multiplayer) Time.timeScale = 1;
         pause = false;
+        AudioManager.Instance.PlayMusic();
     }
 
     /// <summary>

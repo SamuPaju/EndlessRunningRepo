@@ -90,10 +90,10 @@
 	<object class="MixerBusPanner" id="{11a15705-d513-47a1-9870-00aac409595d}" />
 	<object class="SingleSound" id="{d178ceff-9151-401f-920d-9fe3d4f8ed7d}">
 		<property name="length">
-			<value>1.0625</value>
+			<value>0.6953125</value>
 		</property>
 		<property name="startOffset">
-			<value>41.5</value>
+			<value>43</value>
 		</property>
 		<property name="pitch">
 			<value>-7</value>
@@ -103,6 +103,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{08dea41c-0a1f-4ac9-a7c5-74bd258cfa22}">
+		<property name="volume">
+			<value>-11.5</value>
+		</property>
 		<property name="name">
 			<value>Audio 1</value>
 		</property>

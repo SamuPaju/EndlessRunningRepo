@@ -404,18 +404,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: jumpTime
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: slideTime
-      value: 1.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 2068406076063177654, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: switchLaneTime
-      value: 0.3
-      objectReference: {fileID: 0}
     - target: {fileID: 2607810574206878313, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

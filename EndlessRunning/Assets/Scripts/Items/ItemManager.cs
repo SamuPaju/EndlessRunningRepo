@@ -29,7 +29,7 @@ public class ItemManager : MonoBehaviour
     private void Awake()
     {
         if (Instance != null && Instance != this) 
-            Destroy(Instance);
+            Destroy(gameObject);
         Instance = this;
     }
 

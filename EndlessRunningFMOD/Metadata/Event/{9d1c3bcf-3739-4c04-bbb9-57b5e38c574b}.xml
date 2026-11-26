@@ -103,10 +103,30 @@
 		<property name="volume">
 			<value>-6.5</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{1f76a176-6b42-4e64-a115-0836bb619b3d}</destination>
+			<destination>{4f2bb0d2-23fd-4ae7-b477-8a2cfb64330b}</destination>
+		</relationship>
 		<relationship name="audioFile">
 			<destination>{81e212bd-a2ef-443f-9aac-d560a46d57aa}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{909de982-c6aa-46b5-aeaf-11bb544b3486}" />
 	<object class="MixerBusFader" id="{05a3c755-5d0d-463d-be98-25ac26c216c3}" />
+	<object class="RandomizerModulator" id="{1f76a176-6b42-4e64-a115-0836bb619b3d}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>pitch</value>
+		</property>
+		<property name="amount">
+			<value>8.5</value>
+		</property>
+	</object>
+	<object class="RandomizerModulator" id="{4f2bb0d2-23fd-4ae7-b477-8a2cfb64330b}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="amount">
+			<value>3</value>
+		</property>
+	</object>
 </objects>

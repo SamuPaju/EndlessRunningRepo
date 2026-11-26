@@ -95,12 +95,19 @@
 		<property name="length">
 			<value>2</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{889f5722-0ce2-450c-bf43-756e6310bd53}</destination>
+			<destination>{32cae082-7adc-4358-9c82-aee1346aaff6}</destination>
+		</relationship>
 		<relationship name="sounds">
 			<destination>{3d85461e-acb6-4ad6-9e5c-2a8db655816d}</destination>
 			<destination>{df332cc1-7bc0-49c7-88dd-8cdd7a1b8c09}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{f0e258a2-9115-4214-8718-8d25d41d1bd7}">
+		<property name="volume">
+			<value>8</value>
+		</property>
 		<property name="name">
 			<value>Audio 1</value>
 		</property>
@@ -135,6 +142,22 @@
 	</object>
 	<object class="MixerBusPanner" id="{0bf294d5-1fdd-4a4e-a63c-94e30b82d052}" />
 	<object class="MixerBusFader" id="{62e94d1f-0df6-4b37-9d3a-7d7b1bf79a32}" />
+	<object class="RandomizerModulator" id="{889f5722-0ce2-450c-bf43-756e6310bd53}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>pitch</value>
+		</property>
+		<property name="amount">
+			<value>5.5</value>
+		</property>
+	</object>
+	<object class="RandomizerModulator" id="{32cae082-7adc-4358-9c82-aee1346aaff6}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="amount">
+			<value>5</value>
+		</property>
+	</object>
 	<object class="SingleSound" id="{3d85461e-acb6-4ad6-9e5c-2a8db655816d}">
 		<property name="volume">
 			<value>8</value>

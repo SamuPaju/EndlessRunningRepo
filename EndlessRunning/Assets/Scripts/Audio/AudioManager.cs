@@ -23,15 +23,16 @@ public class AudioManager : MonoBehaviour
     List<EventInstance> eventInstances;
 
     EventInstance musicEventInstance;
+    EventReference currentMusic;
 
     public static AudioManager Instance { get; private set; }
 
     private void Awake()
     {
         if (Instance != null && Instance != this)
-            Destroy(Instance);
+            Destroy(gameObject);
         Instance = this;
-        DontDestroyOnLoad(Instance);
+        DontDestroyOnLoad(gameObject);
 
         eventInstances = new List<EventInstance>();
 
@@ -54,23 +55,54 @@ public class AudioManager : MonoBehaviour
         UIBus.setVolume(UIVolume);
     }
 
+
     void InitializeMusic(EventReference musicEventReference)
     {
-        musicEventInstance = CreateEventInstance(musicEventReference);
-        musicEventInstance.start();
+        currentMusic = musicEventReference;
+        PlayMusic();
     }
 
-    public void SwitchMusicTrac(EventReference musicEventReference)
+    public void ChangeMusic(EventReference newMusic)
     {
-        musicEventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-        musicEventInstance = CreateEventInstance(musicEventReference);
+        if (currentMusic.Equals(newMusic) && musicEventInstance.isValid()) 
+            return;
+
+        StopMusic();
+
+        currentMusic = newMusic;
+
+        PlayMusic();
+    }
+
+    public void PlayMusic()
+    {
+        if (musicEventInstance.isValid())
+            return;
+
+        musicEventInstance = RuntimeManager.CreateInstance(currentMusic);
         musicEventInstance.start();
     }
 
+    public void StopMusic()
+    {
+        if (!musicEventInstance.isValid()) 
+            return;
+
+        musicEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
+        musicEventInstance.release();
+
+        musicEventInstance.clearHandle();
+    }
+
+    /// <summary>
+    /// Be aware that this might break stuff if the current music track doesn't have the parameter
+    /// </summary>
+    /// <param name="area"></param>
     public void SetMusicArea(AreaMusic area)
     {
         musicEventInstance.setParameterByName("area", (float) area);
     }
+
 
     public void PlayOneShot(EventReference sound, Vector3 worldPos)
     {

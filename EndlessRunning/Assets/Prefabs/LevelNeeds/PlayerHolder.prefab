@@ -1040,10 +1040,10 @@ MonoBehaviour:
   jumpHeight: 2
   jumpSpeed: 3.15
   jumpDuration: 0.8
-  switchLaneBuffer: 0.15
-  slideTime: 1.1
-  jumpTime: 1
-  switchLaneTime: 0.3
+  switchLaneBuffer: 0.2
+  slideTime: 0.87
+  jumpTime: 0.975
+  switchLaneTime: 0.325
   indicator: {fileID: 6915992991172364121}
 --- !u!65 &8027455064319600329
 BoxCollider:

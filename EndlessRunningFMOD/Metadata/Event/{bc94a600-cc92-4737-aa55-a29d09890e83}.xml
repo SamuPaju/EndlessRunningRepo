@@ -95,13 +95,16 @@
 		<property name="length">
 			<value>150.0734693877551</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{a2777570-de7d-413a-b240-edee49eafdc4}</destination>
+		</relationship>
 		<relationship name="audioFile">
 			<destination>{8b29d010-e4d4-4667-b8c8-35a2b819eb04}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{f5d91671-35dc-447a-a170-ed2db480437b}">
 		<property name="volume">
-			<value>-14.5</value>
+			<value>-21.5</value>
 		</property>
 		<property name="name">
 			<value>Audio 1</value>
@@ -137,6 +140,20 @@
 	</object>
 	<object class="MixerBusPanner" id="{994e4118-d5bf-4ccd-9ad4-9b463c1c82b8}" />
 	<object class="MixerBusFader" id="{c4a02020-cd0c-4fc8-94db-cad4be6563ba}" />
+	<object class="ADSRModulator" id="{a2777570-de7d-413a-b240-edee49eafdc4}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="initialValue">
+			<value>-13.6888885</value>
+		</property>
+		<property name="releaseTime">
+			<value>3826.92285</value>
+		</property>
+		<property name="finalValue">
+			<value>-17.1555557</value>
+		</property>
+	</object>
 	<object class="MixerBusEffectChain" id="{ecbd09d7-b3c5-46f0-acb1-779fbaaecf96}">
 		<relationship name="effects">
 			<destination>{9a0fc747-abc3-474e-adf5-1c0f7cdaf179}</destination>
