@@ -144,13 +144,23 @@ public class GameManager : MonoBehaviour
                 break;
             case 3:
                 gameOverMenuScreen.SetActive(true);
-                if (LevelManager.Instance.proceduralGeneration) // Save endless mode progress
+                if (!multiplayer)
                 {
-                    gameOverScoreText.text = "Your score: " + score;
-                    SaveSystem.Instance.CompleteLevel(score);
-                    SaveSystem.Instance.SaveGame();
+                    if (LevelManager.Instance.proceduralGeneration) // Save endless mode progress
+                    {
+                        gameOverScoreText.text = "Your score: " + score;
+                        SaveSystem.Instance.CompleteLevel(score);
+                        SaveSystem.Instance.SaveGame();
+                    }
+                    else gameOverScoreText.text = "";
                 }
-                else gameOverScoreText.text = "";
+                // If multiplayer is on do this when one player loses
+                else
+                {
+                    gameOverScoreText.text = "Your final score: " + score;
+
+                    // Make player spectate other players or do something to stop the current player in game
+                }
                 break;
             default:
                 Debug.LogError("Improper menu number given!");
