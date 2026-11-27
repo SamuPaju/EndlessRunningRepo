@@ -109,7 +109,7 @@ public class GameManager : MonoBehaviour
         else OpenMenu(3);
     }
 
-    int CalculateScore()
+    public int CalculateScore()
     {
         score = gameTime * 10;
         score += coins * 5;
@@ -158,6 +158,7 @@ public class GameManager : MonoBehaviour
                 else
                 {
                     gameOverScoreText.text = "Your final score: " + score;
+                    LevelManager.Instance.mapPieceSpeed = 0;
 
                     // Make player spectate other players or do something to stop the current player in game
                 }

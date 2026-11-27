@@ -45,6 +45,8 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         string roomName = input.text.Trim();
 
         PhotonNetwork.JoinRoom(roomName);
+
+        /// Maybe get rid of this and just have them shown on a list
     }
 
     public override void OnJoinedRoom()
@@ -83,9 +85,11 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         SceneManager.LoadScene(0);
         //AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
+    /// <summary>
+    /// Get out of room
+    /// </summary>
     public void GoBackToRoomSelect()
-    {
-        // Get out of room
+    {        
         PhotonNetwork.LeaveRoom();
 
         roomSelectScreen.SetActive(true);
@@ -100,5 +104,7 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
 
         PhotonNetwork.CurrentRoom.IsOpen = false;
         PhotonNetwork.LoadLevel("EndlessMulti");
+
+        /// Maybe make it so that if player is not the master client make the button inactive
     }
 }
