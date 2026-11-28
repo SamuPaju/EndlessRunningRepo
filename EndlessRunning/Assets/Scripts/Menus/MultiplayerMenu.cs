@@ -49,10 +49,13 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         /// Maybe get rid of this and just have them shown on a list
     }
 
+    public void JoinRoomInList(string roomName)
+    {
+        PhotonNetwork.JoinRoom(roomName);
+    }
+
     public override void OnJoinedRoom()
     {
-        print(PhotonNetwork.CurrentRoom.PlayerCount);
-
         roomSelectScreen.SetActive(false);
         waitRoomScreen.SetActive(true);
     }

@@ -5,6 +5,10 @@ using System.Collections;
 public class MultiplayerSyncer : MonoBehaviourPun
 {
     
+    /// <summary>
+    /// This sends the score to current rooms custom properties
+    /// </summary>
+    /// <returns></returns>
     IEnumerator Start()
     {
         while (true)
