@@ -61,7 +61,7 @@ public class GameManager : MonoBehaviour
         // Make sure times are zero at start
         realtime = 0;
         gameTime = 0;
-        //CloseMenus();
+        CloseMenus();
 
         // Make sure level umber is set
         if (levelNumber == 0)
@@ -201,5 +201,11 @@ public class GameManager : MonoBehaviour
     {
         GUI.Label(new Rect(0, 0, 250, 100),"Real Time: " + realtime.ToString(), style);
         GUI.Label(new Rect(0, 50, 250, 100),"Game Time: " + gameTime.ToString(), style);
+    }
+
+    private void OnDestroy()
+    {
+        // JUST IN CASE RESET THIS STUPID VALUE WHEN THIS OBJECT IS DESTROYED!!!
+        Time.timeScale = 1;
     }
 }

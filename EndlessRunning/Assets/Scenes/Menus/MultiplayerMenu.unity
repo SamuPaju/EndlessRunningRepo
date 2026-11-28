@@ -742,8 +742,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 226017135}
-  - component: {fileID: 226017137}
-  - component: {fileID: 226017136}
   m_Layer: 5
   m_Name: UsernameSelection
   m_TagString: Untagged
@@ -775,44 +773,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &226017136
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 226017134}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &226017137
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 226017134}
-  m_CullTransparentMesh: 1
 --- !u!1 &323510605
 GameObject:
   m_ObjectHideFlags: 0
@@ -1507,7 +1467,6 @@ GameObject:
   - component: {fileID: 529326957}
   - component: {fileID: 529326956}
   - component: {fileID: 529326955}
-  - component: {fileID: 529326954}
   m_Layer: 5
   m_Name: PlayersList
   m_TagString: Untagged
@@ -1535,26 +1494,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 58.17}
   m_SizeDelta: {x: 567.49, y: 677.96}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &529326954
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 529326952}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ddcafe28bc638c248b314b8412e755b7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomList
-  roomListFlag: 0
-  roomPrefab: {fileID: 0}
-  playerPrefab: {fileID: 1060712832640517135, guid: b2837707867fdf243b6a79b36777d175, type: 3}
-  allRooms: []
-  allPlayers:
-  - {fileID: 0}
-  roomListContent: {fileID: 0}
-  playerListContent: {fileID: 0}
 --- !u!114 &529326955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2561,7 +2500,6 @@ GameObject:
   - component: {fileID: 1338476260}
   - component: {fileID: 1338476259}
   - component: {fileID: 1338476258}
-  - component: {fileID: 1338476261}
   m_Layer: 5
   m_Name: RoomList
   m_TagString: Untagged
@@ -2658,26 +2596,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1338476256}
   m_CullTransparentMesh: 1
---- !u!114 &1338476261
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1338476256}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ddcafe28bc638c248b314b8412e755b7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomList
-  roomListFlag: 1
-  roomPrefab: {fileID: 5059187455022411386, guid: 1d330245d4a90ca44b5e8780a3e38180, type: 3}
-  playerPrefab: {fileID: 0}
-  allRooms:
-  - {fileID: 0}
-  allPlayers: []
-  roomListContent: {fileID: 0}
-  playerListContent: {fileID: 0}
 --- !u!1 &1363287134
 GameObject:
   m_ObjectHideFlags: 0
@@ -4514,13 +4432,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddcafe28bc638c248b314b8412e755b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomList
-  roomListFlag: 1
   roomPrefab: {fileID: 5059187455022411386, guid: 1d330245d4a90ca44b5e8780a3e38180, type: 3}
   playerPrefab: {fileID: 1060712832640517135, guid: b2837707867fdf243b6a79b36777d175, type: 3}
-  allRooms:
-  - {fileID: 0}
-  allPlayers:
-  - {fileID: 0}
   roomListContent: {fileID: 1896642088}
   playerListContent: {fileID: 212565211}
 --- !u!1 &1796217376
