@@ -3,18 +3,15 @@ using Photon.Pun;
 using Photon.Realtime;
 using System.Collections.Generic;
 using TMPro;
-using System;
+using System.Linq;
 
 public class RoomList : MonoBehaviourPunCallbacks
 {
-    [Tooltip("Wether this script shoud handle room list behavior or player list behavior. \ntrue = room list behavior")]
-    public bool roomListFlag = true;
-
     public GameObject roomPrefab;
     public GameObject playerPrefab;
 
-    public GameObject[] allRooms; // Make sure to set to 1 in inspector so there will not be an error
-    public GameObject[] allPlayers; // Make sure to set to 1 in inspector so there will not be an error
+    public Dictionary<string, GameObject> allRooms = new Dictionary<string, GameObject>();
+    public Dictionary<int, GameObject> allPlayers = new Dictionary<int, GameObject>();
 
     public Transform roomListContent;
     public Transform playerListContent;
@@ -23,52 +20,84 @@ public class RoomList : MonoBehaviourPunCallbacks
     {
         UpdatePlayerList();
     }
-
     public override void OnPlayerEnteredRoom(Player newPlayer)
+    {
+        UpdatePlayerList();
+    }
+    public override void OnPlayerLeftRoom(Player otherPlayer)
     {
         UpdatePlayerList();
     }
 
     private void UpdatePlayerList()
     {
-        // Empty old list
-        for (int i = 0; i < allPlayers.Length; i++)
+        Player[] players = PhotonNetwork.PlayerList;
+
+        // Add new players
+        foreach (Player p in players)
         {
-            if (allPlayers[i] != null) Destroy(allPlayers[i]);
+            // If player already exists do nothing
+            if (allPlayers.ContainsKey(p.ActorNumber))
+                continue;
+
+            GameObject player = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity, playerListContent);
+            player.GetComponent<TMP_Text>().text = p.NickName;
+
+            allPlayers.Add(p.ActorNumber, player);
         }
 
-        allPlayers = new GameObject[PhotonNetwork.PlayerList.Length];
-
-        // Fill the list
-        for (int i = 0; i < allPlayers.Length; i++)
+        // Remove players that have left
+        List<int> toRemove = new List<int>();   // This is needed because dictionary can't be edited while going trhough it
+        foreach (int actorNumber in allPlayers.Keys)
         {
-            GameObject player = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity, playerListContent);
-            player.GetComponent<TMP_Text>().text = PhotonNetwork.PlayerList[i].NickName;
+            if (PhotonNetwork.CurrentRoom.GetPlayer(actorNumber) == null)
+            {
+                toRemove.Add(actorNumber);
+            }
+        }
 
-            allPlayers[i] = player;
+        foreach (int actorNumber in toRemove)
+        {
+            Destroy(allPlayers[actorNumber]);
+            allPlayers.Remove(actorNumber);
         }
     }
 
     public override void OnRoomListUpdate(List<RoomInfo> roomList)
     {
-        // Empty old list
-        for (int i = 0; i < allRooms.Length; i++)
-        {          
-            if (allRooms[i] != null) Destroy(allRooms[i]);
-        }
-
-        allRooms = new GameObject[roomList.Count];
-
-        // Fill the list
-        for (int i = 0; i< roomList.Count; i++)
+        foreach (RoomInfo roomInfo in roomList)
         {
-            if (roomList[i].IsOpen && roomList[i].IsVisible && roomList[i].PlayerCount >= 1)
-            {    
-                GameObject room = Instantiate(roomPrefab, Vector3.zero, Quaternion.identity, roomListContent);
-                room.GetComponent<Room>().roomName.text = roomList[i].Name;
+            // If room was removed or something happened
+            if (roomInfo.RemovedFromList)
+            {
+                if (allRooms.ContainsKey(roomInfo.Name))
+                {
+                    Destroy(allRooms[roomInfo.Name]);
+                    allRooms.Remove(roomInfo.Name);
+                }
 
-                allRooms[i] = room;
+                continue;
             }
+            if (!roomInfo.IsOpen || !roomInfo.IsVisible || roomInfo.PlayerCount < 1)
+            {
+                if (allRooms.ContainsKey(roomInfo.Name))
+                {
+                    Destroy(allRooms[roomInfo.Name]);
+                    allRooms.Remove(roomInfo.Name);
+                }
+
+                continue;
+            }
+
+            // If already exists do nothing
+            if (allRooms.ContainsKey(roomInfo.Name))
+                continue;
+
+            // Create new room button
+            GameObject room = Instantiate(roomPrefab, Vector3.zero, Quaternion.identity, roomListContent);
+            room.GetComponent<Room>().roomName.text = roomInfo.Name;
+
+            allRooms.Add(roomInfo.Name, room);
         }
     }
 }

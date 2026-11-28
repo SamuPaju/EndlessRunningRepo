@@ -8,6 +8,11 @@ public class MainMenu : MonoBehaviour
     public GameObject gamemodeSelection;
     public GameObject levelSelection;
 
+    private void Start()
+    {
+        AudioManager.Instance.ChangeMusic(FMODEvents.Instance.menuMusic);
+    }
+
     public void OpenStartScreen()
     {
         startScreen.SetActive(true);

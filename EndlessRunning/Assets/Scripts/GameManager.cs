@@ -61,7 +61,7 @@ public class GameManager : MonoBehaviour
         // Make sure times are zero at start
         realtime = 0;
         gameTime = 0;
-        CloseMenus();
+        //CloseMenus();
 
         // Make sure level umber is set
         if (levelNumber == 0)
