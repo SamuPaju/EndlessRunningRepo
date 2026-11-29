@@ -33,7 +33,7 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         string roomName = input.text.Trim();
 
 
-        PhotonNetwork.CreateRoom(roomName, new RoomOptions() { IsVisible = true, IsOpen = true}, TypedLobby.Default, null);
+        PhotonNetwork.CreateRoom(roomName, new RoomOptions() {MaxPlayers = 20, IsVisible = true, IsOpen = true}, TypedLobby.Default, null);
     }
 
     public void JoinRoom(TMP_InputField input)

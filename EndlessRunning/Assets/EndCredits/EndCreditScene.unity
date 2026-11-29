@@ -152,10 +152,26 @@ MonoBehaviour:
   font: {fileID: 11400000, guid: edd337d86e2af19448e9283ab3cf32d9, type: 2}
   creditSequence:
   - /h Endless Running
-  - /g  Company
-  - Made by\tSamu Paju
-  - Programming Samu Paju
-  - Made using FMOD Studio by Firelight Technologies Pty Ltd.
+  - /g  Made by
+  - Samu Paju
+  - /g Huge thank you to everyone whose assets I used\n(Assets from Unity Asset Strore and FAB)
+  - ithappy
+  - VertexRageStudio
+  - TridentGame
+  - BenjaTheMaker
+  - Gnome's Artworks
+  - Synty Studios
+  - /g Shoutout to everyone whose audio I used\n(All audio from Pixabay)
+  - freesound_community
+  - RibhavAgrawal
+  - DRAGON-STUDIO
+  - u_vdwj1c20kz
+  - BackgroundMusicMaster
+  - BombinSound
+  - AceEldon
+  - /g Made using
+  - FMOD Studio by Firelight Technologies Pty Ltd.
+  - Proton
   - /l Thanks for playing
   wantedScene: 0
   headlineBase: {fileID: 632206122371989120, guid: 84ddbd0c0bd88fe499811fdd75e3f703, type: 3}
