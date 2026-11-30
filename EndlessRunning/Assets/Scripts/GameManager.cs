@@ -157,10 +157,10 @@ public class GameManager : MonoBehaviour
                 // If multiplayer is on do this when one player loses
                 else
                 {
-                    gameOverScoreText.text = "Your final score: " + score;
                     LevelManager.Instance.mapPieceSpeed = 0;
+                    AudioManager.Instance.ChangeMusic(FMODEvents.Instance.menuMusic);
 
-                    // Make player spectate other players or do something to stop the current player in game
+                    
                 }
                 break;
             default:

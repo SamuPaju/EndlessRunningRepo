@@ -12,7 +12,15 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     List<TMP_Text> textBoxes;
 
     public Transform leaderboardContainer;
+    public Transform finalLeaderboardContainer;
     public GameObject playerScoreTextPrefab;
+
+    List<PlayerInfo> finalScores = new List<PlayerInfo>();
+    List<TMP_Text> finalTextBoxes;
+
+    // Kun pelaaja kuolee lisätään se tänne listaan ja kun
+    // tämä lista ja pelin alussa olleiden pelaajien määrä ovat samat
+    // kaikki pelaajat näyttävät lopullisen leaderboardin.
 
     /// <summary>
     /// This sends the score to current rooms custom properties
@@ -94,6 +102,23 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         {
             textBoxes[i].text = $"{players[i].playerName}: {players[i].score}";
         }
+    }
+
+    public void PlayerLose()
+    {
+        // Ota tämän pelaajan viimeinen score talteen
+
+        //// Get needed info for custom properties
+        //int score = GameManager.Instance.CalculateScore();
+        //string key = "FinalScore_" + PhotonNetwork.LocalPlayer.ActorNumber;
+
+        //// Make the data right format and send it
+        //ExitGames.Client.Photon.Hashtable properties = new ExitGames.Client.Photon.Hashtable { { key, score } };
+        //PhotonNetwork.CurrentRoom.SetCustomProperties(properties);
+
+        // Ota OnValueChanged jutussa tai vastaavassa tieto muiden pelaajien kuolemista ja lisää
+        //  niiden lopulliset scoret listaan.
+        // Kun elkuperäinen pelaaja määrä ja listan koko kohtaavat lisää arvot loppu ruutuun
     }
 
     /// <summary>

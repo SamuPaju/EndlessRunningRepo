@@ -3,7 +3,6 @@ using Photon.Pun;
 using Photon.Realtime;
 using System.Collections.Generic;
 using TMPro;
-using System.Linq;
 
 public class RoomList : MonoBehaviourPunCallbacks
 {
