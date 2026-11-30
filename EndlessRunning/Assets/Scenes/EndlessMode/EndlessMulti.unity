@@ -541,7 +541,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ScrollRect
   m_Content: {fileID: 519737507}
-  m_Horizontal: 1
+  m_Horizontal: 0
   m_Vertical: 1
   m_MovementType: 1
   m_Elasticity: 0.1
@@ -571,7 +571,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 0.3490566, g: 0.3490566, b: 0.3490566, a: 0.392}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -944,6 +944,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -446
       objectReference: {fileID: 0}
+    - target: {fileID: 7649665170958140525, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8048338765475886528}
+    - target: {fileID: 7649665170958140525, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LeaveGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 7649665170958140525, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MultiplayerSyncer, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8063770770162943831, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
       propertyPath: m_Color.a
       value: 1
@@ -1199,6 +1211,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4877925164098683244, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8048338765475886528}
+    - targetCorrespondingSourceObject: {fileID: 4877925164098683244, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8048338765475886531}
   m_SourcePrefab: {fileID: 100100000, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
 --- !u!1 &8048338765475886527 stripped
 GameObject:
@@ -1218,6 +1233,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultiplayerSyncer
   leaderboardContainer: {fileID: 1254141780}
+  finalLeaderboardContainer: {fileID: 519737507}
   playerScoreTextPrefab: {fileID: 5365018685209191203, guid: cd14ecf3d1851fc4988a293595ad5974, type: 3}
 --- !u!224 &8048338765475886529 stripped
 RectTransform:
@@ -1229,6 +1245,28 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 447766791874965800, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
   m_PrefabInstance: {fileID: 8048338765475886526}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8048338765475886531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8048338765475886527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 1
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

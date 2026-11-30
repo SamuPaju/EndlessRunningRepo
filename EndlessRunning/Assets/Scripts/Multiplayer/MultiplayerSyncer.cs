@@ -1,10 +1,11 @@
-using UnityEngine;
 using Photon.Pun;
+using Photon.Realtime;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using System;
-using Photon.Realtime;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class MultiplayerSyncer : MonoBehaviourPunCallbacks
 {
@@ -15,12 +16,8 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     public Transform finalLeaderboardContainer;
     public GameObject playerScoreTextPrefab;
 
+    int playersAtStart;
     List<PlayerInfo> finalScores = new List<PlayerInfo>();
-    List<TMP_Text> finalTextBoxes;
-
-    // Kun pelaaja kuolee lisätään se tänne listaan ja kun
-    // tämä lista ja pelin alussa olleiden pelaajien määrä ovat samat
-    // kaikki pelaajat näyttävät lopullisen leaderboardin.
 
     /// <summary>
     /// This sends the score to current rooms custom properties
@@ -55,6 +52,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     {
         players = new List<PlayerInfo>();
         textBoxes = new List<TMP_Text>();
+        playersAtStart = PhotonNetwork.PlayerList.Length;
 
         // Need to get a copy of the list incase someone quits in the middle of the game.
         var photonPlayerList = PhotonNetwork.PlayerList;
@@ -63,7 +61,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         {
             Player p = photonPlayerList[i];
 
-            players.Add(new PlayerInfo(p.NickName));
+            players.Add(new PlayerInfo(p.NickName, p.ActorNumber));
 
             GameObject text = Instantiate(playerScoreTextPrefab, Vector3.zero, Quaternion.identity, leaderboardContainer);
 
@@ -72,6 +70,9 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         }
     }
 
+    /// <summary>
+    /// Update the mid game always running leaderboard
+    /// </summary>
     public void UpdateLeaderBoard()
     {
         // Need to get a copy of the list incase someone quits in the middle of the game.
@@ -104,21 +105,46 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         }
     }
 
-    public void PlayerLose()
+    /// <summary>
+    /// When player dies collect their final score
+    /// </summary>
+    public void PlayerDie()
     {
-        // Ota tämän pelaajan viimeinen score talteen
+        // Don't add same person twice
+        foreach (PlayerInfo p in finalScores)
+            if (p.actorNumber == PhotonNetwork.LocalPlayer.ActorNumber)
+                return;
 
-        //// Get needed info for custom properties
-        //int score = GameManager.Instance.CalculateScore();
-        //string key = "FinalScore_" + PhotonNetwork.LocalPlayer.ActorNumber;
+        // Get needed info for custom properties
+        int score = GameManager.Instance.CalculateScore();
+        string key = "FinalScore_" + PhotonNetwork.LocalPlayer.ActorNumber;
 
-        //// Make the data right format and send it
-        //ExitGames.Client.Photon.Hashtable properties = new ExitGames.Client.Photon.Hashtable { { key, score } };
-        //PhotonNetwork.CurrentRoom.SetCustomProperties(properties);
+        // Make the data right format and send it
+        ExitGames.Client.Photon.Hashtable properties = new ExitGames.Client.Photon.Hashtable { { key, score } };
+        PhotonNetwork.LocalPlayer.SetCustomProperties(properties);
 
-        // Ota OnValueChanged jutussa tai vastaavassa tieto muiden pelaajien kuolemista ja lisää
-        //  niiden lopulliset scoret listaan.
-        // Kun elkuperäinen pelaaja määrä ja listan koko kohtaavat lisää arvot loppu ruutuun
+        finalScores.Add(new PlayerInfo(PhotonNetwork.LocalPlayer.NickName, PhotonNetwork.LocalPlayer.ActorNumber, score));
+        // Check if all players are dead
+        if (finalScores.Count >= playersAtStart)
+            FinalLeaderBoard();
+    }
+
+    /// <summary>
+    /// Once every player is done show the final leaderboard
+    /// </summary>
+    void FinalLeaderBoard()
+    {
+        finalScores.Sort();
+        finalScores.Reverse();
+
+        for (int i = 0; i < finalScores.Count; i++)
+        {
+            PlayerInfo p = finalScores[i];
+            
+            GameObject text = Instantiate(playerScoreTextPrefab, Vector3.zero, Quaternion.identity, finalLeaderboardContainer);
+
+            text.GetComponent<TMP_Text>().text = $"{p.playerName}: {p.score}";
+        }
     }
 
     /// <summary>
@@ -129,10 +155,12 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     {
         public string playerName;
         public int score;
+        public int actorNumber;
 
-        public PlayerInfo(string name, int initialScore = 0)
+        public PlayerInfo(string name, int actorNumber, int initialScore = 0)
         {
             playerName = name;
+            this.actorNumber = actorNumber;
             score = initialScore;
         }
 
@@ -153,13 +181,41 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         }
     }
 
+    /// <summary>
+    /// Catch final scores
+    /// </summary>
+    public override void OnPlayerPropertiesUpdate(Player targetPlayer, ExitGames.Client.Photon.Hashtable changedProps)
+    {
+        string key = "FinalScore_" + targetPlayer.ActorNumber;
+
+        if (changedProps.ContainsKey(key))
+        {
+            int score = (int)changedProps[key];
+
+            // Don't add same data twice
+            foreach (PlayerInfo p in finalScores)
+                if (p.actorNumber == targetPlayer.ActorNumber)
+                    return;
+
+            finalScores.Add(new PlayerInfo(targetPlayer.NickName, targetPlayer.ActorNumber, score));
+
+            // Check if all players are dead
+            if (finalScores.Count >= playersAtStart)
+                FinalLeaderBoard();
+        }
+    }
+
+    /// <summary>
+    /// Somehow try to save the game if someone quits mid game?
+    /// </summary>
+    /// <param name="otherPlayer"></param>
     public override void OnPlayerLeftRoom(Player otherPlayer)
     {
-        PlayerInfo leaver = new PlayerInfo("");
+        PlayerInfo leaver = new PlayerInfo("", 0);
 
         foreach (PlayerInfo p in players)
         {
-            if (otherPlayer.NickName == p.playerName)   /// Multiple people can have same name *fix later if you want or remember*
+            if (otherPlayer.ActorNumber == p.actorNumber)   /// Multiple people can have same name *fix later if you want or remember*
                 leaver = p;
         }
 
@@ -174,5 +230,37 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         textBoxes[textBoxes.Count - 1].text = $"{playerItem.playerName}: {playerItem.score}";
 
         UpdateLeaderBoard();
+
+        foreach (PlayerInfo p in finalScores)
+            if (p.actorNumber == leaver.actorNumber)
+                return;
+        finalScores.Add(playerItem);
     }
+
+
+    #region Room Leaving
+    public void LeaveGame()
+    {
+        if (PhotonNetwork.InRoom)
+        {
+            // If master client calls this make everyone leave the room
+            if (PhotonNetwork.IsMasterClient)
+                photonView.RPC("EmptyRoom", RpcTarget.All);
+            // Otherwise just make the single person leave
+            else 
+                PhotonNetwork.LeaveRoom();
+        }
+    }
+
+    [PunRPC]
+    void EmptyRoom()
+    {
+        PhotonNetwork.LeaveRoom();
+    }
+
+    public override void OnLeftRoom()
+    {
+        GameManager.Instance.ReturnMainMenu();
+    }
+    #endregion
 }

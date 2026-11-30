@@ -39,6 +39,9 @@ public class GameManager : MonoBehaviour
     public float realtime; // Used in checking the real time that has passed in current run
     public int levelNumber = 0;
 
+
+    [HideInInspector] public bool gameOver = false;
+
     [Header("Debug")]
     public bool endMatch;
     public int matchEndTime = 5;
@@ -135,6 +138,7 @@ public class GameManager : MonoBehaviour
                 break;
             case 2:
                 winMenuScreen.SetActive(true);
+                gameOver = true;
                 winScoreText.text = "Your score: " + score;
                 if (!LevelManager.Instance.proceduralGeneration) // Complete a specific level
                 {
@@ -144,6 +148,7 @@ public class GameManager : MonoBehaviour
                 break;
             case 3:
                 gameOverMenuScreen.SetActive(true);
+                gameOver = true;
                 if (!multiplayer)
                 {
                     if (LevelManager.Instance.proceduralGeneration) // Save endless mode progress
@@ -159,7 +164,7 @@ public class GameManager : MonoBehaviour
                 {
                     LevelManager.Instance.mapPieceSpeed = 0;
                     AudioManager.Instance.ChangeMusic(FMODEvents.Instance.menuMusic);
-
+                    GetComponent<MultiplayerSyncer>().PlayerDie();
                     
                 }
                 break;
