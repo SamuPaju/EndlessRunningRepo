@@ -17,6 +17,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
 
     int playersAtStart;
     List<PlayerInfo> finalScores = new List<PlayerInfo>();
+    bool finalLeaderboardIsShown = false;
 
     /// <summary>
     /// This sends the score to current rooms custom properties
@@ -30,7 +31,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         while (true)
         {
             // Update the score this often
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.3f);
 
             if (!PhotonNetwork.InRoom)
                 continue;
@@ -140,7 +141,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
 
         finalScores.Add(new PlayerInfo(PhotonNetwork.LocalPlayer.NickName, PhotonNetwork.LocalPlayer.ActorNumber, score));
         // Check if all players are dead
-        if (finalScores.Count >= playersAtStart)
+        if (finalScores.Count >= playersAtStart && !finalLeaderboardIsShown)
             FinalLeaderBoard();
     }
 
@@ -149,6 +150,8 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     /// </summary>
     void FinalLeaderBoard()
     {
+        finalLeaderboardIsShown = true;
+
         finalScores.Sort();
         finalScores.Reverse();
 
@@ -215,7 +218,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
             finalScores.Add(new PlayerInfo(targetPlayer.NickName, targetPlayer.ActorNumber, score));
 
             // Check if all players are dead
-            if (finalScores.Count >= playersAtStart)
+            if (finalScores.Count >= playersAtStart && !finalLeaderboardIsShown)
                 FinalLeaderBoard();
         }
     }
@@ -243,9 +246,11 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         PlayerInfo playerItem = players[index];
         players.RemoveAt(index);
         textBoxes[textBoxes.Count - 1].text = $"{playerItem.playerName}: {playerItem.score}";
+        textBoxes.RemoveAt(textBoxes.Count - 1);
 
         UpdateLeaderBoard();
 
+        // Check if leavers final score is added and if not add it
         foreach (PlayerInfo p in finalScores)
             if (p.actorNumber == leaver.actorNumber)
                 return;
@@ -258,11 +263,13 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     {
         if (PhotonNetwork.InRoom)
         {
+            /* This was in the end useless cause if master dies first they can stop the whole game .
+             * So better to just keep it everyone leaves when they want.
             // If master client calls this make everyone leave the room
             if (PhotonNetwork.IsMasterClient)
                 photonView.RPC("EmptyRoom", RpcTarget.All);
             // Otherwise just make the single person leave
-            else 
+            else*/
                 PhotonNetwork.LeaveRoom();
         }
     }

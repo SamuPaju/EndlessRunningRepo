@@ -4420,6 +4420,7 @@ MonoBehaviour:
   roomSelectScreen: {fileID: 1367697628}
   waitRoomScreen: {fileID: 962389030}
   usernameText: {fileID: 102133540}
+  startGameButton: {fileID: 10070306}
 --- !u!114 &1781524946
 MonoBehaviour:
   m_ObjectHideFlags: 0

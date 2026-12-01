@@ -30,7 +30,11 @@ public class AudioManager : MonoBehaviour
     private void Awake()
     {
         if (Instance != null && Instance != this)
+        {
             Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
@@ -64,7 +68,7 @@ public class AudioManager : MonoBehaviour
 
     public void ChangeMusic(EventReference newMusic)
     {
-        if (currentMusic.Equals(newMusic) && musicEventInstance.isValid()) 
+        if (currentMusic.Equals(newMusic) && musicEventInstance.isValid())
             return;
 
         StopMusic();
@@ -100,6 +104,9 @@ public class AudioManager : MonoBehaviour
     /// <param name="area"></param>
     public void SetMusicArea(AreaMusic area)
     {
+        if (!musicEventInstance.isValid())
+            return;
+
         musicEventInstance.setParameterByName("area", (float) area);
     }
 
@@ -118,15 +125,26 @@ public class AudioManager : MonoBehaviour
 
     void CleanUp()
     {
-        foreach (EventInstance eventInstance in eventInstances)
+        if (eventInstances != null)
         {
-            eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-            eventInstance.release();
+            foreach (EventInstance eventInstance in eventInstances)
+            {
+                eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+                eventInstance.release();
+            }
+
+            eventInstances.Clear();
         }
     }
 
     private void OnDestroy()
     {
+        if (Instance != this)
+            return;
+
+        StopMusic();
         CleanUp();
+
+        Instance = null;
     }
 }

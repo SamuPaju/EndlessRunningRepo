@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Photon.Pun;
 using Photon.Realtime;
+using UnityEngine.UI;
 
 public class MultiplayerMenu : MonoBehaviourPunCallbacks
 {
@@ -12,6 +13,7 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
     [SerializeField] GameObject waitRoomScreen;
 
     [SerializeField] TMP_Text usernameText;
+    [SerializeField] Button startGameButton;
 
     private void Start()
     {
@@ -23,6 +25,14 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         PhotonNetwork.JoinLobby();
     }
 
+    private void Update()
+    {
+        // Only master client can start the game
+        if (PhotonNetwork.IsMasterClient)
+            startGameButton.interactable = true;
+        else startGameButton.interactable = false;
+    }
+
 
     public void CreateRoom(TMP_InputField input)
     {
@@ -31,9 +41,10 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
             return;
 
         string roomName = input.text.Trim();
-
+        input.text = "";
 
         PhotonNetwork.CreateRoom(roomName, new RoomOptions() {MaxPlayers = 20, IsVisible = true, IsOpen = true}, TypedLobby.Default, null);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
     public void JoinRoom(TMP_InputField input)
@@ -43,15 +54,17 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
             return;
 
         string roomName = input.text.Trim();
+        input.text = "";
 
         PhotonNetwork.JoinRoom(roomName);
 
-        /// Maybe get rid of this and just have them shown on a list
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
     public void JoinRoomInList(string roomName)
     {
         PhotonNetwork.JoinRoom(roomName);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
     public override void OnJoinedRoom()
@@ -77,6 +90,7 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
 
         usernameSelectionScreen.SetActive(false);
         roomSelectScreen.SetActive(true);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
 
@@ -86,7 +100,7 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
     public void GoBackToMenu()
     {
         SceneManager.LoadScene(0);
-        //AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
     /// <summary>
     /// Get out of room
@@ -98,7 +112,7 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         roomSelectScreen.SetActive(true);
         waitRoomScreen.SetActive(false);
 
-        //AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
     public void StartGame()
     {
@@ -107,7 +121,6 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
 
         PhotonNetwork.CurrentRoom.IsOpen = false;
         PhotonNetwork.LoadLevel("EndlessMulti");
-
-        /// Maybe make it so that if player is not the master client make the button inactive
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 }
