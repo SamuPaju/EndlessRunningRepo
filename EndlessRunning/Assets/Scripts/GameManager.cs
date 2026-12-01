@@ -64,6 +64,8 @@ public class GameManager : MonoBehaviour
         // Make sure times are zero at start
         realtime = 0;
         gameTime = 0;
+
+        // Make sure menus are closed and it also makes sure some stuff are set correctly (like time scale or audio)
         CloseMenus();
 
         // Make sure level umber is set
@@ -76,12 +78,6 @@ public class GameManager : MonoBehaviour
         realtime += Time.deltaTime;
         gameTime += Time.deltaTime * multiplier;
 
-        // Level ending
-        if (endMatch && realtime >= matchEndTime)
-        {
-            EndMatch(false);
-        }
-
         // Pause menu
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -89,8 +85,15 @@ public class GameManager : MonoBehaviour
                 OpenMenu(1);
             else CloseMenus();
         }
-        
-        // Debug
+
+        // Debug stuff
+#if UNITY_EDITOR
+        // Level ending testing
+        if (endMatch && realtime >= matchEndTime)
+        {
+            EndMatch(false);
+        }
+
         if (Keyboard.current.digit1Key.wasPressedThisFrame)
         {
             AudioManager.Instance.SetMusicArea(AreaMusic.CITY);
@@ -103,6 +106,7 @@ public class GameManager : MonoBehaviour
         {
             AudioManager.Instance.SetMusicArea(AreaMusic.RUINS);
         }
+#endif
     }
 
     public void EndMatch(bool win)
@@ -117,7 +121,7 @@ public class GameManager : MonoBehaviour
         score = gameTime * 10;
         score += coins * 5;
         score += evades * 2;
-        // Maybe lose points by damaged amount
+        /// Maybe lose points by damaged amount
 
         return (int)score;
     }
@@ -179,7 +183,7 @@ public class GameManager : MonoBehaviour
         pause = true;
     }
     /// <summary>
-    /// Close all menus
+    /// Close all menus and set necessary setting right
     /// </summary>
     public void CloseMenus()
     {

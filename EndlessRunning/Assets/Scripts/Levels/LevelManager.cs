@@ -152,6 +152,7 @@ public class LevelManager : MonoBehaviour
         arrayIndex++;
     }
 
+    // Destroy or hide map pieces
     void DestroyMapPiece(GameObject mapPiece)
     {
         activeMapPieces.Remove(mapPiece);

@@ -5,7 +5,6 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
 
 public class MultiplayerSyncer : MonoBehaviourPunCallbacks
 {
@@ -40,6 +39,22 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
             int score = GameManager.Instance.CalculateScore();
             string key = "Score_" + PhotonNetwork.LocalPlayer.ActorNumber;
 
+            // If player is dead just return their final score
+            if (GameManager.Instance.gameOver)
+            {
+                foreach (PlayerInfo PI in finalScores)
+                {
+                    if (PI.actorNumber == PhotonNetwork.LocalPlayer.ActorNumber)
+                    {
+                        // Make the data right format and send it
+                        ExitGames.Client.Photon.Hashtable finalProperties = 
+                            new ExitGames.Client.Photon.Hashtable { { key, PI.score } };
+                        PhotonNetwork.CurrentRoom.SetCustomProperties(finalProperties);
+                    }
+                }
+                continue;
+            }
+
             // Make the data right format and send it
             ExitGames.Client.Photon.Hashtable properties = new ExitGames.Client.Photon.Hashtable { {  key, score }  };
             PhotonNetwork.CurrentRoom.SetCustomProperties(properties);
@@ -55,7 +70,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         playersAtStart = PhotonNetwork.PlayerList.Length;
 
         // Need to get a copy of the list incase someone quits in the middle of the game.
-        var photonPlayerList = PhotonNetwork.PlayerList;
+        Player[] photonPlayerList = PhotonNetwork.PlayerList;
 
         for (int i = 0; i < photonPlayerList.Length; i++)
         {
@@ -76,7 +91,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     public void UpdateLeaderBoard()
     {
         // Need to get a copy of the list incase someone quits in the middle of the game.
-        var photonPlayerList = PhotonNetwork.PlayerList;
+        Player[] photonPlayerList = PhotonNetwork.PlayerList;
 
         for (int i = 0; i < photonPlayerList.Length; i++)
         {
