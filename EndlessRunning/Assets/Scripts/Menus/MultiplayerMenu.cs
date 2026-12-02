@@ -7,7 +7,6 @@ using UnityEngine.UI;
 
 public class MultiplayerMenu : MonoBehaviourPunCallbacks
 {
-
     [SerializeField] GameObject usernameSelectionScreen;
     [SerializeField] GameObject roomSelectScreen;
     [SerializeField] GameObject waitRoomScreen;
@@ -18,7 +17,13 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
     private void Start()
     {
         PhotonNetwork.AutomaticallySyncScene = true;
-        PhotonNetwork.ConnectUsingSettings();
+
+        if (!PhotonNetwork.IsConnected)
+            PhotonNetwork.ConnectUsingSettings();
+
+        // If player has a username already just place it back
+        if (!string.IsNullOrWhiteSpace(PhotonNetwork.LocalPlayer.NickName))
+            CloseNameSelectionScreen(PhotonNetwork.LocalPlayer.NickName);
     }
     public override void OnConnectedToMaster()
     {
@@ -92,16 +97,35 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         roomSelectScreen.SetActive(true);
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
+    /// <summary>
+    /// Used to close name selection screen with just a string value
+    /// </summary>
+    /// <param name="username">For this you need to be sure this isn't null or some otherway invalid</param>
+    void CloseNameSelectionScreen(string username)
+    {
+        PhotonNetwork.NickName = username;
+        usernameText.text = username;
+
+        usernameSelectionScreen.SetActive(false);
+        roomSelectScreen.SetActive(true);
+    }
 
 
     /// <summary>
-    /// Go back to main menu
+    /// Lose connection and go back to main menu
     /// </summary>
     public void GoBackToMenu()
     {
-        SceneManager.LoadScene(0);
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
+
+        PhotonNetwork.LocalPlayer.NickName = string.Empty;
+        if (PhotonNetwork.IsConnected)
+            PhotonNetwork.Disconnect();
+        else
+            SceneManager.LoadScene(0);
     }
+    public override void OnDisconnected(DisconnectCause cause) => SceneManager.LoadScene(0); // Once disconnected go to main menu
+
     /// <summary>
     /// Get out of room
     /// </summary>

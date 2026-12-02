@@ -197,12 +197,12 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Returns player to main menu
+    /// Returns player to main menu or multiplayer menu if multiplayer is on
     /// </summary>
-    public void ReturnMainMenu() => SceneManager.LoadScene(0);
+    public void ReturnMainMenu() => SceneManager.LoadScene(multiplayer ? 2 : 0);
 
     /// <summary>
-    /// Restarts the level
+    /// Restarts the current level
     /// </summary>
     public void RestartLevel() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 

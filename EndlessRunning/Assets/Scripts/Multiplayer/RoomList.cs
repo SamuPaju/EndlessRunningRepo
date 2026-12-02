@@ -67,17 +67,7 @@ public class RoomList : MonoBehaviourPunCallbacks
         foreach (RoomInfo roomInfo in roomList)
         {
             // If room was removed or something happened
-            if (roomInfo.RemovedFromList)
-            {
-                if (allRooms.ContainsKey(roomInfo.Name))
-                {
-                    Destroy(allRooms[roomInfo.Name]);
-                    allRooms.Remove(roomInfo.Name);
-                }
-
-                continue;
-            }
-            if (!roomInfo.IsOpen || !roomInfo.IsVisible || roomInfo.PlayerCount < 1)
+            if (roomInfo.RemovedFromList || !roomInfo.IsOpen || !roomInfo.IsVisible || roomInfo.PlayerCount < 1)
             {
                 if (allRooms.ContainsKey(roomInfo.Name))
                 {
