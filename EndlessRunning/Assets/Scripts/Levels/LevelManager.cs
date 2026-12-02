@@ -79,7 +79,7 @@ public class LevelManager : MonoBehaviour
         }
 
         // If proceduralgeneration is on make the level harder as time goes on
-        if (proceduralGeneration)
+        if (!GameManager.Instance.gameOver && proceduralGeneration)
         {
             if (GameManager.Instance.realtime > 600) mapPieceSpeed = 65;
             else if (GameManager.Instance.realtime > 450) mapPieceSpeed = 60;
@@ -152,6 +152,7 @@ public class LevelManager : MonoBehaviour
         arrayIndex++;
     }
 
+    // Destroy or hide map pieces
     void DestroyMapPiece(GameObject mapPiece)
     {
         activeMapPieces.Remove(mapPiece);

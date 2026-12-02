@@ -21,6 +21,10 @@ public class PlayerController : MonoBehaviour
         health = GetComponent<PlayerHealth>();
     }
 
+    /// <summary>
+    /// Handles collisions between player and other (For example items and win barrier)
+    /// </summary>
+    /// <param name="other">Collided object</param>
     private void OnTriggerEnter(Collider other)
     {
         // Check items and collectables

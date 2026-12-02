@@ -39,6 +39,9 @@ public class GameManager : MonoBehaviour
     public float realtime; // Used in checking the real time that has passed in current run
     public int levelNumber = 0;
 
+
+    [HideInInspector] public bool gameOver = false;
+
     [Header("Debug")]
     public bool endMatch;
     public int matchEndTime = 5;
@@ -61,6 +64,8 @@ public class GameManager : MonoBehaviour
         // Make sure times are zero at start
         realtime = 0;
         gameTime = 0;
+
+        // Make sure menus are closed and it also makes sure some stuff are set correctly (like time scale or audio)
         CloseMenus();
 
         // Make sure level umber is set
@@ -73,12 +78,6 @@ public class GameManager : MonoBehaviour
         realtime += Time.deltaTime;
         gameTime += Time.deltaTime * multiplier;
 
-        // Level ending
-        if (endMatch && realtime >= matchEndTime)
-        {
-            EndMatch(false);
-        }
-
         // Pause menu
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -86,8 +85,15 @@ public class GameManager : MonoBehaviour
                 OpenMenu(1);
             else CloseMenus();
         }
-        
-        // Debug
+
+        // Debug stuff
+#if UNITY_EDITOR
+        // Level ending testing
+        if (endMatch && realtime >= matchEndTime)
+        {
+            EndMatch(false);
+        }
+
         if (Keyboard.current.digit1Key.wasPressedThisFrame)
         {
             AudioManager.Instance.SetMusicArea(AreaMusic.CITY);
@@ -100,6 +106,7 @@ public class GameManager : MonoBehaviour
         {
             AudioManager.Instance.SetMusicArea(AreaMusic.RUINS);
         }
+#endif
     }
 
     public void EndMatch(bool win)
@@ -109,12 +116,12 @@ public class GameManager : MonoBehaviour
         else OpenMenu(3);
     }
 
-    int CalculateScore()
+    public int CalculateScore()
     {
         score = gameTime * 10;
         score += coins * 5;
         score += evades * 2;
-        // Maybe lose points by damaged amount
+        /// Maybe lose points by damaged amount
 
         return (int)score;
     }
@@ -135,6 +142,7 @@ public class GameManager : MonoBehaviour
                 break;
             case 2:
                 winMenuScreen.SetActive(true);
+                gameOver = true;
                 winScoreText.text = "Your score: " + score;
                 if (!LevelManager.Instance.proceduralGeneration) // Complete a specific level
                 {
@@ -144,13 +152,25 @@ public class GameManager : MonoBehaviour
                 break;
             case 3:
                 gameOverMenuScreen.SetActive(true);
-                if (LevelManager.Instance.proceduralGeneration) // Save endless mode progress
+                gameOver = true;
+                if (!multiplayer)
                 {
-                    gameOverScoreText.text = "Your score: " + score;
-                    SaveSystem.Instance.CompleteLevel(score);
-                    SaveSystem.Instance.SaveGame();
+                    if (LevelManager.Instance.proceduralGeneration) // Save endless mode progress
+                    {
+                        gameOverScoreText.text = "Your score: " + score;
+                        SaveSystem.Instance.CompleteLevel(score);
+                        SaveSystem.Instance.SaveGame();
+                    }
+                    else gameOverScoreText.text = "";
                 }
-                else gameOverScoreText.text = "";
+                // If multiplayer is on do this when one player loses
+                else
+                {
+                    LevelManager.Instance.mapPieceSpeed = 0;
+                    AudioManager.Instance.ChangeMusic(FMODEvents.Instance.menuMusic);
+                    GetComponent<MultiplayerSyncer>().PlayerDie();
+                    
+                }
                 break;
             default:
                 Debug.LogError("Improper menu number given!");
@@ -163,7 +183,7 @@ public class GameManager : MonoBehaviour
         pause = true;
     }
     /// <summary>
-    /// Close all menus
+    /// Close all menus and set necessary setting right
     /// </summary>
     public void CloseMenus()
     {
@@ -177,12 +197,12 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Returns player to main menu
+    /// Returns player to main menu or multiplayer menu if multiplayer is on
     /// </summary>
-    public void ReturnMainMenu() => SceneManager.LoadScene(0);
+    public void ReturnMainMenu() => SceneManager.LoadScene(multiplayer ? 2 : 0);
 
     /// <summary>
-    /// Restarts the level
+    /// Restarts the current level
     /// </summary>
     public void RestartLevel() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
@@ -190,5 +210,11 @@ public class GameManager : MonoBehaviour
     {
         GUI.Label(new Rect(0, 0, 250, 100),"Real Time: " + realtime.ToString(), style);
         GUI.Label(new Rect(0, 50, 250, 100),"Game Time: " + gameTime.ToString(), style);
+    }
+
+    private void OnDestroy()
+    {
+        // JUST IN CASE RESET THIS STUPID VALUE WHEN THIS OBJECT IS DESTROYED!!!
+        Time.timeScale = 1;
     }
 }

@@ -259,8 +259,8 @@ public class PlayerMovement : MonoBehaviour
                 break;
         }
 
-        action.Reset(); // Maybe also add this to action performing so that safe time ends little before landing
-                        //  so if player hits object while evading it counts it? Just be careful with it. Don't be too merciless.
+        action.Reset(); /// Maybe also add this to action performing so that safe time ends little before landing
+                        ///  so if player hits object while evading it counts it? Just be careful with it. Don't be too merciless.
     }
 
     /// <summary>

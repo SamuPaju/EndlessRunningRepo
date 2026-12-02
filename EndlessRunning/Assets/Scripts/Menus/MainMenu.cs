@@ -8,15 +8,9 @@ public class MainMenu : MonoBehaviour
     public GameObject gamemodeSelection;
     public GameObject levelSelection;
 
-    TextMeshProUGUI button;
-
-
     private void Start()
     {
-        //OpenStartScreen();
-
-
-        
+        AudioManager.Instance.ChangeMusic(FMODEvents.Instance.menuMusic);
     }
 
     public void OpenStartScreen()
@@ -47,7 +41,11 @@ public class MainMenu : MonoBehaviour
     {
         SceneManager.LoadScene(sceneIndex);
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
-
+    }
+    public void StartGame(string sceneName)
+    {
+        SceneManager.LoadScene(sceneName);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
     public void QuitGame()
