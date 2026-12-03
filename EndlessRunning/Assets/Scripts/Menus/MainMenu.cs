@@ -8,9 +8,12 @@ public class MainMenu : MonoBehaviour
     public GameObject gamemodeSelection;
     public GameObject levelSelection;
 
+    public TMP_Text endlessHighScoreText;
+
     private void Start()
     {
         AudioManager.Instance.ChangeMusic(FMODEvents.Instance.menuMusic);
+        endlessHighScoreText.text = $"High Score: {SaveSystem.Instance.GetLevelHighScore()}";
     }
 
     public void OpenStartScreen()

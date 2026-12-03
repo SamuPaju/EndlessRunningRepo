@@ -143,7 +143,12 @@ public class GameManager : MonoBehaviour
             case 2:
                 winMenuScreen.SetActive(true);
                 gameOver = true;
-                winScoreText.text = "Your score: " + score;
+                
+                if (score > SaveSystem.Instance.GetLevelHighScore(levelNumber))
+                    winScoreText.text = "NEW HIGH SCORE: " + score;
+                else
+                    winScoreText.text = "Your score: " + score;
+
                 if (!LevelManager.Instance.proceduralGeneration) // Complete a specific level
                 {
                     SaveSystem.Instance.CompleteLevel(levelNumber, score);
@@ -157,7 +162,11 @@ public class GameManager : MonoBehaviour
                 {
                     if (LevelManager.Instance.proceduralGeneration) // Save endless mode progress
                     {
-                        gameOverScoreText.text = "Your score: " + score;
+                        if (score > SaveSystem.Instance.GetLevelHighScore(levelNumber))
+                            winScoreText.text = "NEW HIGH SCORE: " + score;
+                        else
+                            winScoreText.text = "Your score: " + score;
+
                         SaveSystem.Instance.CompleteLevel(score);
                         SaveSystem.Instance.SaveGame();
                     }
@@ -168,8 +177,7 @@ public class GameManager : MonoBehaviour
                 {
                     LevelManager.Instance.mapPieceSpeed = 0;
                     AudioManager.Instance.ChangeMusic(FMODEvents.Instance.menuMusic);
-                    GetComponent<MultiplayerSyncer>().PlayerDie();
-                    
+                    GetComponent<MultiplayerSyncer>().PlayerDie();                    
                 }
                 break;
             default:
