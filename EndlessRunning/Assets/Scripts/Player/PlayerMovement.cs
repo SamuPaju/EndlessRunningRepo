@@ -122,7 +122,8 @@ public class PlayerMovement : MonoBehaviour
         {
             playerHealth.EnterCriticalState();
             AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
-            crashParticles.Play();
+            PlayCrashParticles();
+            other.gameObject.SetActive(false);
         }
         // Slide Obstacle
         else if (other.CompareTag(obstacleTags[1]))
@@ -133,7 +134,8 @@ public class PlayerMovement : MonoBehaviour
             { 
                 playerHealth.EnterCriticalState();
                 AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
-                crashParticles.Play();
+                PlayCrashParticles();
+                other.gameObject.SetActive(false);
             }
         }
         // Jump Obstacle
@@ -145,7 +147,8 @@ public class PlayerMovement : MonoBehaviour
             {
                 playerHealth.EnterCriticalState();
                 AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
-                crashParticles.Play();
+                PlayCrashParticles();
+                other.gameObject.SetActive(false);
             }
         }
         // Any evade action Obstacle
@@ -157,7 +160,8 @@ public class PlayerMovement : MonoBehaviour
             {
                 playerHealth.EnterCriticalState();
                 AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
-                crashParticles.Play();
+                PlayCrashParticles();
+                other.gameObject.SetActive(false);
             }
         }
     }
@@ -340,6 +344,17 @@ public class PlayerMovement : MonoBehaviour
             startPosY,
             transform.position.z
         );
+    }
+
+    /// <summary>
+    /// Handles moving the crash particles to right position and playing it
+    /// </summary>
+    void PlayCrashParticles()
+    {
+        crashParticles.gameObject.transform.position = new Vector3(transform.position.x,
+            crashParticles.gameObject.transform.position.y, crashParticles.gameObject.transform.position.z);
+
+        crashParticles.Play();
     }
 
     /// <summary>

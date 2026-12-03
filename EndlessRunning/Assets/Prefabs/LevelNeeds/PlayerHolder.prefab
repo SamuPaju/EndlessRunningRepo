@@ -3059,7 +3059,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1743809979062288946}
   - {fileID: 415499000472610549}
   - {fileID: 2883650012401330899}
   m_Father: {fileID: 8445507993803945091}
@@ -4848,7 +4847,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7319235425918323887}
+  m_Father: {fileID: 2607810574206878313}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &2783483231197778202
 ParticleSystem:
@@ -4897,7 +4896,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 2.6
+      scalar: 1.5
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -5622,7 +5621,7 @@ ParticleSystem:
     y:
       serializedVersion: 3
       minMaxState: 1
-      scalar: 30.077244
+      scalar: 20.27167
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -5672,7 +5671,7 @@ ParticleSystem:
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 0.2194103
+          time: 0.3436855
           value: 0
           inSlope: 0
           outSlope: 0
@@ -8728,6 +8727,7 @@ Transform:
   - {fileID: 8445507993803945091}
   - {fileID: 8488943337666487972}
   - {fileID: 4588720064776468195}
+  - {fileID: 1743809979062288946}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7678558600092932980

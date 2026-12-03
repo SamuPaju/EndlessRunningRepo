@@ -162,10 +162,10 @@ public class GameManager : MonoBehaviour
                 {
                     if (LevelManager.Instance.proceduralGeneration) // Save endless mode progress
                     {
-                        if (score > SaveSystem.Instance.GetLevelHighScore(levelNumber))
-                            winScoreText.text = "NEW HIGH SCORE: " + score;
+                        if (score > SaveSystem.Instance.GetLevelHighScore())
+                            gameOverScoreText.text = "NEW HIGH SCORE: " + score;
                         else
-                            winScoreText.text = "Your score: " + score;
+                            gameOverScoreText.text = "Your score: " + score;
 
                         SaveSystem.Instance.CompleteLevel(score);
                         SaveSystem.Instance.SaveGame();

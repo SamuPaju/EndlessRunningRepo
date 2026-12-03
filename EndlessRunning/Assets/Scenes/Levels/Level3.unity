@@ -30322,6 +30322,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 23474908939197199, guid: 56023e25d54f66a4993db4cb83e4a379, type: 3}
+      propertyPath: track
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 23474908939197199, guid: 56023e25d54f66a4993db4cb83e4a379, type: 3}
+      propertyPath: random
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3013764985917624339, guid: 56023e25d54f66a4993db4cb83e4a379, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.4991
@@ -62685,6 +62693,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1343643901023655448, guid: 351816abf3accb74e89de9efb9058517, type: 3}
+      propertyPath: track
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1343643901023655448, guid: 351816abf3accb74e89de9efb9058517, type: 3}
+      propertyPath: random
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1641863827436755105, guid: 351816abf3accb74e89de9efb9058517, type: 3}
       propertyPath: m_Name
       value: Transition_Base

@@ -3095,7 +3095,8 @@ Transform:
   m_LocalPosition: {x: 2.3714707, y: -0.00000037708764, z: 17.692932}
   m_LocalScale: {x: 1, y: 1, z: 1.6000001}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5472186827548658444}
   m_Father: {fileID: 2609264321782010986}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!33 &8389217470738848961
@@ -3174,8 +3175,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0584881, y: 4.9060044, z: 6.9265137}
-  m_Center: {x: 0.25407976, y: 2.4529989, z: -5.797771e-17}
+  m_Size: {x: 1.0584881, y: 4.9060044, z: 10.097315}
+  m_Center: {x: 0.25407976, y: 2.4529989, z: -1.5854013}
 --- !u!1 &3630680214098585028
 GameObject:
   m_ObjectHideFlags: 0
@@ -3480,7 +3481,6 @@ GameObject:
   - component: {fileID: 5472186827548658444}
   - component: {fileID: 688249834619599300}
   - component: {fileID: 4498397812593605712}
-  - component: {fileID: 9140110132709167483}
   m_Layer: 0
   m_Name: SlideWide1 (1)
   m_TagString: SlideObstacle
@@ -3496,12 +3496,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3945149907508551416}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7081875, z: -0, w: 0.7060244}
-  m_LocalPosition: {x: -2.51, y: -0.0000029825221, z: 16.84}
-  m_LocalScale: {x: 1, y: 1, z: 1.6000001}
+  m_LocalRotation: {x: -0, y: -0.9999988, z: -0, w: -0.0015295742}
+  m_LocalPosition: {x: 0.85290587, y: 0, z: -3.0509205}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2609264321782010986}
+  m_Father: {fileID: 3344594430319766218}
   m_LocalEulerAnglesHint: {x: 0, y: -90.175, z: 0}
 --- !u!33 &688249834619599300
 MeshFilter:
@@ -3560,27 +3560,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &9140110132709167483
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3945149907508551416}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.0584881, y: 4.9060044, z: 6.9265137}
-  m_Center: {x: 0.25407976, y: 2.4529989, z: -5.797771e-17}
 --- !u!1 &4153712615869332930
 GameObject:
   m_ObjectHideFlags: 0
@@ -4694,7 +4673,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3344594430319766218}
-  - {fileID: 5472186827548658444}
   - {fileID: 9140853863583158081}
   - {fileID: 8443636192177127863}
   - {fileID: 8408129401329433166}

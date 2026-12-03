@@ -24,6 +24,7 @@ public class AudioManager : MonoBehaviour
 
     EventInstance musicEventInstance;
     EventReference currentMusic;
+    AreaMusic currentArea;
 
     public static AudioManager Instance { get; private set; }
 
@@ -84,6 +85,11 @@ public class AudioManager : MonoBehaviour
             return;
 
         musicEventInstance = RuntimeManager.CreateInstance(currentMusic);
+
+        // Check if there are parameters and set right parameter if is
+        if (HasParam(currentMusic))
+            SetMusicArea(currentArea);
+
         musicEventInstance.start();
     }
 
@@ -108,6 +114,7 @@ public class AudioManager : MonoBehaviour
             return;
 
         musicEventInstance.setParameterByName("area", (float) area);
+        currentArea = area;
     }
 
 
@@ -121,6 +128,22 @@ public class AudioManager : MonoBehaviour
         EventInstance eventInstance = RuntimeManager.CreateInstance(eventReference);
         eventInstances.Add(eventInstance);
         return eventInstance;
+    }
+
+    /// <summary>
+    /// Check if given music reference has any parameters
+    /// </summary>
+    /// <param name="reference"></param>
+    /// <returns>Result</returns>
+    bool HasParam(EventReference reference)
+    {
+        EventDescription eventDescription = RuntimeManager.GetEventDescription(currentMusic);
+        eventDescription.getParameterDescriptionCount(out int count);
+
+        if (count <= 0)
+            return false;
+        else
+            return true;
     }
 
     void CleanUp()
