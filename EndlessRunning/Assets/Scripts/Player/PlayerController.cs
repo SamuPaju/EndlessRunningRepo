@@ -11,6 +11,9 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public Animator anim;
     [HideInInspector] public PlayerHealth health;
 
+    // Particles
+    [SerializeField] ParticleSystem coinCollectParticles;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -35,6 +38,7 @@ public class PlayerController : MonoBehaviour
                 case ItemType.Coin:
                     ItemManager.Instance.AddMoney(1);
                     AudioManager.Instance.PlayOneShot(FMODEvents.Instance.coinCollected, other.transform.position);
+                    coinCollectParticles.Play();
                     break;
                 case ItemType.ScoreMultiplier:
                     StartCoroutine(ItemManager.Instance.ScoreMultiplierEvent(2, 5f));

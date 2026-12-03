@@ -75,6 +75,10 @@ public class PlayerMovement : MonoBehaviour
     // Audio
     EventInstance playerFoorsteps;
 
+    [Header("Particle effects")]
+    [SerializeField] ParticleSystem runningParticles;
+    [SerializeField] ParticleSystem crashParticles;
+
 
     [SerializeField, Space(30)] GameObject indicator;
 
@@ -105,7 +109,7 @@ public class PlayerMovement : MonoBehaviour
             pendingAction = ActionType.Nothing;
         }
 
-        UpdateSound();
+        UpdateEffects();
 
         //***For Debug***
         //indicator.SetActive(action.actionActive);
@@ -118,6 +122,7 @@ public class PlayerMovement : MonoBehaviour
         {
             playerHealth.EnterCriticalState();
             AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
+            crashParticles.Play();
         }
         // Slide Obstacle
         else if (other.CompareTag(obstacleTags[1]))
@@ -128,6 +133,7 @@ public class PlayerMovement : MonoBehaviour
             { 
                 playerHealth.EnterCriticalState();
                 AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
+                crashParticles.Play();
             }
         }
         // Jump Obstacle
@@ -139,6 +145,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 playerHealth.EnterCriticalState();
                 AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
+                crashParticles.Play();
             }
         }
         // Any evade action Obstacle
@@ -150,6 +157,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 playerHealth.EnterCriticalState();
                 AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
+                crashParticles.Play();
             }
         }
     }
@@ -237,12 +245,14 @@ public class PlayerMovement : MonoBehaviour
             case ActionType.SwitchLaneLeft: // With this the wait must be after changing currentLane value
                 PlayerController.Instance.anim.SetTrigger("MoveL");
                 currentLane--;
+                TurnRunningParticles(new ParticleSystem.MinMaxCurve(5, 8));
                 StartCoroutine(SwitchLane(currentLane));                
                 yield return new WaitForSeconds(switchLaneTime + switchLaneBuffer);
                 break;
             case ActionType.SwitchLaneRight: // With this the wait must be after changing currentLane value
                 PlayerController.Instance.anim.SetTrigger("MoveR");
                 currentLane++;
+                TurnRunningParticles(new ParticleSystem.MinMaxCurve(-8, -5));
                 StartCoroutine(SwitchLane(currentLane));
                 yield return new WaitForSeconds(switchLaneTime + switchLaneBuffer);
                 break;
@@ -261,6 +271,17 @@ public class PlayerMovement : MonoBehaviour
 
         action.Reset(); /// Maybe also add this to action performing so that safe time ends little before landing
                         ///  so if player hits object while evading it counts it? Just be careful with it. Don't be too merciless.
+    }
+
+    /// <summary>
+    /// Turn the particles (mainly used with switching lanes)
+    /// </summary>
+    /// <param name="curve">Default is (-1, 1)</param>
+    void TurnRunningParticles(ParticleSystem.MinMaxCurve curve)
+    {
+        ParticleSystem.VelocityOverLifetimeModule velocity = runningParticles.velocityOverLifetime;
+
+        velocity.x = curve;
     }
 
     /// <summary>
@@ -283,6 +304,7 @@ public class PlayerMovement : MonoBehaviour
             yield return null;
         }
         transform.position = targetPos;
+        TurnRunningParticles(new ParticleSystem.MinMaxCurve(-1, 1));
     }
 
     /// <summary>
@@ -320,9 +342,12 @@ public class PlayerMovement : MonoBehaviour
         );
     }
 
-    void UpdateSound()
+    /// <summary>
+    /// Updates audio and particle effects
+    /// </summary>
+    void UpdateEffects()
     {
-        // Play walking sound if action is not active (unless switch lanes) and game is not paused
+        // Play running sound (and particle effext) if action is not active (unless switch lanes) and game is not paused
         if ((!action.actionActive || action.actionType == ActionType.SwitchLaneLeft 
             || action.actionType == ActionType.SwitchLaneRight)
             && !GameManager.Instance.pause)
@@ -332,11 +357,15 @@ public class PlayerMovement : MonoBehaviour
             if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
             {
                 playerFoorsteps.start();
+                runningParticles.Play();
             }
+
+
         }
         else
         {
             playerFoorsteps.stop(STOP_MODE.ALLOWFADEOUT);
+            runningParticles.Stop(false, ParticleSystemStopBehavior.StopEmitting);
         }
     }
 
