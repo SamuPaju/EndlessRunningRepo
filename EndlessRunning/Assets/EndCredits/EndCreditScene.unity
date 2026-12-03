@@ -161,6 +161,7 @@ MonoBehaviour:
   - BenjaTheMaker
   - Gnome's Artworks
   - Synty Studios
+  - Wello Soft
   - /g Shoutout to everyone whose audio I used\n(All audio from Pixabay)
   - freesound_community
   - RibhavAgrawal
@@ -171,7 +172,7 @@ MonoBehaviour:
   - AceEldon
   - /g Made using
   - FMOD Studio by Firelight Technologies Pty Ltd.
-  - Proton
+  - Photon
   - /l Thanks for playing
   wantedScene: 0
   headlineBase: {fileID: 632206122371989120, guid: 84ddbd0c0bd88fe499811fdd75e3f703, type: 3}

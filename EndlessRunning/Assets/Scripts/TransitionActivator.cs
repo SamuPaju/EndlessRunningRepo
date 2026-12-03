@@ -2,12 +2,13 @@ using UnityEngine;
 
 public class TransitionActivator : MonoBehaviour
 {
-    [Tooltip("If this is true it doesn't matter what you select in track variable.")] 
+    [Tooltip("If this is true it doesn't matter what you select in track and skyboxIndex variables.")] 
     public bool random;
     public AreaMusic track;
 
     // Possible skybox changes
-    
+    [SerializeField] Material[] skyboxes;
+    public int skyboxIndex;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -16,9 +17,16 @@ public class TransitionActivator : MonoBehaviour
             if (random)
             {
                 AudioManager.Instance.SetMusicArea(RandomTrack());
+                RenderSettings.skybox = skyboxes[Random.Range(0, skyboxes.Length)];
             }
             else
+            {
                 AudioManager.Instance.SetMusicArea(track);
+                RenderSettings.skybox = skyboxes[skyboxIndex];
+            }
+
+            
+            DynamicGI.UpdateEnvironment();
         }
     }
 
