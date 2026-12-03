@@ -359,8 +359,6 @@ public class PlayerMovement : MonoBehaviour
                 playerFoorsteps.start();
                 runningParticles.Play();
             }
-
-
         }
         else
         {

@@ -3066,9 +3066,6 @@ PrefabInstance:
       addedObject: {fileID: 52024227}
     - targetCorrespondingSourceObject: {fileID: 5159117099644624273, guid: 14e91c39cac74af4997fb9bbf3cdcc1c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1365376977}
-    - targetCorrespondingSourceObject: {fileID: 5159117099644624273, guid: 14e91c39cac74af4997fb9bbf3cdcc1c, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2072365752}
     - targetCorrespondingSourceObject: {fileID: 5159117099644624273, guid: 14e91c39cac74af4997fb9bbf3cdcc1c, type: 3}
       insertIndex: -1
@@ -3124,6 +3121,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5159117099644624273, guid: 14e91c39cac74af4997fb9bbf3cdcc1c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 649669736}
+    - targetCorrespondingSourceObject: {fileID: 5159117099644624273, guid: 14e91c39cac74af4997fb9bbf3cdcc1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1365376977}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 14e91c39cac74af4997fb9bbf3cdcc1c, type: 3}
 --- !u!4 &7001886419986261976 stripped

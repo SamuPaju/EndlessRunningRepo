@@ -1,5 +1,6 @@
-using System.Collections.Generic;
+using NUnit.Framework.Internal;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum ItemType
@@ -47,15 +48,15 @@ public class ItemManager : MonoBehaviour
     /// </summary>
     /// <param name="amount">What multiplier should be (1 is default, 2 is double)</param>
     /// <param name="duration">How many seconds</param>
-    public IEnumerator ScoreMultiplierEvent(float amount, float duration)
+    public IEnumerator ScoreMultiplierEvent(float amount, float duration, GameObject effect)
     {
         if (scoreMultiplierEventFlag) yield break;
         scoreMultiplierEventFlag = true;
 
         GameManager.Instance.multiplier = amount;
-        // Add effects here
+        effect.SetActive(true);
         yield return new WaitForSeconds(duration);
-        // Reset / Stop event
+        effect.SetActive(false);
         GameManager.Instance.multiplier = 1;
 
         scoreMultiplierEventFlag = false;
@@ -64,7 +65,7 @@ public class ItemManager : MonoBehaviour
     /// <summary>
     /// For a short time detect close enough coins and sent them to player
     /// </summary>
-    public IEnumerator CoinMagnet()
+    public IEnumerator CoinMagnet(GameObject effect)
     {
         if (coinMagnetFlag) yield break;
         coinMagnetFlag = true;
@@ -73,6 +74,7 @@ public class ItemManager : MonoBehaviour
         float duration = 5f;
         List<Item> items = new List<Item>(FindObjectsByType<Item>());
 
+        effect.SetActive(true);
         while (timer < duration)
         {
             timer += Time.deltaTime;
@@ -93,11 +95,11 @@ public class ItemManager : MonoBehaviour
                 {
                     StartCoroutine(GoToPlayer(item));
                     items.RemoveAt(i);
-                    //item.transform.position = PlayerController.Instance.transform.position;
                 }
             }
             yield return null;
         }
+        effect.SetActive(false);
         coinMagnetFlag = false;
     }
     /// <summary>
@@ -120,14 +122,16 @@ public class ItemManager : MonoBehaviour
     /// <summary>
     /// Makes player invincible for a short time
     /// </summary>
-    public IEnumerator InvinciblePlayer()
+    public IEnumerator InvinciblePlayer(GameObject effect)
     {
         if (invincibleFlag) yield break;
         invincibleFlag = true;
 
+        effect.SetActive(true);
         PlayerController.Instance.health.invincible = true;
         yield return new WaitForSeconds(invincibleTime);
         PlayerController.Instance.health.invincible = false;
+        effect.SetActive(false);
 
         invincibleFlag = false;
     }

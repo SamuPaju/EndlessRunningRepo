@@ -11,8 +11,12 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public Animator anim;
     [HideInInspector] public PlayerHealth health;
 
-    // Particles
+    // Particles and effects
     [SerializeField] ParticleSystem coinCollectParticles;
+    [SerializeField] GameObject coinMagnetEffect;
+    [SerializeField] GameObject invulnerabilityEffect;
+    [SerializeField] GameObject scoreMultiplierEffect;
+
 
     private void Awake()
     {
@@ -41,15 +45,15 @@ public class PlayerController : MonoBehaviour
                     coinCollectParticles.Play();
                     break;
                 case ItemType.ScoreMultiplier:
-                    StartCoroutine(ItemManager.Instance.ScoreMultiplierEvent(2, 5f));
+                    StartCoroutine(ItemManager.Instance.ScoreMultiplierEvent(2, 5f, scoreMultiplierEffect));
                     AudioManager.Instance.PlayOneShot(FMODEvents.Instance.itemCollected, other.transform.position);
                     break;
                 case ItemType.CoinMagnet:
-                    StartCoroutine(ItemManager.Instance.CoinMagnet());
+                    StartCoroutine(ItemManager.Instance.CoinMagnet(coinMagnetEffect));
                     AudioManager.Instance.PlayOneShot(FMODEvents.Instance.itemCollected, other.transform.position);
                     break;
                 case ItemType.InvinciblePlayer:
-                    StartCoroutine(ItemManager.Instance.InvinciblePlayer());
+                    StartCoroutine(ItemManager.Instance.InvinciblePlayer(invulnerabilityEffect));
                     AudioManager.Instance.PlayOneShot(FMODEvents.Instance.itemCollected, other.transform.position);
                     break;
             }
