@@ -146,6 +146,21 @@ public class AudioManager : MonoBehaviour
             return true;
     }
 
+    public void SaveAudioVolumes()
+    {
+        SaveSystem.Instance.SaveAudio(new float[] { masterVolume, musicVolume, SFXVolume, UIVolume});
+    }
+    public void SetAudioVolumes(float[] audioVolumes)
+    {
+        if (audioVolumes.Length != 4)
+            return;
+
+        masterVolume = audioVolumes[0];
+        musicVolume = audioVolumes[1];
+        SFXVolume = audioVolumes[2];
+        UIVolume = audioVolumes[3];
+    }
+
     void CleanUp()
     {
         if (eventInstances != null)

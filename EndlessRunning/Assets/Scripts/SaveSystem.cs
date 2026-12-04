@@ -13,19 +13,18 @@ public class SaveSystem : MonoBehaviour
     private void Awake()
     {
         if (Instance != null && Instance != this)
-            Destroy(gameObject);
-        else
         {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+            Destroy(gameObject);
+            return;
         }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
 
-         saveData = new SaveData();
+         saveData = new SaveData(levelAmount);
     }
 
     private void Start()
     {
-        saveData.levelsOpen[0] = true;
         LoadGame();
     }
 
@@ -110,11 +109,28 @@ public class SaveSystem : MonoBehaviour
 
 
     /// <summary>
+    /// Save different audio setting
+    /// </summary>
+    /// <param name="volumes">Different audio volumes</param>
+    public void SaveAudio(float[] volumes)
+    {
+        if (volumes.Length != saveData.audioVolumes.Length)
+        {
+            Debug.LogWarning("Couldn't save audio due to incorrect amount of volumes: " + volumes.Length);
+            return;
+        }
+
+        saveData.audioVolumes = volumes;
+        SaveGame();
+    }
+
+
+    /// <summary>
     /// Saves data to json format
     /// </summary>
     public void SaveGame()
     {
-        string json = JsonUtility.ToJson(saveData);
+        string json = JsonUtility.ToJson(saveData, true);
         File.WriteAllText(filePath, json);
     }
     /// <summary>
@@ -122,21 +138,24 @@ public class SaveSystem : MonoBehaviour
     /// </summary>
     void LoadGame()
     {
-        if (File.Exists(filePath))
+        try
         {
             string json = File.ReadAllText(filePath);
             saveData = JsonUtility.FromJson<SaveData>(json);
+            AudioManager.Instance.SetAudioVolumes(saveData.audioVolumes);
         }
-        else ResetData();
+        catch(System.Exception e)
+        {
+            Debug.LogWarning("Loading failed due to this error: " + e + "\nResetted file.");
+            ResetData();
+        }
     }
     /// <summary>
     /// Resets saved data by creating a new default SaveData (Only for debug!)
     /// </summary>
     public void ResetData()
     {
-        saveData = new SaveData();
-        // Open first level
-        saveData.levelsOpen[0] = true;
+        saveData = new SaveData(levelAmount);
         SaveGame();
         Debug.LogWarning("Resetted values");
     }
@@ -145,10 +164,27 @@ public class SaveSystem : MonoBehaviour
     /// <summary>
     /// Necessary data for saving. Like score and level status.
     /// </summary>
+    [System.Serializable]
     class SaveData
     {
         public int highScoreEndless = 0;
-        public int[] levelHighScores = new int[SaveSystem.Instance.levelAmount];
-        public bool[] levelsOpen = new bool[SaveSystem.Instance.levelAmount];
+        public int[] levelHighScores;
+        public bool[] levelsOpen;
+
+        /// <summary>
+        /// This hold different audio volumes (0 = Master, 1 = Music, 2 = SFX, 3 = UI)
+        /// </summary>
+        public float[] audioVolumes = { 0.5f, 0.5f, 0.5f, 0.5f };
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public SaveData(int levelAmount)
+        {
+            levelHighScores = new int[levelAmount];
+            levelsOpen = new bool[levelAmount];
+
+            levelsOpen[0] = true;
+        }
     }
 }

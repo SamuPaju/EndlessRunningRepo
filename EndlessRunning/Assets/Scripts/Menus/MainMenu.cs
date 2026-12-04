@@ -7,6 +7,7 @@ public class MainMenu : MonoBehaviour
     public GameObject startScreen;
     public GameObject gamemodeSelection;
     public GameObject levelSelection;
+    public GameObject settingsBox;
 
     public TMP_Text endlessHighScoreText;
 
@@ -37,7 +38,18 @@ public class MainMenu : MonoBehaviour
         gamemodeSelection.SetActive(false);
         levelSelection.SetActive(true);
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
+    }
 
+    public void OpenSettings()
+    {
+        settingsBox.SetActive(true);
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
+    }
+    public void CloseSettings()
+    {
+        settingsBox.SetActive(false);
+        AudioManager.Instance.SaveAudioVolumes(); // Make sure volumes are saved when closing settings box
+        AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
     public void StartGame(int sceneIndex)

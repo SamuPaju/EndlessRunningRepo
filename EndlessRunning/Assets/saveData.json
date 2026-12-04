@@ -1,1 +1,19 @@
-{"highScoreEndless":0,"levelHighScores":[782,929,978],"levelsOpen":[true,true,true]}
+{
+    "highScoreEndless": 0,
+    "levelHighScores": [
+        0,
+        0,
+        0
+    ],
+    "levelsOpen": [
+        true,
+        false,
+        false
+    ],
+    "audioVolumes": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+    ]
+}
