@@ -270,7 +270,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
                 photonView.RPC("EmptyRoom", RpcTarget.All);
             // Otherwise just make the single person leave
             else*/
-                PhotonNetwork.LeaveRoom();
+            PhotonNetwork.LeaveRoom();
         }
     }
 

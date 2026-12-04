@@ -214,6 +214,12 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void RestartLevel() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
+    /// <summary>
+    /// This is for those UI buttons that cannot (at least easily) play sound straight from their basic onClick method.
+    /// So this is just added as another onClick method.
+    /// </summary>
+    public void PlayButtonPressSound() => AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
+
     private void OnGUI()
     {
         GUI.Label(new Rect(0, 0, 250, 100),"Real Time: " + realtime.ToString(), style);
@@ -222,7 +228,7 @@ public class GameManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        // JUST IN CASE RESET THIS STUPID VALUE WHEN THIS OBJECT IS DESTROYED!!!
+        // Just in case reset this value when this object is destroyed
         Time.timeScale = 1;
     }
 }
