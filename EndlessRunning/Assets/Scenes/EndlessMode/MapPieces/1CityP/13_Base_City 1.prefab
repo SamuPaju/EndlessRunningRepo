@@ -5246,6 +5246,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2130599722708991762}
     m_Modifications:
+    - target: {fileID: 199511776213998012, guid: d582ff4a49a086046ab6b377748fd963, type: 3}
+      propertyPath: m_Size.y
+      value: 6.7647696
+      objectReference: {fileID: 0}
+    - target: {fileID: 199511776213998012, guid: d582ff4a49a086046ab6b377748fd963, type: 3}
+      propertyPath: m_Center.y
+      value: 0.34888875
+      objectReference: {fileID: 0}
     - target: {fileID: 5382091284916380393, guid: d582ff4a49a086046ab6b377748fd963, type: 3}
       propertyPath: m_Name
       value: Coin (8)

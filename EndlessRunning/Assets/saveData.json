@@ -1,13 +1,13 @@
 {
     "highScoreEndless": 0,
     "levelHighScores": [
-        0,
+        762,
         0,
         0
     ],
     "levelsOpen": [
         true,
-        false,
+        true,
         false
     ],
     "audioVolumes": [
