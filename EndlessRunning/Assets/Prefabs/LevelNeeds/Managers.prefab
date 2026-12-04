@@ -1973,6 +1973,7 @@ GameObject:
   - component: {fileID: 3408815007796592212}
   - component: {fileID: 1739216974754808035}
   - component: {fileID: 8384305210690541355}
+  - component: {fileID: 2264406132833403475}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -2084,6 +2085,32 @@ MonoBehaviour:
   deletePoint: {fileID: 9203916940424651426}
   winBarrier: {fileID: 6367262524366570886, guid: a8a689058b1b27c4896d8f1763dedb95, type: 3}
   mapPieceSpeed: 20
+--- !u!114 &2264406132833403475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4877925164098683244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde02866ba503d14bb52acd9e2b3146c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtmosphereManager
+  track: 0
+  skyboxNumber: 0
+  skyboxes:
+  - {fileID: 2100000, guid: 6a9a29d807a43624b8d8758de7c530d6, type: 2}
+  - {fileID: 2100000, guid: 3e56423e1fe71f94ea97f5bb2004a7e6, type: 2}
+  - {fileID: 2100000, guid: 493bfb50af5d9424da505ba945c86600, type: 2}
+  - {fileID: 2100000, guid: 97637a2a763b7f24b8da4e139e4144ca, type: 2}
+  - {fileID: 2100000, guid: 82b660520bdecce4daf45d270ec93fe4, type: 2}
+  - {fileID: 2100000, guid: 1cf32c17fea93ef4fb120e8e0cdfbef1, type: 2}
+  - {fileID: 2100000, guid: 0b846be1b116429409a7669cacf2a62e, type: 2}
+  - {fileID: 2100000, guid: d11d338e6a849d84f85a289f91b3fa00, type: 2}
+  - {fileID: 2100000, guid: e523c896238589445ae28370258d26c6, type: 2}
+  - {fileID: 2100000, guid: 9991b6265f7f87d43b7e3c676739f203, type: 2}
+  keepStartingValues: 0
 --- !u!1 &4936825665581523106
 GameObject:
   m_ObjectHideFlags: 0
@@ -2815,7 +2842,7 @@ Light:
     m_CustomResolution: -1
     m_Strength: 1
     m_Bias: 0.05
-    m_NormalBias: 0.4
+    m_NormalBias: 0
     m_NearPlane: 4
     m_CullingMatrixOverride:
       e00: 1
@@ -2870,7 +2897,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
-  m_UsePipelineSettings: 1
+  m_UsePipelineSettings: 0
   m_AdditionalLightsShadowResolutionTier: 2
   m_CustomShadowLayers: 0
   m_LightCookieSize: {x: 1, y: 1}

@@ -251,6 +251,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2264406132833403475, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: track
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264406132833403475, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: skyboxNumber
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3408815007796592212, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
       propertyPath: levelNumber
       value: 3
@@ -30205,7 +30213,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 23474908939197199, guid: 56023e25d54f66a4993db4cb83e4a379, type: 3}
       propertyPath: skyboxIndex
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3013764985917624339, guid: 56023e25d54f66a4993db4cb83e4a379, type: 3}
       propertyPath: m_LocalPosition.x
@@ -62572,7 +62580,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1343643901023655448, guid: 351816abf3accb74e89de9efb9058517, type: 3}
       propertyPath: track
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1343643901023655448, guid: 351816abf3accb74e89de9efb9058517, type: 3}
       propertyPath: random
@@ -62580,7 +62588,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1343643901023655448, guid: 351816abf3accb74e89de9efb9058517, type: 3}
       propertyPath: skyboxIndex
-      value: 5
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1641863827436755105, guid: 351816abf3accb74e89de9efb9058517, type: 3}
       propertyPath: m_Name
