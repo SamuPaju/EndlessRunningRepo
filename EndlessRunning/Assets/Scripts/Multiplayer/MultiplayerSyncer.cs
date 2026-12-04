@@ -14,6 +14,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     public Transform leaderboardContainer;
     public Transform finalLeaderboardContainer;
     public GameObject playerScoreTextPrefab;
+    public GameObject waitText;
 
     int playersAtStart;
     List<PlayerInfo> finalScores = new List<PlayerInfo>();
@@ -151,6 +152,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     void FinalLeaderBoard()
     {
         finalLeaderboardIsShown = true;
+        waitText.SetActive(false);
 
         finalScores.Sort();
         finalScores.Reverse();
