@@ -46,6 +46,8 @@ public class PlayerHealth : MonoBehaviour
         // Get out if player is invincible
         if (invincible) return;
 
+        GameManager.Instance.crashes++;
+
         // If already in critical state die
         if (criticalState)
         {

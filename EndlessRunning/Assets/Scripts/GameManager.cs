@@ -33,7 +33,8 @@ public class GameManager : MonoBehaviour
     float score;
     float gameTime; // Used in calculating the score
     public int coins; 
-    public int evades; // Nuber of evades made
+    public int evades; // Number of evades made
+    public int crashes; // Number of crashes made (this lowers the score)
 
     [Header("Other important settings")]
     public float realtime; // Used in checking the real time that has passed in current run
@@ -109,6 +110,10 @@ public class GameManager : MonoBehaviour
 #endif
     }
 
+    /// <summary>
+    /// End match by showing correct game over screen
+    /// </summary>
+    /// <param name="win">Win/Lose</param>
     public void EndMatch(bool win)
     {
         if (win)
@@ -116,12 +121,13 @@ public class GameManager : MonoBehaviour
         else OpenMenu(3);
     }
 
+    /// <returns>The score of the player</returns>
     public int CalculateScore()
     {
         score = gameTime * 10;
         score += coins * 5;
         score += evades * 2;
-        /// Maybe lose points by damaged amount
+        score -= crashes * 10;
 
         return (int)score;
     }
@@ -219,12 +225,6 @@ public class GameManager : MonoBehaviour
     /// So this is just added as another onClick method.
     /// </summary>
     public void PlayButtonPressSound() => AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
-
-    private void OnGUI()
-    {
-        GUI.Label(new Rect(0, 0, 250, 100),"Real Time: " + realtime.ToString(), style);
-        GUI.Label(new Rect(0, 50, 250, 100),"Game Time: " + gameTime.ToString(), style);
-    }
 
     private void OnDestroy()
     {
