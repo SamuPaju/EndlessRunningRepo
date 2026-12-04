@@ -251,6 +251,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2264406132833403475, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: skyboxNumber
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3408815007796592212, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
       propertyPath: levelNumber
       value: -1

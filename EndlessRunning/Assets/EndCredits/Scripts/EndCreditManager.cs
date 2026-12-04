@@ -92,27 +92,27 @@ public class EndCreditManager : MonoBehaviour
             if (line.StartsWith(headlineKey))
             {
                 HandleLine(headlineBase, line, headlineKey);
-                yield return new WaitForSeconds(5);
+                yield return new WaitForSeconds(3);
             }
             // /g scenario
             else if (line.StartsWith(groupLineKey))
             {
-                yield return new WaitForSeconds(2f);
+                yield return new WaitForSeconds(1.75f);
                 HandleLine(groupLineBase, line, groupLineKey);
-                yield return new WaitForSeconds(2f);
+                yield return new WaitForSeconds(1.25f);
             }
             // /l scenario
             else if (line.StartsWith(lastLineKey))
             {
-                yield return new WaitForSeconds(7f);
+                yield return new WaitForSeconds(5.5f);
                 HandleLine(lastLineBase, line, lastLineKey);
-                yield return new WaitForSeconds(2f);
+                yield return new WaitForSeconds(1.5f);
             }
             // Default scenario
             else
             {
                 HandleLine(nameLineBase, line);
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(0.8f);
             }
         }        
     }

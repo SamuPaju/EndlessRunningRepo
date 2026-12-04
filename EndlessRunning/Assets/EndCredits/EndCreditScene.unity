@@ -148,13 +148,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da35faf356719ee4592f3fe56e8736fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rollSpeed: 100
+  rollSpeed: 140
   font: {fileID: 11400000, guid: edd337d86e2af19448e9283ab3cf32d9, type: 2}
   creditSequence:
   - /h Endless Running
   - /g  Made by
   - Samu Paju
-  - /g Huge thank you to everyone whose assets I used\n(Assets from Unity Asset Strore and FAB)
+  - /g Huge thanks to everyone whose assets I used\n(Assets from Unity Asset Strore and FAB)
   - ithappy
   - VertexRageStudio
   - TridentGame
@@ -170,6 +170,9 @@ MonoBehaviour:
   - BackgroundMusicMaster
   - BombinSound
   - AceEldon
+  - /g Special thanks to
+  - All playtesters
+  - Teacher
   - /g Made using
   - FMOD Studio by Firelight Technologies Pty Ltd.
   - Photon

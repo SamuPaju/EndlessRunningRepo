@@ -24,6 +24,8 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         // If player has a username already just place it back
         if (!string.IsNullOrWhiteSpace(PhotonNetwork.LocalPlayer.NickName))
             CloseNameSelectionScreen(PhotonNetwork.LocalPlayer.NickName);
+
+        AudioManager.Instance.ChangeMusic(FMODEvents.Instance.menuMusic);
     }
     public override void OnConnectedToMaster()
     {
