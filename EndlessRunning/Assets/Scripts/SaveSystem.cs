@@ -8,7 +8,7 @@ public class SaveSystem : MonoBehaviour
     public int levelAmount = 3;
     SaveData saveData;
 
-    readonly string filePath = $"{Application.dataPath}/saveData.json";
+    string filePath;
 
     private void Awake()
     {
@@ -20,7 +20,9 @@ public class SaveSystem : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-         saveData = new SaveData(levelAmount);
+        filePath = $"{Application.persistentDataPath}/saveData.json";
+
+        saveData = new SaveData(levelAmount);
     }
 
     private void Start()
@@ -148,6 +150,7 @@ public class SaveSystem : MonoBehaviour
         {
             Debug.LogWarning("Loading failed due to this error: " + e + "\nResetted file.");
             ResetData();
+            AudioManager.Instance.SetAudioVolumes(saveData.audioVolumes);
         }
     }
     /// <summary>
