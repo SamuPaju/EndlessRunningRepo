@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -12,6 +13,8 @@ public class PlayerHealth : MonoBehaviour
     public float recoverytime;
     float timer;
     public bool invincible;
+    public bool iFrames;
+    public float IframesTime = 0.5f;
     Vignette vignette;
     public float vignetteIntensity;
     Animator animator; // Needed for vignette animation
@@ -51,7 +54,7 @@ public class PlayerHealth : MonoBehaviour
     public void EnterCriticalState()
     {
         // Get out if player is invincible
-        if (invincible) return;
+        if (invincible || iFrames) return;
 
         GameManager.Instance.crashes++;
 
@@ -67,6 +70,20 @@ public class PlayerHealth : MonoBehaviour
             PlayerController.Instance.characterAnim.SetBool("Injured", true);
             animator.SetTrigger("PlayEffect");
             timer = 0;
+
+            // Don't allow player to die right after taking a hit
+            StartCoroutine(IFrames());
         }
+    }
+
+    /// <summary>
+    /// This stops player from dying instnatly by giving them i frames
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator IFrames()
+    {
+        iFrames = true;
+        yield return new WaitForSeconds(IframesTime);
+        iFrames = false;
     }
 }

@@ -85,9 +85,6 @@ public class PlayerMovement : MonoBehaviour
     public InputActionReference rightAction;
     public InputActionReference leftAction;
 
-
-    [SerializeField, Space(30)] GameObject indicator;
-
     private void Awake()
     {
         playerHealth = GetComponent<PlayerHealth>();
@@ -116,9 +113,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
         UpdateEffects();
-
-        //***For Debug***
-        //indicator.SetActive(action.actionActive);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -126,10 +120,7 @@ public class PlayerMovement : MonoBehaviour
         // Wall
         if (other.CompareTag(obstacleTags[0]))
         {
-            playerHealth.EnterCriticalState();
-            AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
-            PlayCrashParticles();
-            other.gameObject.SetActive(false);
+            TakeHit(other);
         }
         // Slide Obstacle
         else if (other.CompareTag(obstacleTags[1]))
@@ -137,11 +128,8 @@ public class PlayerMovement : MonoBehaviour
             if (action.actionActive && action.actionType == ActionType.Slide)
             { GameManager.Instance.evades++; }
             else 
-            { 
-                playerHealth.EnterCriticalState();
-                AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
-                PlayCrashParticles();
-                other.gameObject.SetActive(false);
+            {
+                TakeHit(other);
             }
         }
         // Jump Obstacle
@@ -151,10 +139,7 @@ public class PlayerMovement : MonoBehaviour
             { GameManager.Instance.evades++; }
             else
             {
-                playerHealth.EnterCriticalState();
-                AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
-                PlayCrashParticles();
-                other.gameObject.SetActive(false);
+                TakeHit(other);
             }
         }
         // Any evade action Obstacle
@@ -164,12 +149,30 @@ public class PlayerMovement : MonoBehaviour
             { GameManager.Instance.evades++; }
             else
             {
-                playerHealth.EnterCriticalState();
-                AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
-                PlayCrashParticles();
-                other.gameObject.SetActive(false);
+                TakeHit(other);
             }
         }
+    }
+    /// <summary>
+    /// Make player take a hit.
+    /// This just shortens and clears onTriggerEnter.
+    /// </summary>
+    /// <param name="other"></param>
+    void TakeHit(Collider other)
+    {
+        if (!playerHealth.iFrames)
+        {
+            AudioManager.Instance.PlayOneShot(FMODEvents.Instance.crash, other.transform.position);
+            PlayCrashParticles();
+
+            // If hitted a helper collider deactivate the parent as well
+            if (other.name == "W")
+                other.transform.parent.gameObject.SetActive(false);
+            other.gameObject.SetActive(false);
+        }
+
+        // This is not inside that if statement incase this needs to run no matter what
+        playerHealth.EnterCriticalState();        
     }
 
     /// <summary>
@@ -390,7 +393,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDestroy()
     {
-        // This is here to make sure this sound doesn't play after leaving this scene
+        // This is here to make sure this sound doesn't play after leaving the current scene
         playerFoorsteps.stop(STOP_MODE.IMMEDIATE);
     }
 }
