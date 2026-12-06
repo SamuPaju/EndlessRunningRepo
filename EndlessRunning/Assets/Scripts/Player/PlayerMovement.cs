@@ -79,6 +79,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] ParticleSystem runningParticles;
     [SerializeField] ParticleSystem crashParticles;
 
+    [Header("Inputs")]
+    public InputActionReference jumpAction;
+    public InputActionReference slideAction;
+    public InputActionReference rightAction;
+    public InputActionReference leftAction;
+
 
     [SerializeField, Space(30)] GameObject indicator;
 
@@ -172,7 +178,7 @@ public class PlayerMovement : MonoBehaviour
     void Movement()
     {
         // Move to left lane
-        if (Keyboard.current.aKey.wasPressedThisFrame)
+        if (leftAction.action.WasPressedThisFrame())
         {
             if (currentLane > 0)
             {
@@ -188,7 +194,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         // Move to right lane
-        if (Keyboard.current.dKey.wasPressedThisFrame)
+        if (rightAction.action.WasPressedThisFrame())
         {
             if (currentLane < runningLanes.Length - 1)
             {
@@ -205,7 +211,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Jump
-        if (Keyboard.current.wKey.wasPressedThisFrame)
+        if (jumpAction.action.WasPressedThisFrame())
         {
             if (!action.actionActive)
             {
@@ -220,7 +226,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         // Slide
-        if (Keyboard.current.sKey.wasPressedThisFrame)
+        if (slideAction.action.WasPressedThisFrame())
         {
             if (!action.actionActive)
             {
