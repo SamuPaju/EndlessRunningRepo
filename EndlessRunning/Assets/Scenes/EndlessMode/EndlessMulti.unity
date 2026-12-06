@@ -1018,6 +1018,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8249933129233167774, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8048338765475886528}
+    - target: {fileID: 8249933129233167774, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LeaveGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 8249933129233167774, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MultiplayerSyncer, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8280902246073080735, guid: 3c0385fe55886c44e8c3147647b9e673, type: 3}
       propertyPath: m_IsActive
       value: 0
