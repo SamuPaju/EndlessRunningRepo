@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Used to switch area music and skybox
+/// </summary>
 public class AtmosphereManager : MonoBehaviour
 {
     public static AtmosphereManager Instance;
@@ -10,9 +13,6 @@ public class AtmosphereManager : MonoBehaviour
 
     [Space(20)]
     public Material[] skyboxes;
-
-    // For debug
-    [SerializeField] bool keepStartingValues;
 
     private void Awake()
     {
@@ -25,30 +25,32 @@ public class AtmosphereManager : MonoBehaviour
 
     private void Start()
     {
+        // Start with values given in inspector
         SwitchArea(track, skyboxNumber);
     }
 
+    /// <summary>
+    /// Switches to given area track and skybox
+    /// </summary>
+    /// <param name="musicTrack"></param>
+    /// <param name="skyboxIndex"></param>
     public void SwitchArea(AreaMusic musicTrack, int skyboxIndex)
     {
-        if (keepStartingValues)
-            return;
-
-        if (skyboxIndex > skyboxes.Length - 1)
+        if (skyboxIndex > skyboxes.Length - 1 || skyboxIndex < 0)
             return;
 
         AudioManager.Instance.SetMusicArea(musicTrack);
         RenderSettings.skybox = skyboxes[skyboxIndex];
     }
 
+    /// <summary>
+    /// Switches to random area track and random skybox
+    /// </summary>
     public void SwitchAreaRandom()
     {
-        if (keepStartingValues)
-            return;
-
         AudioManager.Instance.SetMusicArea(RandomTrack());
         RenderSettings.skybox = skyboxes[Random.Range(0, skyboxes.Length)];
     }
-
 
     /// <returns>Random area music track</returns>
     AreaMusic RandomTrack()

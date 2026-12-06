@@ -90,7 +90,6 @@ public class PlayerMovement : MonoBehaviour
         playerHealth = GetComponent<PlayerHealth>();
     }
 
-
     private void Start()
     {
         // Start lane should be middle
@@ -100,12 +99,11 @@ public class PlayerMovement : MonoBehaviour
         playerFoorsteps = AudioManager.Instance.CreateEventInstance(FMODEvents.Instance.playerFootsteps);
     }
 
-
     private void Update()
     {
         Movement();
 
-        // If there is a pending action once first action is over, activate the pending action
+        // If there is a pending action once main action is over, activate the pending action
         if (!action.actionActive && pendingAction != ActionType.Nothing)
         {
             StartCoroutine(DoAction(pendingAction));
@@ -115,6 +113,10 @@ public class PlayerMovement : MonoBehaviour
         UpdateEffects();
     }
 
+    /// <summary>
+    /// Check obstacle collisions
+    /// </summary>
+    /// <param name="other">Collided object</param>
     private void OnTriggerEnter(Collider other)
     {
         // Wall
@@ -282,27 +284,16 @@ public class PlayerMovement : MonoBehaviour
                 break;
         }
 
-        action.Reset(); /// Maybe also add this to action performing so that safe time ends little before landing
-                        ///  so if player hits object while evading it counts it? Just be careful with it. Don't be too merciless.
-    }
-
-    /// <summary>
-    /// Turn the particles (mainly used with switching lanes)
-    /// </summary>
-    /// <param name="curve">Default is (-1, 1)</param>
-    void TurnRunningParticles(ParticleSystem.MinMaxCurve curve)
-    {
-        ParticleSystem.VelocityOverLifetimeModule velocity = runningParticles.velocityOverLifetime;
-
-        velocity.x = curve;
+        action.Reset();
     }
 
     /// <summary>
     /// This moves the player to another lane smoothly
     /// </summary>
-    /// <param name="currentLane">Witch lane number to move (lane number = runningLanes index)</param>
+    /// <param name="currentLane">Witch lane number to move to (lane number = runningLanes index)</param>
     IEnumerator SwitchLane(int currentLane)
     {
+        // Prepare needed values for lerp
         Vector3 startPos = transform.position;
         Vector3 targetPos = new Vector3(runningLanes[currentLane].position.x,
             transform.position.y, runningLanes[currentLane].position.z);
@@ -321,9 +312,20 @@ public class PlayerMovement : MonoBehaviour
     }
 
     /// <summary>
+    /// This is used to turn the particles (used with switching lanes)
+    /// </summary>
+    /// <param name="curve">Default is (-1, 1)</param>
+    void TurnRunningParticles(ParticleSystem.MinMaxCurve curve)
+    {
+        // For some reason they made it so you can't just change the value without taking it to seperate variable
+        ParticleSystem.VelocityOverLifetimeModule velocity = runningParticles.velocityOverLifetime;
+
+        velocity.x = curve;
+    }
+
+    /// <summary>
     /// Makes player jump higher
     /// </summary>
-    /// <returns></returns>
     IEnumerator DoJump()
     {
         float startPosY = transform.position.y;
@@ -347,7 +349,7 @@ public class PlayerMovement : MonoBehaviour
             yield return null;
         }
 
-        // Reset position
+        // Reset position, just incase
         transform.position = new Vector3(
             transform.position.x,
             startPosY,
@@ -360,6 +362,7 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     void PlayCrashParticles()
     {
+        // Move the spawnpoint to right spot
         crashParticles.gameObject.transform.position = new Vector3(transform.position.x,
             crashParticles.gameObject.transform.position.y, crashParticles.gameObject.transform.position.z);
 
@@ -367,11 +370,11 @@ public class PlayerMovement : MonoBehaviour
     }
 
     /// <summary>
-    /// Updates audio and particle effects
+    /// Updates sound and particle effects
     /// </summary>
     void UpdateEffects()
     {
-        // Play running sound (and particle effext) if action is not active (unless switch lanes) and game is not paused
+        // Play running sound (and particle effext) if action is not active (unless switch lanes) and game is not paused or over
         if ((!action.actionActive || action.actionType == ActionType.SwitchLaneLeft 
             || action.actionType == ActionType.SwitchLaneRight)
             && !GameManager.Instance.pause)

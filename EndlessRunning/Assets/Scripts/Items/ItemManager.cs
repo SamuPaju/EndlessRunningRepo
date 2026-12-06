@@ -1,4 +1,3 @@
-using NUnit.Framework.Internal;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -90,6 +89,7 @@ public class ItemManager : MonoBehaviour
                     continue;
                 }
 
+                // Pull coins that are close enough to player
                 if (item != null && item.itemType == ItemType.Coin &&
                     Vector3.Distance(item.transform.position, PlayerController.Instance.transform.position) <= range)
                 {
@@ -127,9 +127,14 @@ public class ItemManager : MonoBehaviour
         if (invincibleFlag) yield break;
         invincibleFlag = true;
 
+        // Activate
         effect.SetActive(true);
         PlayerController.Instance.health.invincible = true;
+
+        // Wait
         yield return new WaitForSeconds(invincibleTime);
+
+        // Deactivate
         PlayerController.Instance.health.invincible = false;
         effect.SetActive(false);
 

@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Move map pieces back
+/// </summary>
 public class MapPiece : MonoBehaviour
 {
     void Update()

@@ -154,9 +154,11 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         finalLeaderboardIsShown = true;
         waitText.SetActive(false);
 
+        // Handle list
         finalScores.Sort();
         finalScores.Reverse();
 
+        // Build leaderboard
         for (int i = 0; i < finalScores.Count; i++)
         {
             PlayerInfo p = finalScores[i];
@@ -170,6 +172,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     /// <summary>
     /// This is needed to be able to sort the players in leaderboard by score.
     /// *This needs to be a class not a struct*
+    /// Needs to inherit IComparable for list sort to be able to sort this class types
     /// </summary>
     public class PlayerInfo : IComparable<PlayerInfo>
     {
@@ -226,7 +229,7 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
     }
 
     /// <summary>
-    /// Somehow try to save the game if someone quits mid game?
+    /// Somehow try to save the game (from erroring or just looking weird) if someone quits mid game?
     /// </summary>
     /// <param name="otherPlayer"></param>
     public override void OnPlayerLeftRoom(Player otherPlayer)
@@ -261,6 +264,9 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
 
 
     #region Room Leaving
+    /// <summary>
+    /// Is called when player wants to leave from multiplayer game
+    /// </summary>
     public void LeaveGame()
     {
         if (PhotonNetwork.InRoom)
@@ -276,6 +282,9 @@ public class MultiplayerSyncer : MonoBehaviourPunCallbacks
         }
     }
 
+    /// <summary>
+    /// This is probably useless now but it was intended to be used to get all player out simultaniously
+    /// </summary>
     [PunRPC]
     void EmptyRoom()
     {

@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// Updates settings and AudioManager sliders 
+/// </summary>
 public class VolumeSlider : MonoBehaviour
 {
     enum VolumeType
@@ -21,6 +24,9 @@ public class VolumeSlider : MonoBehaviour
         volumeSlider = GetComponentInChildren<Slider>();
     }
 
+    /// <summary>
+    /// Applies audio to settings sliders
+    /// </summary>
     private void Update()
     {
         switch (volumeType)
@@ -43,6 +49,10 @@ public class VolumeSlider : MonoBehaviour
         }
     }
 
+
+    /// <summary>
+    /// Apply audio to AudioManager
+    /// </summary>
     public void OnSliderValueChanged()
     {
         switch (volumeType)

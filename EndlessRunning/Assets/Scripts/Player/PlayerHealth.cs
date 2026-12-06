@@ -12,11 +12,11 @@ public class PlayerHealth : MonoBehaviour
     bool criticalState; // After getting hit once
     public float recoverytime;
     float timer;
-    public bool invincible;
-    public bool iFrames;
-    public float IframesTime = 0.5f;
+    [HideInInspector] public bool invincible;
+    [HideInInspector] public bool iFrames;
+    public float IFramesTime = 0.5f;
     Vignette vignette;
-    public float vignetteIntensity;
+    [HideInInspector] public float vignetteIntensity;
     Animator animator; // Needed for vignette animation
 
     [Header("Debug")]
@@ -37,6 +37,7 @@ public class PlayerHealth : MonoBehaviour
         {
             timer += Time.deltaTime;
 
+            // Apply vignetteIntensity which is changed in the vignette animation
             if (vignette)
                 vignette.intensity.value = vignetteIntensity;
 
@@ -83,7 +84,7 @@ public class PlayerHealth : MonoBehaviour
     IEnumerator IFrames()
     {
         iFrames = true;
-        yield return new WaitForSeconds(IframesTime);
+        yield return new WaitForSeconds(IFramesTime);
         iFrames = false;
     }
 }

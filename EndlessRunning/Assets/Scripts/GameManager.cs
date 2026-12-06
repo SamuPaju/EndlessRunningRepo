@@ -8,21 +8,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    /// Goal? Money, score, time, distance?
-    /// Money: dull
-    /// Score: based on what?
-    /// Time: not easily changed or altered
-    /// Distance: How to calculate when player not moving but the map itself
-    /// How works with multiplayer
-
-    // Maybe combination of time or disance and money/score.
-
-    // Base score with time (more adjustable and more easily measured than distance in this game)
-    //  and also more score can be gathered with "money" pickups.
-
     [Header("Menus")]
     public bool pause;
-    public bool multiplayer;
     public GameObject pauseMenuScreen;
     public GameObject winMenuScreen;
     public TextMeshProUGUI winScoreText;
@@ -38,18 +25,12 @@ public class GameManager : MonoBehaviour
     public int crashes; // Number of crashes made (this lowers the score)
 
     [Header("Other important settings")]
-    public float realtime; // Used in checking the real time that has passed in current run
+    public bool multiplayer;
     public int levelNumber = 0;
-
     public Volume globalVolume;
 
-
+    [HideInInspector] public float realtime; // Used in checking the real time that has passed in current run
     [HideInInspector] public bool gameOver = false;
-
-    [Header("Debug")]
-    public bool endMatch;
-    public int matchEndTime = 5;
-    GUIStyle style = new GUIStyle();
 
 
     private void Awake()
@@ -59,8 +40,6 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
         Instance = this;
-
-        style.fontSize = 32;
     }
 
     private void Start()
@@ -72,7 +51,7 @@ public class GameManager : MonoBehaviour
         // Make sure menus are closed and it also makes sure some stuff are set correctly (like time scale or audio)
         CloseMenus();
 
-        // Make sure level umber is set
+        // Make sure level number is set
         if (levelNumber == 0)
             Debug.LogError("PLACE A LEVEL NUMBER IN GameManager!");
     }
@@ -83,34 +62,12 @@ public class GameManager : MonoBehaviour
         gameTime += Time.deltaTime * multiplier;
 
         // Pause menu
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (!gameOver && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             if (!pause)
                 OpenMenu(1);
             else CloseMenus();
         }
-
-        // Debug stuff
-#if UNITY_EDITOR
-        // Level ending testing
-        if (endMatch && realtime >= matchEndTime)
-        {
-            EndMatch(false);
-        }
-
-        if (Keyboard.current.digit1Key.wasPressedThisFrame)
-        {
-            AudioManager.Instance.SetMusicArea(AreaMusic.CITY);
-        }
-        if (Keyboard.current.digit2Key.wasPressedThisFrame)
-        {
-            AudioManager.Instance.SetMusicArea(AreaMusic.FOREST);
-        }
-        if (Keyboard.current.digit3Key.wasPressedThisFrame)
-        {
-            AudioManager.Instance.SetMusicArea(AreaMusic.RUINS);
-        }
-#endif
     }
 
     /// <summary>
@@ -155,12 +112,13 @@ public class GameManager : MonoBehaviour
 
                 AudioManager.Instance.PlayOneShot(FMODEvents.Instance.winFanfare, Camera.main.transform.position);
                 
+                // Display score
                 if (score > SaveSystem.Instance.GetLevelHighScore(levelNumber))
                     winScoreText.text = "NEW HIGH SCORE: " + score;
                 else
                     winScoreText.text = "Your score: " + score;
 
-                // Complete a specific level (not endless)
+                // Complete a specific level and save its stats (if not endless)
                 if (!LevelManager.Instance.proceduralGeneration) 
                 {
                     SaveSystem.Instance.CompleteLevel(levelNumber, score);
@@ -178,11 +136,12 @@ public class GameManager : MonoBehaviour
                 else
                     AudioManager.Instance.PlayOneShot(FMODEvents.Instance.gameEnd, Camera.main.transform.position);
 
-                if (!multiplayer)
+                if (!multiplayer) // AKA endless mode
                 {
                     // Save endless mode progress
                     if (LevelManager.Instance.proceduralGeneration) 
                     {
+                        // Display score
                         if (score > SaveSystem.Instance.GetLevelHighScore())
                             gameOverScoreText.text = "NEW HIGH SCORE: " + score;
                         else
@@ -191,7 +150,7 @@ public class GameManager : MonoBehaviour
                         SaveSystem.Instance.CompleteLevel(score);
                         SaveSystem.Instance.SaveGame();
                     }
-                    else gameOverScoreText.text = "";
+                    else gameOverScoreText.text = ""; // If single player don't display anything
                 }
                 // If multiplayer is on do this when one player loses
                 else
@@ -206,13 +165,12 @@ public class GameManager : MonoBehaviour
                 break;
         }
 
-        /// Remember to take out controls utleast in multiplayer (Don't know if it needs to be done in singleplayer)
-
         if (!multiplayer) Time.timeScale = 0;
         pause = true;
     }
+
     /// <summary>
-    /// Close all menus and set necessary setting right
+    /// Close all menus and set necessary settings right
     /// </summary>
     public void CloseMenus()
     {
@@ -226,7 +184,7 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Returns player to main menu or multiplayer menu if multiplayer is on
+    /// Returns player to main menu, or multiplayer menu if multiplayer is on
     /// </summary>
     public void ReturnMainMenu() => SceneManager.LoadScene(multiplayer ? 2 : 0);
 
@@ -243,7 +201,7 @@ public class GameManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        // Just in case reset this value when this object is destroyed
+        // Just in case reset this value when this object is destroyed (switched scenes)
         Time.timeScale = 1;
     }
 }

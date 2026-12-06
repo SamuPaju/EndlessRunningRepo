@@ -21,7 +21,6 @@ public class SaveSystem : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         filePath = $"{Application.persistentDataPath}/saveData.json";
-
         saveData = new SaveData(levelAmount);
     }
 
@@ -30,6 +29,7 @@ public class SaveSystem : MonoBehaviour
         LoadGame();
     }
 
+#if UNITY_EDITOR
     private void Update()
     {
         if (Keyboard.current.mKey.wasPressedThisFrame)
@@ -37,6 +37,7 @@ public class SaveSystem : MonoBehaviour
             ResetData();
         }
     }
+#endif
 
     /// <summary>
     /// Check if level is completed

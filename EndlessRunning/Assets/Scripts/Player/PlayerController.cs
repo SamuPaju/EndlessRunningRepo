@@ -7,11 +7,11 @@ public class PlayerController : MonoBehaviour
 {
     public static PlayerController Instance;
 
-    // Components
+    [Header("Components")]
     public Animator characterAnim;
     [HideInInspector] public PlayerHealth health;
 
-    // Particles and effects
+    [Header("Particles and effects")]
     [SerializeField] ParticleSystem coinCollectParticles;
     [SerializeField] GameObject coinMagnetEffect;
     [SerializeField] GameObject invulnerabilityEffect;

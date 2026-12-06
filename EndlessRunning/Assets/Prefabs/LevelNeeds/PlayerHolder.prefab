@@ -4178,6 +4178,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   recoverytime: 3
   invincible: 1
+  iFrames: 0
+  IFramesTime: 0.3
   vignetteIntensity: 0
   allowDeath: 1
 --- !u!114 &2068406076063177654
@@ -4214,7 +4216,6 @@ MonoBehaviour:
   slideAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   rightAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   leftAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  indicator: {fileID: 6915992991172364121}
 --- !u!65 &8027455064319600329
 BoxCollider:
   m_ObjectHideFlags: 0

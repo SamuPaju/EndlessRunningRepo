@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Move and rotate obstacles
+/// </summary>
 public class MovingObstacle : MonoBehaviour
 {
     [Header("Chooce proper axis")]

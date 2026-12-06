@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// This is to make 2D arrays/lists show in inspector
+/// </summary>
 [Serializable]
 public struct PieceSetHolder
 {
@@ -38,7 +41,7 @@ public class LevelManager : MonoBehaviour
     int currentAreaPieceSet;
 
     [Space(25)]
-    [SerializeField] GameObject winBarrier;
+    [SerializeField] GameObject winBarrierPrefab;
     public float mapPieceSpeed;
 
     private void Awake()
@@ -51,6 +54,8 @@ public class LevelManager : MonoBehaviour
     private void Start()
     {
         if (proceduralGeneration) currentAreaPieceSet = 1; // Set the piece set out of transition pieces
+
+        // I don't know why these are here, but they are and they work, so I don't touch them
         AudioManager.Instance.ChangeMusic(FMODEvents.Instance.areaMusic);
         AudioManager.Instance.SetMusicArea(AreaMusic.CITY);
     }
@@ -96,7 +101,7 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Procedural generation
+    /// Procedural generation based piece creation
     /// </summary>
     void CreateMapPiece()
     {
@@ -139,7 +144,7 @@ public class LevelManager : MonoBehaviour
         // Place win barrier with some buffer
         else if (arrayIndex == levelPieces.Length - 3) 
         { 
-            Instantiate(winBarrier, lastPieceConnectionPoint.position, Quaternion.identity, lastPieceConnectionPoint); 
+            Instantiate(winBarrierPrefab, lastPieceConnectionPoint.position, Quaternion.identity, lastPieceConnectionPoint); 
         }
         // Activate next map piece in the array
         GameObject mapPiece = levelPieces[arrayIndex];

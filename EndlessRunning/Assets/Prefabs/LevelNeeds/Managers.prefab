@@ -2123,7 +2123,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   pause: 0
-  multiplayer: 0
   pauseMenuScreen: {fileID: 6877486720827499831}
   winMenuScreen: {fileID: 84262518715423119}
   winScoreText: {fileID: 5083612052732806481}
@@ -2133,12 +2132,11 @@ MonoBehaviour:
   coins: 0
   evades: 0
   crashes: 0
-  realtime: 0
+  multiplayer: 0
   levelNumber: 0
   globalVolume: {fileID: 8685188224572802196}
+  realtime: 0
   gameOver: 0
-  endMatch: 0
-  matchEndTime: 5
 --- !u!114 &1739216974754808035
 MonoBehaviour:
   m_ObjectHideFlags: 0
