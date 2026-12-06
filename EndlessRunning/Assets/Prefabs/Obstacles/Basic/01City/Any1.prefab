@@ -215,6 +215,7 @@ Transform:
   - {fileID: 3817647126500586709}
   - {fileID: 1503303513258593807}
   - {fileID: 3782435529458855846}
+  - {fileID: 5991332613949766052}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!33 &3869621424729828096
@@ -346,5 +347,58 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.48122814, y: 0.13414732, z: 1}
-  m_Center: {x: 0.004874473, y: 0.39113614, z: -2.9150685e-17}
+  m_Size: {x: 0.4416776, y: 0.07137039, z: 1}
+  m_Center: {x: 0.007361569, y: 0.38884604, z: -1.9964236e-17}
+--- !u!1 &7352220911277282461
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5991332613949766052}
+  - component: {fileID: 9057698211043761887}
+  m_Layer: 0
+  m_Name: W (1)
+  m_TagString: Wall
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5991332613949766052
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7352220911277282461}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.000000029802315, y: -0, z: -0.5790632, w: 0.8152827}
+  m_LocalPosition: {x: -0.704, y: 0.51, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8039254811351296396}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -70.769}
+--- !u!65 &9057698211043761887
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7352220911277282461}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.3264829, y: 0.016142068, z: 1}
+  m_Center: {x: 0.06495912, y: 0.3888449, z: -0.000000020696497}

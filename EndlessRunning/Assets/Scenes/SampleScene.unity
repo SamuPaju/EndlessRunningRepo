@@ -2379,30 +2379,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerHolder
       objectReference: {fileID: 0}
-    - target: {fileID: 8027455064319600329, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: m_Size.x
-      value: 0.93540215
-      objectReference: {fileID: 0}
-    - target: {fileID: 8027455064319600329, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: m_Size.y
-      value: 0.54034257
-      objectReference: {fileID: 0}
-    - target: {fileID: 8027455064319600329, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: m_Size.z
-      value: 0.9262948
-      objectReference: {fileID: 0}
-    - target: {fileID: 8027455064319600329, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: m_Center.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8027455064319600329, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: m_Center.y
-      value: -0.15659888
-      objectReference: {fileID: 0}
-    - target: {fileID: 8027455064319600329, guid: be0c824bf7ac568409a253f60a926b91, type: 3}
-      propertyPath: m_Center.z
-      value: -0.03685254
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

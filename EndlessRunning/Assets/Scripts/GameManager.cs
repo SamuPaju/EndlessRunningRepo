@@ -152,13 +152,16 @@ public class GameManager : MonoBehaviour
             case 2:
                 winMenuScreen.SetActive(true);
                 gameOver = true;
+
+                AudioManager.Instance.PlayOneShot(FMODEvents.Instance.winFanfare, Camera.main.transform.position);
                 
                 if (score > SaveSystem.Instance.GetLevelHighScore(levelNumber))
                     winScoreText.text = "NEW HIGH SCORE: " + score;
                 else
                     winScoreText.text = "Your score: " + score;
 
-                if (!LevelManager.Instance.proceduralGeneration) // Complete a specific level
+                // Complete a specific level (not endless)
+                if (!LevelManager.Instance.proceduralGeneration) 
                 {
                     SaveSystem.Instance.CompleteLevel(levelNumber, score);
                     SaveSystem.Instance.SaveGame();
@@ -167,9 +170,18 @@ public class GameManager : MonoBehaviour
             case 3:
                 gameOverMenuScreen.SetActive(true);
                 gameOver = true;
+
+                // Play lose sound if single player game over
+                if (!multiplayer && !LevelManager.Instance.proceduralGeneration)
+                    AudioManager.Instance.PlayOneShot(FMODEvents.Instance.gameOver, Camera.main.transform.position);
+                // Else play somewhat neutral game end sound
+                else
+                    AudioManager.Instance.PlayOneShot(FMODEvents.Instance.gameEnd, Camera.main.transform.position);
+
                 if (!multiplayer)
                 {
-                    if (LevelManager.Instance.proceduralGeneration) // Save endless mode progress
+                    // Save endless mode progress
+                    if (LevelManager.Instance.proceduralGeneration) 
                     {
                         if (score > SaveSystem.Instance.GetLevelHighScore())
                             gameOverScoreText.text = "NEW HIGH SCORE: " + score;

@@ -1936,6 +1936,27 @@ MonoBehaviour:
       Data3: 1230874271
       Data4: 923266690
     Path: event:/Music/AreaMusic
+  <winFanfare>k__BackingField:
+    Guid:
+      Data1: 2136345484
+      Data2: 1214637610
+      Data3: 925971611
+      Data4: -1964656706
+    Path: event:/SFX/GameEnd/WinFanfare
+  <gameEnd>k__BackingField:
+    Guid:
+      Data1: 136780221
+      Data2: 1112419905
+      Data3: 2070663051
+      Data4: 1244829742
+    Path: event:/SFX/GameEnd/GameEnd
+  <gameOver>k__BackingField:
+    Guid:
+      Data1: -1230573166
+      Data2: 1219409081
+      Data3: 530546344
+      Data4: -1461726587
+    Path: event:/SFX/GameEnd/GameOver
   <playerFootsteps>k__BackingField:
     Guid:
       Data1: 1370914736

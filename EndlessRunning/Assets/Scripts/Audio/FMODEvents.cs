@@ -7,6 +7,11 @@ public class FMODEvents : MonoBehaviour
     [field: SerializeField] public EventReference menuMusic { get; private set; }
     [field: SerializeField] public EventReference areaMusic { get; private set; }
 
+    [field: Header("Game End SFX")]
+    [field: SerializeField] public EventReference winFanfare { get; private set; }
+    [field: SerializeField] public EventReference gameEnd { get; private set; }
+    [field: SerializeField] public EventReference gameOver { get; private set; }
+
     [field: Header("Player SFX")]
     [field: SerializeField] public EventReference playerFootsteps {  get; private set; }
     [field: SerializeField] public EventReference crash {  get; private set; }
