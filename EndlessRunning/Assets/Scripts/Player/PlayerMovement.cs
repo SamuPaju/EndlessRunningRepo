@@ -247,27 +247,27 @@ public class PlayerMovement : MonoBehaviour
         switch (actionType)
         {
             case ActionType.SwitchLaneLeft: // With this the wait must be after changing currentLane value
-                PlayerController.Instance.anim.SetTrigger("MoveL");
+                PlayerController.Instance.characterAnim.SetTrigger("MoveL");
                 currentLane--;
                 TurnRunningParticles(new ParticleSystem.MinMaxCurve(5, 8));
                 StartCoroutine(SwitchLane(currentLane));                
                 yield return new WaitForSeconds(switchLaneTime + switchLaneBuffer);
                 break;
             case ActionType.SwitchLaneRight: // With this the wait must be after changing currentLane value
-                PlayerController.Instance.anim.SetTrigger("MoveR");
+                PlayerController.Instance.characterAnim.SetTrigger("MoveR");
                 currentLane++;
                 TurnRunningParticles(new ParticleSystem.MinMaxCurve(-8, -5));
                 StartCoroutine(SwitchLane(currentLane));
                 yield return new WaitForSeconds(switchLaneTime + switchLaneBuffer);
                 break;
             case ActionType.Jump:
-                PlayerController.Instance.anim.SetTrigger("Jump");
+                PlayerController.Instance.characterAnim.SetTrigger("Jump");
                 AudioManager.Instance.PlayOneShot(FMODEvents.Instance.jump, transform.position);
                 StartCoroutine(DoJump());
                 yield return new WaitForSeconds(jumpTime);
                 break;
             case ActionType.Slide:
-                PlayerController.Instance.anim.SetTrigger("Slide");
+                PlayerController.Instance.characterAnim.SetTrigger("Slide");
                 AudioManager.Instance.PlayOneShot(FMODEvents.Instance.slide, transform.position);
                 yield return new WaitForSeconds(slideTime);
                 break;

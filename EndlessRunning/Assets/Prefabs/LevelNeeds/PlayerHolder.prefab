@@ -4118,6 +4118,7 @@ GameObject:
   - component: {fileID: 2068406076063177654}
   - component: {fileID: 8027455064319600329}
   - component: {fileID: 4073405765343679675}
+  - component: {fileID: 165342437032280163}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -4157,7 +4158,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580998211b666e428196ee2ebdc6911, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  anim: {fileID: 0}
+  characterAnim: {fileID: 4464319871158413902}
   health: {fileID: 0}
   coinCollectParticles: {fileID: 8952535282267353218}
   coinMagnetEffect: {fileID: 233119469444328127}
@@ -4177,8 +4178,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   recoverytime: 3
   invincible: 1
+  vignetteIntensity: 0
   allowDeath: 1
-  indicator: {fileID: 2210534420625930165}
 --- !u!114 &2068406076063177654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4258,6 +4259,28 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!95 &165342437032280163
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2393902967822073892}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ef2e3b13c1f3d6440897942c196f2345, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2474326032565355918
 GameObject:
   m_ObjectHideFlags: 0

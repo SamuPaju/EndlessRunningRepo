@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
     public static PlayerController Instance;
 
     // Components
-    [HideInInspector] public Animator anim;
+    public Animator characterAnim;
     [HideInInspector] public PlayerHealth health;
 
     // Particles and effects
@@ -24,7 +24,7 @@ public class PlayerController : MonoBehaviour
             Destroy(Instance);
         Instance = this;
 
-        anim = GetComponentInChildren<Animator>();
+        //anim = GetComponentInChildren<Animator>();    // Can't do this anymore with multiple animators
         health = GetComponent<PlayerHealth>();
     }
 

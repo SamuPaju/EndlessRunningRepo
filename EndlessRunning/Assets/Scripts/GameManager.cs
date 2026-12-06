@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -39,6 +40,8 @@ public class GameManager : MonoBehaviour
     [Header("Other important settings")]
     public float realtime; // Used in checking the real time that has passed in current run
     public int levelNumber = 0;
+
+    public Volume globalVolume;
 
 
     [HideInInspector] public bool gameOver = false;
