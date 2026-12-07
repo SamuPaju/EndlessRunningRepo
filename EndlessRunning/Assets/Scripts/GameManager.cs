@@ -99,7 +99,10 @@ public class GameManager : MonoBehaviour
     void OpenMenu(int menuNumber)
     {
         int score = CalculateScore();
-        AudioManager.Instance.StopMusic();
+
+        // Don't stop the music if player is in multiplayer and has opened pause menu (don't ask about this syntax)
+        if (multiplayer && menuNumber == 1) { }
+        else AudioManager.Instance.StopMusic();
 
         switch (menuNumber)
         {

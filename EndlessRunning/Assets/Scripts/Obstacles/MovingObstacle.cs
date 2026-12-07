@@ -15,6 +15,9 @@ public class MovingObstacle : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance.gameOver)
+            return;
+
         transform.Rotate(-rotationSpeedx * Time.deltaTime, -rotationSpeedy * Time.deltaTime, -rotationSpeedz * Time.deltaTime);
 
         moveObject.Translate(0, 0, -baseMoveSpeed * Time.deltaTime);

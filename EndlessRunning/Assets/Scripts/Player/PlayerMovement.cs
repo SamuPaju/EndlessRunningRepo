@@ -101,13 +101,17 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        Movement();
-
-        // If there is a pending action once main action is over, activate the pending action
-        if (!action.actionActive && pendingAction != ActionType.Nothing)
+        // Allow movement only if game is not over or paused
+        if (!GameManager.Instance.pause)
         {
-            StartCoroutine(DoAction(pendingAction));
-            pendingAction = ActionType.Nothing;
+            Movement();
+
+            // If there is a pending action once main action is over, activate the pending action
+            if (!action.actionActive && pendingAction != ActionType.Nothing)
+            {
+                StartCoroutine(DoAction(pendingAction));
+                pendingAction = ActionType.Nothing;
+            }
         }
 
         UpdateEffects();
@@ -374,17 +378,37 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     void UpdateEffects()
     {
-        // Play running sound (and particle effext) if action is not active (unless switch lanes) and game is not paused or over
-        if ((!action.actionActive || action.actionType == ActionType.SwitchLaneLeft 
+        // Check if running sound and particles should be played
+        if (!action.actionActive || action.actionType == ActionType.SwitchLaneLeft 
             || action.actionType == ActionType.SwitchLaneRight)
-            && !GameManager.Instance.pause)
         {
-            PLAYBACK_STATE playbackState;
-            playerFoorsteps.getPlaybackState(out playbackState);
-            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+            // If in multiplayer but game is not over keep playeing (so in pause menu everything works still fine in multiplayer)
+            if (GameManager.Instance.multiplayer && !GameManager.Instance.gameOver)
             {
-                playerFoorsteps.start();
-                runningParticles.Play();
+                PLAYBACK_STATE playbackState;
+                playerFoorsteps.getPlaybackState(out playbackState);
+                if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+                {
+                    playerFoorsteps.start();
+                    runningParticles.Play();
+                }
+            }
+            // If in single player and game is paused or over stop the effects
+            else if (GameManager.Instance.pause || GameManager.Instance.gameOver)
+            {
+                playerFoorsteps.stop(STOP_MODE.ALLOWFADEOUT);
+                runningParticles.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+            }
+            // If in single player but nothing stops the effects from playing, play them
+            else
+            {
+                PLAYBACK_STATE playbackState;
+                playerFoorsteps.getPlaybackState(out playbackState);
+                if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+                {
+                    playerFoorsteps.start();
+                    runningParticles.Play();
+                }
             }
         }
         else
