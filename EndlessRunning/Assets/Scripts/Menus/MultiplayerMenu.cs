@@ -40,7 +40,10 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         else startGameButton.interactable = false;
     }
 
-
+    /// <summary>
+    /// Used with creating a room by input field way
+    /// </summary>
+    /// <param name="input"></param>
     public void CreateRoom(TMP_InputField input)
     {
         // If name is invalid don't do anything
@@ -54,6 +57,10 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
+    /// <summary>
+    /// Used with joining by the input field way
+    /// </summary>
+    /// <param name="input"></param>
     public void JoinRoom(TMP_InputField input)
     {
         // If name is invalid don't do anything
@@ -68,6 +75,10 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
+    /// <summary>
+    /// Is called from Room script that is connected to room button in RoomList
+    /// </summary>
+    /// <param name="roomName"></param>
     public void JoinRoomInList(string roomName)
     {
         PhotonNetwork.JoinRoom(roomName);
@@ -129,7 +140,7 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
     public override void OnDisconnected(DisconnectCause cause) => SceneManager.LoadScene(0); // Once disconnected go to main menu
 
     /// <summary>
-    /// Get out of room
+    /// Get out of room and back to room select screen
     /// </summary>
     public void GoBackToRoomSelect()
     {        
@@ -140,12 +151,17 @@ public class MultiplayerMenu : MonoBehaviourPunCallbacks
 
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
+
+    /// <summary>
+    /// Start multiplayer match
+    /// </summary>
     public void StartGame()
     {
+        // Only master client can start game
         if (!PhotonNetwork.IsMasterClient)
             return;
 
-        PhotonNetwork.CurrentRoom.IsOpen = false;
+        PhotonNetwork.CurrentRoom.IsOpen = false;   // Don't allow more people to join
         PhotonNetwork.LoadLevel("EndlessMulti");
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }

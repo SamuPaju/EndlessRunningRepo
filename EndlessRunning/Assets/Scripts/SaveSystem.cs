@@ -178,7 +178,7 @@ public class SaveSystem : MonoBehaviour
         /// <summary>
         /// This hold different audio volumes (0 = Master, 1 = Music, 2 = SFX, 3 = UI)
         /// </summary>
-        public float[] audioVolumes = { 0.5f, 0.5f, 0.5f, 0.5f };
+        public float[] audioVolumes = { 1f, 0.5f, 0.5f, 0.5f };
 
         /// <summary>
         /// Constructor

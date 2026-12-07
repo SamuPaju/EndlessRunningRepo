@@ -67,6 +67,10 @@ public class AudioManager : MonoBehaviour
         PlayMusic();
     }
 
+    /// <summary>
+    /// Changes music track
+    /// </summary>
+    /// <param name="newMusic"></param>
     public void ChangeMusic(EventReference newMusic)
     {
         if (currentMusic.Equals(newMusic) && musicEventInstance.isValid())
@@ -117,12 +121,21 @@ public class AudioManager : MonoBehaviour
         currentArea = area;
     }
 
-
+    /// <summary>
+    /// Plays a single instnace of a sound
+    /// </summary>
+    /// <param name="sound">What sound</param>
+    /// <param name="worldPos">Where sound is played</param>
     public void PlayOneShot(EventReference sound, Vector3 worldPos)
     {
         RuntimeManager.PlayOneShot(sound, worldPos);
     }
 
+    /// <summary>
+    /// Creates an event instance from event reference
+    /// </summary>
+    /// <param name="eventReference">Get these from FMODEvents script</param>
+    /// <returns>Event instance of reference</returns>
     public EventInstance CreateEventInstance(EventReference eventReference)
     {
         EventInstance eventInstance = RuntimeManager.CreateInstance(eventReference);
@@ -146,10 +159,17 @@ public class AudioManager : MonoBehaviour
             return true;
     }
 
+    /// <summary>
+    /// Saves volume levels
+    /// </summary>
     public void SaveAudioVolumes()
     {
         SaveSystem.Instance.SaveAudio(new float[] { masterVolume, musicVolume, SFXVolume, UIVolume});
     }
+    /// <summary>
+    /// Sets volume levels
+    /// </summary>
+    /// <param name="audioVolumes"></param>
     public void SetAudioVolumes(float[] audioVolumes)
     {
         if (audioVolumes.Length != 4)
@@ -161,6 +181,9 @@ public class AudioManager : MonoBehaviour
         UIVolume = audioVolumes[3];
     }
 
+    /// <summary>
+    /// Clears event instances
+    /// </summary>
     void CleanUp()
     {
         if (eventInstances != null)

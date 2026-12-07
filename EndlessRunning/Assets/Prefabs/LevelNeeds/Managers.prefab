@@ -2193,7 +2193,7 @@ MonoBehaviour:
   howManyPiecesActiveAtOnce: 4
   lastPieceConnectionPoint: {fileID: 0}
   deletePoint: {fileID: 9203916940424651426}
-  winBarrier: {fileID: 6367262524366570886, guid: a8a689058b1b27c4896d8f1763dedb95, type: 3}
+  winBarrierPrefab: {fileID: 6367262524366570886, guid: a8a689058b1b27c4896d8f1763dedb95, type: 3}
   mapPieceSpeed: 20
 --- !u!114 &2264406132833403475
 MonoBehaviour:
@@ -2220,7 +2220,6 @@ MonoBehaviour:
   - {fileID: 2100000, guid: d11d338e6a849d84f85a289f91b3fa00, type: 2}
   - {fileID: 2100000, guid: e523c896238589445ae28370258d26c6, type: 2}
   - {fileID: 2100000, guid: 9991b6265f7f87d43b7e3c676739f203, type: 2}
-  keepStartingValues: 0
 --- !u!1 &4936825665581523106
 GameObject:
   m_ObjectHideFlags: 0

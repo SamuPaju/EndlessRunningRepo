@@ -17,6 +17,9 @@ public class MainMenu : MonoBehaviour
         endlessHighScoreText.text = $"High Score: {SaveSystem.Instance.GetLevelHighScore()}";
     }
 
+    /// <summary>
+    /// USED WITH UI BUTTON
+    /// </summary>
     public void OpenStartScreen()
     {
         startScreen.SetActive(true);
@@ -24,6 +27,9 @@ public class MainMenu : MonoBehaviour
         levelSelection.SetActive(false);
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
+    /// <summary>
+    /// USED WITH UI BUTTON
+    /// </summary>
     public void OpenGamemodeScreen()
     {
         startScreen.SetActive(false);
@@ -32,6 +38,9 @@ public class MainMenu : MonoBehaviour
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
 
     }
+    /// <summary>
+    /// USED WITH UI BUTTON
+    /// </summary>
     public void OpenLevelsScreen()
     {
         startScreen.SetActive(false);
@@ -40,11 +49,18 @@ public class MainMenu : MonoBehaviour
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
+    /// <summary>
+    /// USED WITH UI BUTTON
+    /// Opens settings box
+    /// </summary>
     public void OpenSettings()
     {
         settingsBox.SetActive(true);
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
+    /// <summary>
+    /// USED WITH UI BUTTON
+    /// </summary>
     public void CloseSettings()
     {
         settingsBox.SetActive(false);
@@ -52,17 +68,31 @@ public class MainMenu : MonoBehaviour
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
+    /// <summary>
+    /// USED WITH UI BUTTON
+    /// Opens a scene with scene index
+    /// </summary>
+    /// <param name="sceneIndex"></param>
     public void StartGame(int sceneIndex)
     {
         SceneManager.LoadScene(sceneIndex);
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
+    /// <summary>
+    /// USED WITH UI BUTTON
+    /// Opens a scene with scene name
+    /// </summary>
+    /// <param name="sceneName"></param>
     public void StartGame(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
         AudioManager.Instance.PlayOneShot(FMODEvents.Instance.buttonClick, Camera.main.transform.position);
     }
 
+    /// <summary>
+    /// USED WITH UI BUTTON
+    /// Quits the whole program
+    /// </summary>
     public void QuitGame()
     {
         SaveSystem.Instance.SaveGame();

@@ -4,6 +4,9 @@ using Photon.Realtime;
 using System.Collections.Generic;
 using TMPro;
 
+/// <summary>
+/// Handles room list in lobby and also player list in rooms
+/// </summary>
 public class RoomList : MonoBehaviourPunCallbacks
 {
     public GameObject roomPrefab;
@@ -15,19 +18,33 @@ public class RoomList : MonoBehaviourPunCallbacks
     public Transform roomListContent;
     public Transform playerListContent;
 
+    /// <summary>
+    /// Update player list when joining to a room
+    /// </summary>
     public override void OnJoinedRoom()
     {
         UpdatePlayerList();
     }
+    /// <summary>
+    /// Update a player list when someone joins
+    /// </summary>
+    /// <param name="newPlayer"></param>
     public override void OnPlayerEnteredRoom(Player newPlayer)
     {
         UpdatePlayerList();
     }
+    /// <summary>
+    /// Update player list when someone leaves
+    /// </summary>
+    /// <param name="otherPlayer"></param>
     public override void OnPlayerLeftRoom(Player otherPlayer)
     {
         UpdatePlayerList();
     }
 
+    /// <summary>
+    /// Updates player list in room
+    /// </summary>
     private void UpdatePlayerList()
     {
         Player[] players = PhotonNetwork.PlayerList;
@@ -55,6 +72,7 @@ public class RoomList : MonoBehaviourPunCallbacks
             }
         }
 
+        // Here do the removing
         foreach (int actorNumber in toRemove)
         {
             Destroy(allPlayers[actorNumber]);
@@ -62,6 +80,10 @@ public class RoomList : MonoBehaviourPunCallbacks
         }
     }
 
+    /// <summary>
+    /// Handles room list changing
+    /// </summary>
+    /// <param name="roomList"></param>
     public override void OnRoomListUpdate(List<RoomInfo> roomList)
     {
         foreach (RoomInfo roomInfo in roomList)
